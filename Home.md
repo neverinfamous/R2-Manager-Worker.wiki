@@ -1,1 +1,66 @@
-Welcome to the R2-Manager-Worker wiki!
+# R2-Manager-Worker Documentation
+
+Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern web application for managing Cloudflare R2 buckets with enterprise-grade authentication.
+
+## 📖 Documentation Pages
+
+### Getting Started
+- **[Installation & Setup](Installation-&-Setup)** - Complete guide to deploying your own instance
+- **[Quick Start Guide](Quick-Start-Guide)** - Get up and running in minutes
+- **[Configuration Reference](Configuration-Reference)** - Environment variables, secrets, and Wrangler configuration
+
+### Core Features
+- **[Bucket Management](Bucket-Management)** - Create, rename, and delete R2 buckets
+- **[File Operations](File-Operations)** - Upload, download, move, copy, and delete files
+- **[Signed URLs & Sharing](Signed-URLs-&-Sharing)** - Generate secure shareable links
+
+### Development
+- **[Development Guide](Development-Guide)** - Local development setup and workflow
+- **[API Reference](API-Reference)** - Complete API endpoint documentation
+- **[Architecture Overview](Architecture-Overview)** - Technical stack and file organization
+
+### Security & Authentication
+- **[Authentication & Security](Authentication-&-Security)** - Cloudflare Access Zero Trust implementation
+- **[JWT Validation](JWT-Validation)** - How JWT authentication works
+
+### Support
+- **[Troubleshooting](Troubleshooting)** - Common issues and solutions
+- **[FAQ](FAQ)** - Frequently asked questions
+- **[Roadmap](Roadmap)** - Planned features and enhancements
+
+## 🎯 Why R2-Manager-Worker?
+
+Cloudflare's dashboard lacks full-featured R2 file management capabilities. This tool provides:
+
+- **Complete Control** - Self-hosted alternative with advanced file operations
+- **Enterprise SSO** - GitHub authentication via Cloudflare Access Zero Trust
+- **Edge Performance** - Deployed on Cloudflare's global network
+- **Modern Interface** - Beautiful, responsive UI built with React 19
+
+## ⚡ Quick Links
+
+- **[GitHub Repository](https://github.com/neverinfamous/R2-Manager-Worker)**
+- **[Report an Issue](https://github.com/neverinfamous/R2-Manager-Worker/issues)**
+- **[Request a Feature](https://github.com/neverinfamous/R2-Manager-Worker/discussions)**
+- **[Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)**
+- **[Cloudflare R2 Documentation](https://developers.cloudflare.com/r2/)**
+
+## 🚀 Tech Stack
+
+| Component | Technology | Version |
+|-----------|-----------|---------|
+| Frontend | React | 19.2.0 |
+| Build Tool | Vite | 7.1.11 |
+| Language | TypeScript | 5.9.3 |
+| Backend | Cloudflare Workers | Runtime API |
+| Storage | Cloudflare R2 | S3-compatible |
+| Database | Cloudflare D1 | SQLite |
+| Auth | Cloudflare Access | Zero Trust |
+
+## 📝 License
+
+This project is licensed under the MIT License - see the [LICENSE](https://github.com/neverinfamous/R2-Manager-Worker/blob/main/LICENSE) file for details.
+
+---
+
+**Made with ❤️ for the Cloudflare community**

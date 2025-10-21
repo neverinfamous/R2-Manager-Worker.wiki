@@ -1,0 +1,489 @@
+# Development Guide
+
+Complete guide for local development and contributing to R2-Manager-Worker.
+
+## Local Development Setup
+
+### Prerequisites
+
+Ensure you have installed:
+- [Node.js](https://nodejs.org/) 18+ and npm
+- [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
+- Git
+
+### Clone and Install
+
+```bash
+git clone https://github.com/neverinfamous/R2-Manager-Worker.git
+cd R2-Manager-Worker
+npm install
+```
+
+### Environment Configuration
+
+Create a `.env` file for local development:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env`:
+```
+VITE_WORKER_API=http://localhost:8787
+```
+
+### Start Development Servers
+
+You need two terminal windows running simultaneously:
+
+**Terminal 1: Vite Dev Server (Frontend)**
+```bash
+npm run dev
+```
+- Frontend available at: `http://localhost:5173`
+- Hot module replacement (HMR) enabled
+- React Fast Refresh for instant updates
+
+**Terminal 2: Wrangler Worker (Backend)**
+```bash
+npx wrangler dev
+```
+- Worker API available at: `http://localhost:8787`
+- Automatic reload on file changes
+- Local bindings for R2 and D1
+
+### Important Notes
+
+- **Authentication is disabled** on localhost during development
+- JWT validation is skipped for local requests
+- No secrets required for local development (uses `--local` flag)
+- To test with remote resources, use: `npx wrangler dev --remote`
+
+## Project Structure
+
+```
+R2-Manager-Worker/
+├── src/                      # Frontend source code
+│   ├── app.tsx              # Main application component
+│   ├── filegrid.tsx         # File browser with grid/list views
+│   ├── main.tsx             # React entry point
+│   ├── app.css              # Global styles
+│   └── services/
+│       ├── api.ts           # HTTP client & API calls
+│       └── auth.ts          # Authentication utilities
+│
+├── worker/                   # Backend Worker code
+│   ├── index.ts             # Worker runtime & API endpoints
+│   └── schema.sql           # D1 database schema
+│
+├── public/                   # Static assets
+│   ├── favicon.ico
+│   ├── logo.png
+│   └── manifest files
+│
+├── dist/                     # Production build output
+│
+├── wrangler.toml.example    # Wrangler config template
+├── .env.example             # Environment variables template
+├── package.json             # Project dependencies
+├── vite.config.ts           # Vite configuration
+├── tsconfig.json            # TypeScript configuration
+└── eslint.config.js         # ESLint configuration
+```
+
+## Technology Stack
+
+### Frontend
+
+- **React 19.2.0** - UI framework with latest features
+- **TypeScript 5.9.3** - Type-safe JavaScript
+- **Vite 7.1.11** - Fast build tool and dev server
+- **CSS** - No framework, vanilla CSS for simplicity
+
+### Backend
+
+- **Cloudflare Workers** - Serverless edge runtime
+- **TypeScript** - Worker code is also type-safe
+- **R2** - Object storage (S3-compatible)
+- **D1** - SQLite database at the edge
+- **JSZip** - ZIP file creation for bulk downloads
+
+### Build Tools
+
+- **Wrangler** - Cloudflare Workers CLI
+- **ESLint** - Code linting
+- **Vite** - Frontend bundling
+
+## Available Scripts
+
+### Frontend Development
+
+**Start dev server:**
+```bash
+npm run dev
+```
+
+**Build for production:**
+```bash
+npm run build
+```
+
+**Preview production build:**
+```bash
+npm run preview
+```
+
+**Run linter:**
+```bash
+npm run lint
+```
+
+### Backend Development
+
+**Start local Worker:**
+```bash
+npx wrangler dev
+```
+
+**Start with remote bindings:**
+```bash
+npx wrangler dev --remote
+```
+
+**View Worker logs:**
+```bash
+npx wrangler tail
+```
+
+### Deployment
+
+**Deploy to Cloudflare:**
+```bash
+npm run build && npx wrangler deploy
+```
+
+## ES Modules Configuration
+
+The project uses ES modules throughout:
+
+```json
+{
+  "type": "module"
+}
+```
+
+**Important:**
+- All files use ES6 `import/export` syntax
+- No CommonJS `require()` statements
+- Ensures compatibility with Vite 7+
+- Prevents subtle syntax issues
+
+## Development Workflow
+
+### Making Changes
+
+1. **Create a feature branch:**
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+
+2. **Make your changes** in `src/` or `worker/`
+
+3. **Test locally** with both dev servers running
+
+4. **Run linter:**
+   ```bash
+   npm run lint
+   ```
+
+5. **Build for production:**
+   ```bash
+   npm run build
+   ```
+
+6. **Test production build:**
+   ```bash
+   npm run preview
+   npx wrangler dev --remote
+   ```
+
+7. **Commit changes:**
+   ```bash
+   git add .
+   git commit -m "Description of changes"
+   ```
+
+8. **Push to GitHub:**
+   ```bash
+   git push origin feature/your-feature-name
+   ```
+
+9. **Create Pull Request** on GitHub
+
+### Code Style
+
+Follow these conventions:
+
+**TypeScript:**
+- Use TypeScript strict mode
+- Define interfaces for all API responses
+- Use explicit return types for functions
+- Prefer `const` over `let`
+
+**React:**
+- Functional components only (no class components)
+- Use hooks for state and side effects
+- Keep components small and focused
+- Extract reusable logic into custom hooks
+
+**CSS:**
+- Use BEM naming convention
+- Mobile-first responsive design
+- Avoid inline styles when possible
+
+**Comments:**
+- Use JSDoc comments for functions
+- Explain complex logic
+- Don't comment obvious code
+
+## Testing Authentication Locally
+
+To test with Cloudflare Access:
+
+**Option 1: Deploy and Test**
+1. Deploy to production: `npx wrangler deploy`
+2. Test on your deployed domain
+3. JWT validation works in production
+
+**Option 2: Use Remote Worker**
+1. Set `.env` to point to deployed Worker:
+   ```
+   VITE_WORKER_API=https://your-worker.workers.dev
+   ```
+2. Run frontend locally: `npm run dev`
+3. API calls go to production Worker with JWT validation
+
+## Debugging
+
+### Frontend Debugging
+
+**Browser DevTools:**
+- Open DevTools (F12)
+- **Console tab** - View logs and errors
+- **Network tab** - Inspect API requests
+- **Application tab** - Check cookies and storage
+- **React DevTools** - Install browser extension
+
+**Enable verbose logging:**
+
+```typescript
+// In src/services/api.ts
+console.log('API Request:', {
+  method,
+  url,
+  body
+});
+```
+
+### Worker Debugging
+
+**View real-time logs:**
+```bash
+npx wrangler tail
+```
+
+**Add debug logging:**
+
+```typescript
+// In worker/index.ts
+console.log('[Debug]', {
+  path: url.pathname,
+  method: request.method,
+  headers: Object.fromEntries(request.headers)
+});
+```
+
+**View logs in dashboard:**
+1. Go to **Workers & Pages** → Select your Worker
+2. Click **Logs** tab
+3. See real-time console output
+
+### Common Issues
+
+**Port already in use:**
+```bash
+# Find and kill process using port 5173 or 8787
+npx kill-port 5173
+npx kill-port 8787
+```
+
+**Module not found:**
+```bash
+# Clear node_modules and reinstall
+rm -rf node_modules package-lock.json
+npm install
+```
+
+**Wrangler authentication:**
+```bash
+# Re-authenticate with Cloudflare
+npx wrangler login
+```
+
+## Database Development
+
+### View Database
+
+**List tables:**
+```bash
+npx wrangler d1 execute your-database-name --remote \
+  --command="SELECT name FROM sqlite_master WHERE type='table'"
+```
+
+**Query data:**
+```bash
+npx wrangler d1 execute your-database-name --remote \
+  --command="SELECT * FROM bucket_owners"
+```
+
+### Update Schema
+
+1. Edit `worker/schema.sql`
+2. Apply changes:
+   ```bash
+   npx wrangler d1 execute your-database-name --remote \
+     --file=worker/schema.sql
+   ```
+
+**Note:** D1 doesn't support migrations yet. Be careful with schema changes in production.
+
+## Adding New Features
+
+### Adding a New API Endpoint
+
+1. **Add route handler in `worker/index.ts`:**
+
+```typescript
+if (url.pathname.startsWith('/api/your-endpoint')) {
+  // Handle request
+  return new Response(JSON.stringify({ success: true }), {
+    headers: {
+      'Content-Type': 'application/json',
+      ...corsHeaders
+    }
+  });
+}
+```
+
+2. **Add API client method in `src/services/api.ts`:**
+
+```typescript
+export async function yourNewEndpoint(param: string): Promise<Response> {
+  return apiRequest(`/your-endpoint/${param}`, {
+    method: 'GET'
+  });
+}
+```
+
+3. **Use in component:**
+
+```typescript
+import { yourNewEndpoint } from './services/api';
+
+const data = await yourNewEndpoint('value');
+```
+
+### Adding a New UI Component
+
+1. **Create component file:**
+
+```typescript
+// src/components/YourComponent.tsx
+import React from 'react';
+
+export function YourComponent() {
+  return (
+    <div className="your-component">
+      {/* Component content */}
+    </div>
+  );
+}
+```
+
+2. **Import and use:**
+
+```typescript
+import { YourComponent } from './components/YourComponent';
+
+function App() {
+  return <YourComponent />;
+}
+```
+
+## Performance Optimization
+
+### Frontend
+
+- **Code splitting** - Vite automatically splits chunks
+- **Lazy loading** - Use `React.lazy()` for large components
+- **Memoization** - Use `React.memo()` to prevent re-renders
+- **Debouncing** - Debounce search and filter inputs
+
+### Worker
+
+- **Streaming responses** - Use `ReadableStream` for large files
+- **Caching** - Implement cache headers for static content
+- **Pagination** - Limit result sets and use cursors
+- **Rate limiting** - Built-in delays prevent API throttling
+
+## Contributing Guidelines
+
+### Before Submitting
+
+1. ✅ Code follows project style
+2. ✅ All tests pass (when tests exist)
+3. ✅ Linter passes: `npm run lint`
+4. ✅ Production build succeeds: `npm run build`
+5. ✅ Changes are documented
+6. ✅ Commit messages are clear
+
+### Pull Request Process
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Push to your fork
+5. Open a Pull Request with:
+   - Clear description of changes
+   - Screenshots (if UI changes)
+   - Related issue numbers
+
+### Code Review
+
+PRs will be reviewed for:
+- Code quality and style
+- TypeScript type safety
+- Security implications
+- Performance impact
+- Documentation updates
+
+## Release Process
+
+1. Update version in `package.json`
+2. Update `README.md` if needed
+3. Create git tag: `git tag v1.x.x`
+4. Push tag: `git push origin v1.x.x`
+5. Deploy to production: `npx wrangler deploy`
+
+## Additional Resources
+
+- [React 19 Documentation](https://react.dev/)
+- [Vite Documentation](https://vite.dev/)
+- [TypeScript Handbook](https://www.typescriptlang.org/docs/)
+- [Cloudflare Workers Docs](https://developers.cloudflare.com/workers/)
+- [Wrangler Commands](https://developers.cloudflare.com/workers/wrangler/commands/)
+
+---
+
+**Questions?** Check the [Troubleshooting](Troubleshooting) page or [open an issue](https://github.com/neverinfamous/R2-Manager-Worker/issues) on GitHub.
+
