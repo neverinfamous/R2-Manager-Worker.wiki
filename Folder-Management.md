@@ -9,8 +9,8 @@ R2-Manager-Worker provides full folder management capabilities built on top of R
 **Key Features:**
 - 📁 Create folders with placeholder `.keep` files
 - ✏️ Rename folders (batch copy + delete operations)
-- 📋 Copy folders between buckets
-- 🔄 Move folders between buckets  
+- 📋 Copy folders between buckets and to folders within buckets (v1.1.1)
+- 🔄 Move folders between buckets and to folders within buckets (v1.1.1)
 - 🗑️ Delete folders and all contents
 - 🧭 Breadcrumb navigation for folder hierarchy
 - 👁️ Visual folder display with distinct icons
@@ -196,7 +196,25 @@ Content-Type: application/json
 
 ## Copying Folders
 
-Copy a folder and all its contents to another bucket.
+Copy a folder and all its contents to another bucket or to a folder within the same/different bucket (v1.1.1).
+
+### Via Web UI
+
+1. Select one or more folders
+2. Click **Transfer** dropdown
+3. Select **Copy to...**
+4. Choose destination bucket
+5. **NEW:** Optionally enter a destination folder path (e.g., `backups/2024`)
+6. Click **Copy Files**
+
+Source folder remains unchanged.
+
+### New Features (v1.1.1)
+
+- ✅ **Same-Bucket Copies** - Create folder duplicates within the same bucket
+- ✅ **Folder Targeting** - Copy to specific folder locations
+- ✅ **Path Input** - Enter destination folder path like `archives/backups`
+- ✅ **Root Transfer** - Leave path empty to copy to bucket root
 
 ### Via API
 
@@ -206,7 +224,7 @@ Content-Type: application/json
 
 {
   "destinationBucket": "target-bucket",
-  "destinationPath": "new-folder" (optional)
+  "destinationPath": "optional/destination/folder"
 }
 ```
 
@@ -216,7 +234,9 @@ Content-Type: application/json
 
 **Request Body:**
 - `destinationBucket` (required) - Target bucket name
-- `destinationPath` (optional) - New folder path in destination (defaults to same path)
+- `destinationPath` (optional) - Destination folder path
+  - Leave empty to copy to bucket root with source folder name
+  - Specify path to copy folder to specific location
 
 **Response:**
 ```json
@@ -227,15 +247,23 @@ Content-Type: application/json
 }
 ```
 
-**Example:**
-```bash
-# Copy 'images' folder from bucket-a to bucket-b
-POST /api/folders/bucket-a/images/copy
+**Examples:**
 
-{
-  "destinationBucket": "bucket-b",
-  "destinationPath": "archived-images"
-}
+```bash
+# Copy 'images' folder to different bucket (preserves folder name)
+POST /api/folders/bucket-a/images/copy
+{"destinationBucket": "bucket-b"}
+# Result: bucket-b/images/... (all contents copied)
+
+# Copy 'images' folder to specific location in different bucket
+POST /api/folders/bucket-a/images/copy
+{"destinationBucket": "bucket-b", "destinationPath": "backups/2024/images"}
+# Result: bucket-b/backups/2024/images/...
+
+# Copy folder to another folder within same bucket
+POST /api/folders/my-bucket/reports/copy
+{"destinationBucket": "my-bucket", "destinationPath": "archives/reports"}
+# Result: my-bucket/archives/reports/... (duplicate created)
 ```
 
 **Process:**
@@ -246,11 +274,34 @@ POST /api/folders/bucket-a/images/copy
 3. Source folder remains unchanged
 4. Processes in batches with rate limiting
 
+**Important Notes:**
+- Same-bucket copies are allowed when `destinationPath` differs from source
+- Allows creating folder duplicates within a bucket at different paths
+- Source folder structure is preserved in destination
+
 ---
 
 ## Moving Folders
 
-Move a folder and all its contents to another bucket.
+Move a folder and all its contents to another bucket or to a folder within the same/different bucket (v1.1.1).
+
+### Via Web UI
+
+1. Select one or more folders
+2. Click **Transfer** dropdown
+3. Select **Move to...**
+4. Choose destination bucket
+5. **NEW:** Optionally enter a destination folder path (e.g., `archives/old`)
+6. Click **Move Files**
+
+Source folder is removed after successful move.
+
+### New Features (v1.1.1)
+
+- ✅ **Same-Bucket Moves** - Reorganize folders within the same bucket
+- ✅ **Folder Targeting** - Move to specific folder locations
+- ✅ **Path Input** - Enter destination folder path like `processed/incoming`
+- ✅ **Root Transfer** - Leave path empty to move to bucket root
 
 ### Via API
 
@@ -260,7 +311,7 @@ Content-Type: application/json
 
 {
   "destinationBucket": "target-bucket",
-  "destinationPath": "new-folder" (optional)
+  "destinationPath": "optional/destination/folder"
 }
 ```
 
@@ -270,7 +321,9 @@ Content-Type: application/json
 
 **Request Body:**
 - `destinationBucket` (required) - Target bucket name
-- `destinationPath` (optional) - New folder path in destination
+- `destinationPath` (optional) - Destination folder path
+  - Leave empty to move to bucket root with source folder name
+  - Specify path to move folder to specific location
 
 **Response:**
 ```json
@@ -281,12 +334,33 @@ Content-Type: application/json
 }
 ```
 
+**Examples:**
+
+```bash
+# Move 'temp' folder to different bucket
+POST /api/folders/bucket-a/temp/move
+{"destinationBucket": "bucket-b"}
+# Result: bucket-b/temp/... (bucket-a/temp/ is deleted)
+
+# Move 'drafts' folder to specific location in different bucket
+POST /api/folders/bucket-a/drafts/move
+{"destinationBucket": "bucket-b", "destinationPath": "archives/2024/drafts"}
+# Result: bucket-b/archives/2024/drafts/... (bucket-a/drafts/ is deleted)
+
+# Move folder to another folder within same bucket
+POST /api/folders/my-bucket/incoming/move
+{"destinationBucket": "my-bucket", "destinationPath": "processed/incoming"}
+# Result: my-bucket/processed/incoming/... (my-bucket/incoming/ is deleted)
+```
+
 **Process:**
 1. Copies all objects to destination (same as copy operation)
 2. Deletes all objects from source folder
 3. Source folder is removed after successful move
 
 **Important Notes:**
+- Same-bucket moves are allowed when `destinationPath` differs from source
+- Allows reorganizing folders within a bucket
 - This is a copy + delete operation
 - If copy succeeds but delete fails, you may have duplicates
 - Cannot be undone

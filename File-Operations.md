@@ -10,8 +10,8 @@ R2-Manager-Worker supports:
 - 📥 **Download** - Individual files or bulk ZIP archives
 - 🔗 **Share** - Generate signed URLs for easy sharing
 - ✏️ **Rename** - Rename files with validation via context menu
-- 🔄 **Move** - Transfer files between buckets
-- 📋 **Copy** - Duplicate files across buckets
+- 🔄 **Move** - Transfer files between buckets and to folders within buckets (v1.1.1)
+- 📋 **Copy** - Duplicate files across buckets and to folders within buckets (v1.1.1)
 - 🗑️ **Delete** - Remove single or multiple files
 - 📁 **Folder Navigation** - Browse files within folders ([see Folder Management](Folder-Management))
 
@@ -221,45 +221,144 @@ curl -X PATCH https://YOUR_DOMAIN/api/files/my-bucket/old-name.pdf/rename \
 
 ## Moving Files
 
-Move files between buckets (removes from source).
+Move files between buckets or to folders within the same/different bucket (removes from source).
 
 ### Via Web UI
 
 1. Select one or more files
 2. Click **Transfer** dropdown
-3. Select **Move**
+3. Select **Move to...**
 4. Choose destination bucket
-5. Confirm
+5. **NEW:** Optionally enter a destination folder path (e.g., `archives/2024`)
+6. Click **Move Files**
 
-Files are removed from source bucket after successful move.
+Files are removed from source location after successful move.
+
+### New Features (v1.1.1)
+
+- ✅ **Same-Bucket Moves** - Move files to different folders within the same bucket
+- ✅ **Folder Targeting** - Specify exact folder path for destination
+- ✅ **Path Input** - Enter destination folder path like `images/thumbnails` or `backups/daily`
+- ✅ **Root Transfer** - Leave path empty to move to bucket root
+
+### Examples
+
+**Move to different bucket's root:**
+- Source: `bucket-a/report.pdf`
+- Destination bucket: `bucket-b`
+- Destination path: *(empty)*
+- Result: `bucket-b/report.pdf`
+
+**Move to folder in different bucket:**
+- Source: `bucket-a/report.pdf`
+- Destination bucket: `bucket-b`
+- Destination path: `archives/2024`
+- Result: `bucket-b/archives/2024/report.pdf`
+
+**Move to folder in same bucket:**
+- Source: `my-bucket/temp/document.pdf`
+- Destination bucket: `my-bucket`
+- Destination path: `processed`
+- Result: `my-bucket/processed/document.pdf`
 
 ### Via API
 
+**Move to different bucket:**
 ```bash
 curl -X POST https://YOUR_DOMAIN/api/files/source-bucket/myfile.pdf/move \
   -H "Content-Type: application/json" \
   -d '{"destinationBucket": "dest-bucket"}'
 ```
 
+**Move to folder in different bucket:**
+```bash
+curl -X POST https://YOUR_DOMAIN/api/files/source-bucket/myfile.pdf/move \
+  -H "Content-Type: application/json" \
+  -d '{
+    "destinationBucket": "dest-bucket",
+    "destinationPath": "archives/2024"
+  }'
+```
+
+**Move to folder in same bucket:**
+```bash
+curl -X POST https://YOUR_DOMAIN/api/files/my-bucket/temp/file.pdf/move \
+  -H "Content-Type: application/json" \
+  -d '{
+    "destinationBucket": "my-bucket",
+    "destinationPath": "processed"
+  }'
+```
+
 ## Copying Files
 
-Copy files between buckets (keeps original).
+Copy files between buckets or to folders within the same/different bucket (keeps original).
 
 ### Via Web UI
 
-1. Right-click a file
-2. Select **Copy**
-3. Choose destination bucket
-4. Confirm
+1. Select one or more files
+2. Click **Transfer** dropdown
+3. Select **Copy to...**
+4. Choose destination bucket
+5. **NEW:** Optionally enter a destination folder path (e.g., `backups/monthly`)
+6. Click **Copy Files**
 
-Original file remains in source bucket.
+Original file remains in source location.
+
+### New Features (v1.1.1)
+
+- ✅ **Same-Bucket Copies** - Create duplicates in different folders within same bucket
+- ✅ **Folder Targeting** - Specify exact folder path for destination
+- ✅ **Path Input** - Enter destination folder path like `backups/weekly` or `archives/old`
+- ✅ **Root Transfer** - Leave path empty to copy to bucket root
+
+### Examples
+
+**Copy to different bucket's root:**
+- Source: `bucket-a/data.csv`
+- Destination bucket: `bucket-b`
+- Destination path: *(empty)*
+- Result: `bucket-b/data.csv` *(original remains)*
+
+**Copy to folder in different bucket:**
+- Source: `bucket-a/data.csv`
+- Destination bucket: `bucket-b`
+- Destination path: `backups/monthly`
+- Result: `bucket-b/backups/monthly/data.csv` *(original remains)*
+
+**Copy to folder in same bucket (create duplicate):**
+- Source: `my-bucket/invoice.pdf`
+- Destination bucket: `my-bucket`
+- Destination path: `archive/2024`
+- Result: `my-bucket/archive/2024/invoice.pdf` *(original remains at `my-bucket/invoice.pdf`)*
 
 ### Via API
 
+**Copy to different bucket:**
 ```bash
 curl -X POST https://YOUR_DOMAIN/api/files/source-bucket/myfile.pdf/copy \
   -H "Content-Type: application/json" \
   -d '{"destinationBucket": "dest-bucket"}'
+```
+
+**Copy to folder in different bucket:**
+```bash
+curl -X POST https://YOUR_DOMAIN/api/files/source-bucket/myfile.pdf/copy \
+  -H "Content-Type: application/json" \
+  -d '{
+    "destinationBucket": "dest-bucket",
+    "destinationPath": "backups/daily"
+  }'
+```
+
+**Copy to folder in same bucket:**
+```bash
+curl -X POST https://YOUR_DOMAIN/api/files/my-bucket/report.pdf/copy \
+  -H "Content-Type: application/json" \
+  -d '{
+    "destinationBucket": "my-bucket",
+    "destinationPath": "archives/2024"
+  }'
 ```
 
 ## Deleting Files

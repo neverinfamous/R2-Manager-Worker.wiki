@@ -425,7 +425,7 @@ POST /api/files/:bucket/delete-multiple
 
 ### Move File
 
-Move a file from one bucket to another.
+Move a file to another bucket or folder within the same/different bucket.
 
 ```http
 POST /api/files/:bucket/:file/move
@@ -438,9 +438,17 @@ POST /api/files/:bucket/:file/move
 **Request Body:**
 ```json
 {
-  "destinationBucket": "target-bucket"
+  "destinationBucket": "target-bucket",
+  "destinationPath": "optional/folder/path"
 }
 ```
+
+**Request Body Parameters:**
+- `destinationBucket` (required) - Target bucket name
+- `destinationPath` (optional) - Destination folder path within the target bucket
+  - Leave empty to move to bucket root
+  - Include folder path to move to specific folder (e.g., `"images/thumbnails"`)
+  - Path will be normalized (trailing slash added if needed)
 
 **Response:**
 ```json
@@ -452,19 +460,44 @@ POST /api/files/:bucket/:file/move
 **Process:**
 1. Fetch file from source bucket
 2. Preserve content type and metadata
-3. Upload to destination bucket with same key
-4. Delete from source bucket
+3. Construct destination key: `destinationPath + "/" + filename`
+4. Upload to destination bucket with computed key
+5. Delete from source bucket
+
+**Examples:**
+
+```bash
+# Move file to root of different bucket
+POST /api/files/bucket-a/report.pdf/move
+{"destinationBucket": "bucket-b"}
+# Result: bucket-b/report.pdf
+
+# Move file to folder in different bucket
+POST /api/files/bucket-a/report.pdf/move
+{"destinationBucket": "bucket-b", "destinationPath": "archives/2024"}
+# Result: bucket-b/archives/2024/report.pdf
+
+# Move file to folder in same bucket
+POST /api/files/my-bucket/temp/document.pdf/move
+{"destinationBucket": "my-bucket", "destinationPath": "archives"}
+# Result: my-bucket/archives/document.pdf
+```
 
 **Error Handling:**
-- `400 Bad Request` - Missing destination bucket or source = destination
+- `400 Bad Request` - Missing destination bucket or source equals destination (same path)
 - `404 Not Found` - Source file not found
 - `500 Internal Server Error` - Copy or delete failed
+
+**Important Notes:**
+- Same-bucket moves are allowed when `destinationPath` differs from source path
+- Only the filename is preserved; full source path is not kept
+- Original file is deleted after successful move
 
 ---
 
 ### Copy File
 
-Copy a file from one bucket to another.
+Copy a file to another bucket or folder within the same/different bucket.
 
 ```http
 POST /api/files/:bucket/:file/copy
@@ -477,9 +510,17 @@ POST /api/files/:bucket/:file/copy
 **Request Body:**
 ```json
 {
-  "destinationBucket": "target-bucket"
+  "destinationBucket": "target-bucket",
+  "destinationPath": "optional/folder/path"
 }
 ```
+
+**Request Body Parameters:**
+- `destinationBucket` (required) - Target bucket name
+- `destinationPath` (optional) - Destination folder path within the target bucket
+  - Leave empty to copy to bucket root
+  - Include folder path to copy to specific folder (e.g., `"backups/daily"`)
+  - Path will be normalized (trailing slash added if needed)
 
 **Response:**
 ```json
@@ -491,13 +532,39 @@ POST /api/files/:bucket/:file/copy
 **Process:**
 1. Fetch file from source bucket
 2. Preserve content type and metadata
-3. Upload to destination bucket with same key
-4. Source file remains unchanged
+3. Construct destination key: `destinationPath + "/" + filename`
+4. Upload to destination bucket with computed key
+5. Source file remains unchanged
+
+**Examples:**
+
+```bash
+# Copy file to root of different bucket
+POST /api/files/bucket-a/data.csv/copy
+{"destinationBucket": "bucket-b"}
+# Result: bucket-b/data.csv (original remains at bucket-a/data.csv)
+
+# Copy file to folder in different bucket
+POST /api/files/bucket-a/data.csv/copy
+{"destinationBucket": "bucket-b", "destinationPath": "backups/monthly"}
+# Result: bucket-b/backups/monthly/data.csv
+
+# Copy file to folder in same bucket (duplicate within bucket)
+POST /api/files/my-bucket/invoice.pdf/copy
+{"destinationBucket": "my-bucket", "destinationPath": "archive/2024"}
+# Result: my-bucket/archive/2024/invoice.pdf (original remains at my-bucket/invoice.pdf)
+```
 
 **Error Handling:**
-- `400 Bad Request` - Missing destination bucket or source = destination
+- `400 Bad Request` - Missing destination bucket or source equals destination (same path)
 - `404 Not Found` - Source file not found
 - `500 Internal Server Error` - Copy failed
+
+**Important Notes:**
+- Same-bucket copies are allowed when `destinationPath` differs from source path
+- Allows creating duplicates within a bucket at different paths
+- Only the filename is preserved; full source path is not kept
+- Original file remains unchanged
 
 ---
 
@@ -661,7 +728,7 @@ PATCH /api/folders/:bucket/rename
 
 ### Copy Folder
 
-Copy a folder and all its contents to another bucket.
+Copy a folder and all its contents to another bucket or folder within the same/different bucket.
 
 ```http
 POST /api/folders/:sourceBucket/:folderPath/copy
@@ -675,13 +742,16 @@ POST /api/folders/:sourceBucket/:folderPath/copy
 ```json
 {
   "destinationBucket": "target-bucket",
-  "destinationPath": "new-folder"
+  "destinationPath": "optional/destination/folder"
 }
 ```
 
 **Request Body Parameters:**
 - `destinationBucket` (required) - Target bucket name
-- `destinationPath` (optional) - New folder path in destination (defaults to same path)
+- `destinationPath` (optional) - Destination folder path
+  - Leave empty to copy to bucket root with source folder name
+  - Specify path to copy folder to specific location (e.g., `"archives/backups"`)
+  - Path will be normalized (trailing slash added if needed)
 
 **Response:**
 ```json
@@ -700,23 +770,36 @@ POST /api/folders/:sourceBucket/:folderPath/copy
 3. Source folder remains unchanged
 4. Processes in batches with rate limiting
 
-**Example:**
-```bash
-# Copy 'images' folder from bucket-a to bucket-b as 'archived-images'
-POST /api/folders/bucket-a/images/copy
-Content-Type: application/json
+**Examples:**
 
-{
-  "destinationBucket": "bucket-b",
-  "destinationPath": "archived-images"
-}
+```bash
+# Copy 'images' folder to different bucket (preserves folder name)
+POST /api/folders/bucket-a/images/copy
+{"destinationBucket": "bucket-b"}
+# Result: bucket-b/images/... (all contents copied)
+
+# Copy 'images' folder to specific location in different bucket
+POST /api/folders/bucket-a/images/copy
+{"destinationBucket": "bucket-b", "destinationPath": "backups/2024/images"}
+# Result: bucket-b/backups/2024/images/... (all contents copied)
+
+# Copy folder to another folder within same bucket
+POST /api/folders/my-bucket/reports/copy
+{"destinationBucket": "my-bucket", "destinationPath": "archives/reports"}
+# Result: my-bucket/archives/reports/... (duplicate created)
 ```
+
+**Important Notes:**
+- Same-bucket copies are allowed when `destinationPath` differs from source
+- Allows creating folder duplicates within a bucket at different paths
+- Source folder structure is preserved in destination
+- All nested folders and files are copied
 
 ---
 
 ### Move Folder
 
-Move a folder and all its contents to another bucket.
+Move a folder and all its contents to another bucket or folder within the same/different bucket.
 
 ```http
 POST /api/folders/:sourceBucket/:folderPath/move
@@ -730,13 +813,16 @@ POST /api/folders/:sourceBucket/:folderPath/move
 ```json
 {
   "destinationBucket": "target-bucket",
-  "destinationPath": "new-folder"
+  "destinationPath": "optional/destination/folder"
 }
 ```
 
 **Request Body Parameters:**
 - `destinationBucket` (required) - Target bucket name
-- `destinationPath` (optional) - New folder path in destination
+- `destinationPath` (optional) - Destination folder path
+  - Leave empty to move to bucket root with source folder name
+  - Specify path to move folder to specific location (e.g., `"archives/old"`)
+  - Path will be normalized (trailing slash added if needed)
 
 **Response:**
 ```json
@@ -752,7 +838,28 @@ POST /api/folders/:sourceBucket/:folderPath/move
 2. Deletes all objects from source folder
 3. Source folder is removed after successful move
 
+**Examples:**
+
+```bash
+# Move 'temp' folder to different bucket
+POST /api/folders/bucket-a/temp/move
+{"destinationBucket": "bucket-b"}
+# Result: bucket-b/temp/... (bucket-a/temp/ is deleted)
+
+# Move 'drafts' folder to specific location in different bucket
+POST /api/folders/bucket-a/drafts/move
+{"destinationBucket": "bucket-b", "destinationPath": "archives/2024/drafts"}
+# Result: bucket-b/archives/2024/drafts/... (bucket-a/drafts/ is deleted)
+
+# Move folder to another folder within same bucket
+POST /api/folders/my-bucket/incoming/move
+{"destinationBucket": "my-bucket", "destinationPath": "processed/incoming"}
+# Result: my-bucket/processed/incoming/... (my-bucket/incoming/ is deleted)
+```
+
 **Important Notes:**
+- Same-bucket moves are allowed when `destinationPath` differs from source
+- Allows reorganizing folders within a bucket
 - This is a copy + delete operation
 - If copy succeeds but delete fails, you may have duplicates
 - Cannot be undone
