@@ -4,7 +4,18 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ## Recently Completed ✅
 
-### v1.0 - File & Folder Filtering (October 23, 2025)
+### v1.1 - Advanced Filtering System (October 23, 2025)
+
+- ✅ **Extension Filter** - Filter by file extensions with quick presets (Images, Documents, Videos, Code, Archives)
+- ✅ **Size Filter** - Filter by file size with preset ranges (< 1MB, 1-10MB, 10-50MB, 50-100MB, > 100MB) and custom ranges
+- ✅ **Date Filter** - Filter by upload date with presets (Today, Last 7/30/90 Days, This Year) and custom date ranges
+- ✅ **Active Filter Badges** - Visual badges showing all active filters with individual removal
+- ✅ **Filter Statistics** - Display total size and date range of filtered results
+- ✅ **Combined Filtering** - Use multiple filter types simultaneously for precise results
+- ✅ **Mobile Responsive** - Full filter functionality on all screen sizes
+- ✅ **Keyboard Accessible** - Complete keyboard navigation support with ARIA labels
+
+### v1.0 - File & Folder Management (October 2025)
 
 - ✅ **Smart Filtering** - Real-time client-side filtering by filename or folder name
 - ✅ **Type Filters** - Filter by All/Files Only/Folders Only
@@ -88,17 +99,16 @@ Add and manage custom metadata on files:
 - Bulk metadata operations
 - Metadata templates
 
-### 🔎 Advanced Search & Filtering
+### 🔎 Advanced Search Enhancements
 
-Enhanced search and filtering capabilities:
+Further enhance the filtering capabilities:
 - ⏳ **Regex Support** - Use regular expressions in filter text
-- ⏳ **Extension Filters** - Filter by file extensions (.pdf, .jpg, etc.)
-- ⏳ **Size Filters** - Filter by file size ranges
-- ⏳ **Date Filters** - Filter by upload date ranges
 - ⏳ **Fuzzy Search** - Match with typos and variations
-- ⏳ **Saved Filters** - Save and reuse common filter patterns
-- ⏳ **Search History** - Access recent searches
+- ⏳ **Saved Filter Presets** - Save and reuse common filter combinations
+- ⏳ **Search History** - Access recent filter patterns
 - ⏳ **Highlighted Matches** - Highlight matching text in results
+- ⏳ **Folder Recursive Filters** - Include subfolders in extension detection
+- ⏳ **Boolean Logic** - Advanced AND/OR/NOT operators for filters
 
 ### 🔄 Scheduled Operations
 

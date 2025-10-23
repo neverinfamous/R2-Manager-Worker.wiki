@@ -14,9 +14,9 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 - **[Folder Management](Folder-Management)** - Create, rename, copy, move, and delete folders
 - **[File Operations](File-Operations)** - Upload, download, move, copy, and delete files
 - **[Signed URLs & Sharing](Signed-URLs-&-Sharing)** - Generate secure shareable links
+- **[Advanced Filtering](Advanced-Filtering)** - Filter by extension, size, and date with presets ✨ NEW (v1.1)
 
 ### User Interface
-- **Smart Filtering** - Real-time filtering by filename/folder name with type filters ✨ NEW (v1.1.1)
 - **Light/Dark Mode** - Auto-detects system preference with manual toggle (System → Light → Dark)
 
 ### Development
@@ -38,7 +38,7 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 Cloudflare's dashboard lacks full-featured R2 file management capabilities. This tool provides:
 
 - **Complete Control** - Self-hosted alternative with advanced file and folder operations
-- **Smart Filtering** - Real-time client-side filtering with type filters (All/Files/Folders)
+- **Advanced Filtering** - Filter by extension, size, and date with quick presets and custom ranges
 - **Folder Management** - Hierarchical navigation with breadcrumbs
 - **Enterprise SSO** - GitHub authentication via Cloudflare Access Zero Trust
 - **Edge Performance** - Deployed on Cloudflare's global network
