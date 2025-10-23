@@ -137,6 +137,28 @@ Folders appear **above files** in the grid view:
 
 Rename a folder by updating all object keys with the folder prefix.
 
+### Via Web UI
+
+1. Right-click on a folder in grid or list view
+2. Select **✏️ Rename** from the context menu
+3. Enter the new folder name in the modal dialog
+4. Press **Enter** or click **Rename** button
+5. Folder and all contents are renamed
+
+**Validation:**
+- Cannot be empty
+- Only letters, numbers, hyphens, underscores, and forward slashes allowed
+- Cannot start or end with `/`
+- Cannot contain consecutive slashes (`//`)
+- Checks if folder with new name already exists
+
+**Features:**
+- **Keyboard Shortcuts**:
+  - `Enter` - Submit rename
+  - `Escape` - Cancel rename
+- **Real-time Feedback** - Instant validation as you type
+- **Progress Tracking** - See how many files are being renamed
+
 ### Via API
 
 ```http

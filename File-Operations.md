@@ -9,6 +9,7 @@ R2-Manager-Worker supports:
 - 📤 **Upload** - Single or multiple files
 - 📥 **Download** - Individual files or bulk ZIP archives
 - 🔗 **Share** - Generate signed URLs for easy sharing
+- ✏️ **Rename** - Rename files with validation via context menu
 - 🔄 **Move** - Transfer files between buckets
 - 📋 **Copy** - Duplicate files across buckets
 - 🗑️ **Delete** - Remove single or multiple files
@@ -171,18 +172,66 @@ curl https://YOUR_DOMAIN/api/files/my-bucket/signed-url/myfile.pdf
 }
 ```
 
+## Renaming Files
+
+Rename files within the same bucket while preserving location and integrity.
+
+### Via Web UI
+
+1. Right-click on a file in grid or list view
+2. Select **✏️ Rename** from the context menu
+3. Enter the new file name in the modal dialog
+4. Press **Enter** or click **Rename** button
+5. File is renamed instantly
+
+### Validation
+
+The rename function validates file names to prevent issues:
+
+- ✅ Cannot be empty
+- ✅ Blocks invalid characters: `< > : " | ? *`
+- ✅ Prevents Windows reserved names (CON, PRN, AUX, NUL, COM1-9, LPT1-9)
+- ✅ Checks if file with new name already exists (prevents overwrites)
+
+### Features
+
+- **Path Preservation** - File stays in the same folder
+- **Metadata Preserved** - Content type and other metadata maintained
+- **Error Handling** - Clear error messages for validation failures
+- **Keyboard Shortcuts**:
+  - `Enter` - Submit rename
+  - `Escape` - Cancel rename
+- **Real-time Feedback** - Instant validation as you type
+
+### Via API
+
+```bash
+curl -X PATCH https://YOUR_DOMAIN/api/files/my-bucket/old-name.pdf/rename \
+  -H "Content-Type: application/json" \
+  -d '{"newKey": "new-name.pdf"}'
+```
+
+**Important Notes:**
+- Rename preserves the file's directory path
+- Original file is deleted after successful rename
+- Cannot rename to a name that already exists in the same location
+- Operation cannot be undone
+
+---
+
 ## Moving Files
 
 Move files between buckets (removes from source).
 
 ### Via Web UI
 
-1. Right-click a file
-2. Select **Move**
-3. Choose destination bucket
-4. Confirm
+1. Select one or more files
+2. Click **Transfer** dropdown
+3. Select **Move**
+4. Choose destination bucket
+5. Confirm
 
-File is removed from source bucket after successful move.
+Files are removed from source bucket after successful move.
 
 ### Via API
 
@@ -401,6 +450,7 @@ Complete endpoint documentation available in [API Reference](API-Reference#file-
 - [Upload File](API-Reference#upload-file)
 - [Download File](API-Reference#download-file)
 - [Generate Signed URL](API-Reference#generate-signed-url)
+- [Rename File](API-Reference#rename-file)
 - [Delete File](API-Reference#delete-file)
 - [Move File](API-Reference#move-file)
 - [Copy File](API-Reference#copy-file)

@@ -316,6 +316,60 @@ GET /api/files/:bucket/download/:file?ts=TIMESTAMP&sig=SIGNATURE
 
 ---
 
+### Rename File
+
+Rename a file within the same bucket.
+
+```http
+PATCH /api/files/:bucket/:file/rename
+```
+
+**URL Parameters:**
+- `:bucket` - The bucket name
+- `:file` - The file key (URL-encoded if needed)
+
+**Request Body:**
+```json
+{
+  "newKey": "new-filename.pdf"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "newKey": "new-filename.pdf"
+}
+```
+
+**Process:**
+1. Validates that the new key doesn't already exist
+2. Fetches file from source location
+3. Preserves content type and metadata
+4. Creates file with new key
+5. Deletes original file
+
+**File Name Validation:**
+- Cannot be empty
+- Blocks invalid characters: `< > : " | ? *`
+- Prevents Windows reserved names (CON, PRN, AUX, NUL, COM1-9, LPT1-9)
+- Checks for existing files with same name
+
+**Error Handling:**
+- `400 Bad Request` - Missing or invalid new key
+- `404 Not Found` - Source file not found
+- `409 Conflict` - File with new name already exists
+- `500 Internal Server Error` - Rename operation failed
+
+**Important Notes:**
+- If only a filename is provided (no path), the file's directory path is preserved
+- Full paths can be provided to rename and move in one operation
+- Original file is deleted after successful rename
+- Operation cannot be undone
+
+---
+
 ### Delete File
 
 Delete a single file from a bucket.
