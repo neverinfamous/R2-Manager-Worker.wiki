@@ -475,6 +475,104 @@ PRs will be reviewed for:
 4. Push tag: `git push origin v1.x.x`
 5. Deploy to production: `npx wrangler deploy`
 
+## Adding File Type Support
+
+To add support for new file extensions in uploads, you need to modify three files:
+
+### 1. Update `src/services/api.ts` - File Type Configuration
+
+Define the file type category and MIME types:
+
+```typescript
+// Add new category to FILE_TYPES object
+myCategory: {
+  maxSize: 50 * 1024 * 1024, // 50MB limit
+  description: 'My Category Files',
+  accept: [
+    'application/my-type',
+    'text/plain' // fallback for files without MIME type
+  ]
+}
+```
+
+Then add extension mappings in `getConfigByExtension()`:
+
+```typescript
+'ext1': 'myCategory',
+'ext2': 'myCategory',
+'ext3': 'myCategory'
+```
+
+### 2. Update `src/filegrid.tsx` - File Icons
+
+Add a custom icon function to display the file type visually:
+
+```typescript
+// Add before the generic document icon at the end
+if (ext === 'ext1' || ext === 'ext2' || ext === 'ext3') {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" className="file-type-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+      {/* Your SVG icon here */}
+    </svg>
+  )
+}
+```
+
+**Icon Guidelines:**
+- Use 24x24 viewBox
+- Stroke-based design with `strokeWidth="1.5"`
+- No fill on main elements (let CSS handle color)
+- Keep design simple and recognizable at small sizes
+
+### 3. Update `src/app.tsx` - Upload Instructions
+
+Add your new category to the upload instructions list:
+
+```jsx
+<li>My Category (EXT1, EXT2, EXT3) - up to 50MB</li>
+```
+
+Keep entries:
+- Alphabetical by category name
+- Uppercase extension names
+- Specific size limits per category
+
+### File Type Categories
+
+| Category | Size Limit | Purpose | Examples |
+|----------|-----------|---------|----------|
+| image | 15MB | Images | jpg, png, gif, webp |
+| video | 500MB | Videos | mp4, mov, webm |
+| document | 50MB | Docs & spreadsheets | pdf, docx, xlsx, csv |
+| archive | 500MB | Compressed files | zip, rar, 7z, tar, gz |
+| code | 10MB | Source code | js, ts, py, go, rust |
+| config | 10MB | Config files | toml, jsonc, env, lock |
+| devenv | 1MB | Dev environment | dockerfile, gitignore |
+| dataformat | 50MB | Data formats | feather, avro, ndjson |
+| docs | 10MB | Documentation | nfo |
+
+### Security Considerations
+
+**Never add** these unsafe file types:
+- `.exe`, `.dll`, `.bat`, `.cmd` - Windows executables
+- `.sh`, `.bash`, `.zsh` - Shell scripts
+- `.ps1` - PowerShell scripts
+- `.jar`, `.class` - Java executables
+- `.wasm` - WebAssembly
+- `.msi` - Windows installers
+
+These can bypass Cloudflare Access or pose security risks.
+
+### Testing New Extensions
+
+1. Make changes to all three files
+2. Run linter: `npm run lint`
+3. Build: `npm run build`
+4. Test locally: `npm run dev` (both servers)
+5. Upload a test file with the new extension
+6. Verify icon displays correctly
+7. Deploy: `npx wrangler deploy`
+
 ## Additional Resources
 
 - [React 19 Documentation](https://react.dev/)
