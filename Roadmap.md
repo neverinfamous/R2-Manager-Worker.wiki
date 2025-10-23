@@ -2,15 +2,36 @@
 
 Planned features and enhancements for R2-Manager-Worker.
 
+## Recently Completed ✅
+
+### v1.1.0 - Folder Management (October 23, 2025)
+
+- ✅ **Create Folders** - Create virtual folders with `.keep` placeholder files
+- ✅ **Rename Folders** - Batch rename operations preserving metadata
+- ✅ **Copy Folders** - Copy entire folder structures between buckets
+- ✅ **Move Folders** - Move folders with automatic cleanup
+- ✅ **Delete Folders** - Safe deletion with force confirmation
+- ✅ **Breadcrumb Navigation** - Navigate folder hierarchies with ease
+- ✅ **Visual Folder Display** - Folders appear above files with distinct icons
+- ✅ **Folder Validation** - Real-time name validation with helpful error messages
+
 ## High Priority
 
 ### 📖 Documentation Improvements
 
 - ✅ **GitHub Wiki** - Comprehensive documentation with detailed guides
+- ✅ **Folder Management Guide** - Complete documentation for folder operations
 - ⏳ **Video Tutorials** - Step-by-step deployment and usage videos
 - ⏳ **API Examples** - Code examples for common operations
 
 ## Future Enhancements
+
+### 📁 Enhanced Folder Features
+
+- **Folder Selection** - Select folders for bulk operations
+- **Folder Properties** - View folder size, file count, and metadata
+- **Folder Search** - Search within specific folders
+- **Folder Permissions** - Per-folder access control
 
 ### 🔍 Audit Logging
 

@@ -12,6 +12,7 @@ R2-Manager-Worker supports:
 - 🔄 **Move** - Transfer files between buckets
 - 📋 **Copy** - Duplicate files across buckets
 - 🗑️ **Delete** - Remove single or multiple files
+- 📁 **Folder Navigation** - Browse files within folders ([see Folder Management](Folder-Management))
 
 ## Uploading Files
 

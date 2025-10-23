@@ -11,6 +11,7 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 
 ### Core Features
 - **[Bucket Management](Bucket-Management)** - Create, rename, and delete R2 buckets
+- **[Folder Management](Folder-Management)** - Create, rename, copy, move, and delete folders ✨ NEW
 - **[File Operations](File-Operations)** - Upload, download, move, copy, and delete files
 - **[Signed URLs & Sharing](Signed-URLs-&-Sharing)** - Generate secure shareable links
 
@@ -32,7 +33,8 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 
 Cloudflare's dashboard lacks full-featured R2 file management capabilities. This tool provides:
 
-- **Complete Control** - Self-hosted alternative with advanced file operations
+- **Complete Control** - Self-hosted alternative with advanced file and folder operations
+- **Folder Management** - Hierarchical navigation with breadcrumbs (v1.1.0)
 - **Enterprise SSO** - GitHub authentication via Cloudflare Access Zero Trust
 - **Edge Performance** - Deployed on Cloudflare's global network
 - **Modern Interface** - Beautiful, responsive UI built with React 19

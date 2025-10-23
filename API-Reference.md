@@ -480,6 +480,278 @@ POST /api/files/:bucket/download-zip
 
 ---
 
+## Folder Management
+
+### List Files with Folders
+
+List objects and folders in a bucket with pagination support.
+
+```http
+GET /api/files/:bucket
+```
+
+**URL Parameters:**
+- `:bucket` - The bucket name
+
+**Query Parameters:**
+- `limit` (optional, default: 20) - Number of objects to return per page
+- `cursor` (optional) - Pagination cursor from previous response
+- `prefix` (optional) - Folder path to list contents from
+- `skipCache` (optional, default: false) - Set to `true` to bypass cache
+
+**Response:**
+```json
+{
+  "objects": [
+    {
+      "key": "file.jpg",
+      "size": 1048576,
+      "uploaded": "2024-01-01T00:00:00.000Z",
+      "url": "https://your-domain.com/api/files/bucket/download/file.jpg?ts=123456&sig=abc123"
+    }
+  ],
+  "folders": ["images", "documents", "reports"],
+  "pagination": {
+    "cursor": "next-page-cursor",
+    "hasMore": true
+  }
+}
+```
+
+**Notes:**
+- The `folders` array contains folder names detected via `delimiter=/`
+- Folders are extracted from R2's `delimitedPrefixes`
+- Use `prefix` parameter to navigate into folders
+
+---
+
+### Create Folder
+
+Create a new folder by creating a `.keep` placeholder file.
+
+```http
+POST /api/folders/:bucket/create
+```
+
+**URL Parameters:**
+- `:bucket` - The bucket name
+
+**Request Body:**
+```json
+{
+  "folderName": "my-folder"
+}
+```
+
+**Folder Name Validation:**
+- Only letters (a-z, A-Z), numbers (0-9), hyphens (-), underscores (_), and forward slashes (/)
+- Cannot start or end with `/`
+- Cannot contain consecutive slashes (`//`)
+
+**Response:**
+```json
+{
+  "success": true,
+  "folderPath": "my-folder/"
+}
+```
+
+**Notes:**
+- Creates a `.keep` placeholder file at `folderName/.keep`
+- Ensures folder exists even when empty
+- Supports nested folders using `/` (e.g., `parent/child/grandchild`)
+
+---
+
+### Rename Folder
+
+Rename a folder by copying all objects to a new prefix and deleting the originals.
+
+```http
+PATCH /api/folders/:bucket/rename
+```
+
+**URL Parameters:**
+- `:bucket` - The bucket name
+
+**Request Body:**
+```json
+{
+  "oldPath": "old-folder",
+  "newPath": "new-folder"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "copied": 45,
+  "failed": 2
+}
+```
+
+**Process:**
+1. Lists all objects with `oldPath` prefix
+2. For each object, copies to `newPath` prefix
+3. Deletes all objects from `oldPath`
+4. Processes in batches of 100 with 300ms delays
+
+**Important Notes:**
+- This is a batch operation that may take time for large folders
+- All nested folders and files are renamed
+- Metadata is preserved during copy
+- Operation cannot be undone
+
+---
+
+### Copy Folder
+
+Copy a folder and all its contents to another bucket.
+
+```http
+POST /api/folders/:sourceBucket/:folderPath/copy
+```
+
+**URL Parameters:**
+- `:sourceBucket` - Source bucket name
+- `:folderPath` - Folder path to copy (URL-encoded)
+
+**Request Body:**
+```json
+{
+  "destinationBucket": "target-bucket",
+  "destinationPath": "new-folder"
+}
+```
+
+**Request Body Parameters:**
+- `destinationBucket` (required) - Target bucket name
+- `destinationPath` (optional) - New folder path in destination (defaults to same path)
+
+**Response:**
+```json
+{
+  "success": true,
+  "copied": 120,
+  "failed": 2
+}
+```
+
+**Process:**
+1. Lists all objects with folder prefix in source bucket
+2. For each object:
+   - Fetches from source
+   - Uploads to destination with new path
+3. Source folder remains unchanged
+4. Processes in batches with rate limiting
+
+**Example:**
+```bash
+# Copy 'images' folder from bucket-a to bucket-b as 'archived-images'
+POST /api/folders/bucket-a/images/copy
+Content-Type: application/json
+
+{
+  "destinationBucket": "bucket-b",
+  "destinationPath": "archived-images"
+}
+```
+
+---
+
+### Move Folder
+
+Move a folder and all its contents to another bucket.
+
+```http
+POST /api/folders/:sourceBucket/:folderPath/move
+```
+
+**URL Parameters:**
+- `:sourceBucket` - Source bucket name
+- `:folderPath` - Folder path to move (URL-encoded)
+
+**Request Body:**
+```json
+{
+  "destinationBucket": "target-bucket",
+  "destinationPath": "new-folder"
+}
+```
+
+**Request Body Parameters:**
+- `destinationBucket` (required) - Target bucket name
+- `destinationPath` (optional) - New folder path in destination
+
+**Response:**
+```json
+{
+  "success": true,
+  "moved": 85,
+  "failed": 1
+}
+```
+
+**Process:**
+1. Copies all objects to destination (same as copy operation)
+2. Deletes all objects from source folder
+3. Source folder is removed after successful move
+
+**Important Notes:**
+- This is a copy + delete operation
+- If copy succeeds but delete fails, you may have duplicates
+- Cannot be undone
+- Large folders may take significant time
+
+---
+
+### Delete Folder
+
+Delete a folder and optionally all its contents.
+
+```http
+DELETE /api/folders/:bucket/:folderPath
+```
+
+**URL Parameters:**
+- `:bucket` - The bucket name
+- `:folderPath` - Folder path to delete (URL-encoded)
+
+**Query Parameters:**
+- `force` (optional, default: false) - Set to `true` to delete all contents
+
+**Response without force (folder contains files):**
+```json
+{
+  "success": false,
+  "fileCount": 45,
+  "message": "Folder contains files. Use force=true to delete."
+}
+```
+
+**Response with force:**
+```json
+{
+  "success": true,
+  "deleted": 45
+}
+```
+
+**Process:**
+1. Lists all objects with folder prefix
+2. Counts total files
+3. If `force=false` and files exist, returns file count for confirmation
+4. If `force=true`, deletes all objects in batches
+5. Processes in batches of 100 with 300ms delays
+
+**Safety Features:**
+- Requires explicit `force=true` for non-empty folders
+- Returns file count for user confirmation
+- Batch processing with rate limiting
+
+---
+
 ## Static Assets
 
 ### Site Manifest
