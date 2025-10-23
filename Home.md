@@ -16,7 +16,8 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 - **[Signed URLs & Sharing](Signed-URLs-&-Sharing)** - Generate secure shareable links
 
 ### User Interface
-- **Light/Dark Mode** - Auto-detects system preference with manual toggle (System → Light → Dark) ✨ NEW
+- **Smart Filtering** - Real-time filtering by filename/folder name with type filters ✨ NEW (v1.1.1)
+- **Light/Dark Mode** - Auto-detects system preference with manual toggle (System → Light → Dark)
 
 ### Development
 - **[Development Guide](Development-Guide)** - Local development setup and workflow
@@ -37,6 +38,7 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 Cloudflare's dashboard lacks full-featured R2 file management capabilities. This tool provides:
 
 - **Complete Control** - Self-hosted alternative with advanced file and folder operations
+- **Smart Filtering** - Real-time client-side filtering with type filters (All/Files/Folders)
 - **Folder Management** - Hierarchical navigation with breadcrumbs
 - **Enterprise SSO** - GitHub authentication via Cloudflare Access Zero Trust
 - **Edge Performance** - Deployed on Cloudflare's global network

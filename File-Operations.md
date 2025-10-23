@@ -404,23 +404,74 @@ For large-scale deletions:
 
 ### Sort Options
 
-- **By Name** - Alphabetically A-Z
-- **By Size** - Largest to smallest
-- **By Date** - Newest to oldest (default)
+Click the sort dropdown in the toolbar to choose:
+- **By Name** - Alphabetically A-Z or Z-A
+- **By Size** - Largest to smallest or smallest to largest
+- **By Type** - Group by file extension
+- **By Date** - Newest to oldest (default) or oldest to newest
 
-### Search Files
+### Filter Files and Folders
 
-Type in the search box to filter by filename:
-- Real-time filtering
-- Case-insensitive
-- Partial matches supported
+**NEW in v1.1.1:** Advanced client-side filtering to quickly find files in large buckets.
+
+**Filter Bar Location:**
+- Positioned above the file action buttons
+- Always visible for easy access
+- Works in both grid and list views
+
+**How to Filter:**
+
+1. **Text Search:**
+   - Type in the search box to filter by filename or folder name
+   - Searches file/folder names only (not full paths)
+   - Real-time filtering as you type
+   - Case-insensitive matching
+   - Partial matches supported (e.g., "report" finds "monthly-report.pdf", "Q4-Report.xlsx")
+
+2. **Type Filters:**
+   - **All** - Shows both files and folders (default)
+   - **Files Only** - Shows only files, hides folders
+   - **Folders Only** - Shows only folders, hides files
+
+3. **Clear Filter:**
+   - Click the **✕** button to clear the text filter
+   - Reset type filter to "All" to show everything
+
+**Match Counter:**
+- Shows filtered results count (e.g., "23 of 156")
+- Only appears when filter is active
+- Updates in real-time as you type
+
+**Features:**
+- ✅ Real-time filtering - Results update instantly
+- ✅ Case-insensitive - Matches regardless of capitalization
+- ✅ Works with selections - Selected files remain selected
+- ✅ Works with all views - Filter in grid or list view
+- ✅ Mobile-friendly - Responsive layout on small screens
+
+**Examples:**
+
+| Filter Text | Type Filter | Results |
+|-------------|-------------|---------|
+| report | All | All files and folders with "report" in name |
+| .pdf | Files Only | All PDF files |
+| backup | Folders Only | All folders with "backup" in name |
+| 2024 | All | Files and folders from 2024 |
+| invoice | Files Only | Files named "invoice-jan.pdf", "annual-invoice.xlsx", etc. |
+
+**Use Cases:**
+- Quickly locate specific files in buckets with hundreds of items
+- Find all files of a certain type (e.g., all PDFs)
+- Locate folders for organization
+- Filter before performing bulk operations (delete, move, copy)
+- Search by date, project name, or any naming pattern
 
 ### Pagination
 
-Large buckets show files in pages:
-- Customize page size (10, 25, 50)
-- Navigate with Next/Previous buttons
-- Jump to specific page
+Large buckets load efficiently:
+- Up to 1000 items loaded per request
+- Infinite scroll for seamless browsing
+- Filter applies to all loaded items
 
 ## File Details
 

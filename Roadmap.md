@@ -4,6 +4,16 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ## Recently Completed ✅
 
+### v1.1.1 - File & Folder Filtering (October 23, 2025)
+
+- ✅ **Smart Filtering** - Real-time client-side filtering by filename or folder name
+- ✅ **Type Filters** - Filter by All/Files Only/Folders Only
+- ✅ **Match Counter** - Shows filtered results count (e.g., "23 of 156")
+- ✅ **Clear Button** - Quick clear filter with ✕ button
+- ✅ **Responsive Design** - Mobile-friendly filter bar layout
+- ✅ **Case-Insensitive Search** - Matches regardless of capitalization
+- ✅ **Works with All Views** - Filter in both grid and list views
+
 ### v1.1.0 - Folder Management (October 23, 2025)
 
 - ✅ **Create Folders** - Create virtual folders with `.keep` placeholder files
@@ -95,13 +105,17 @@ Add and manage custom metadata on files:
 - Bulk metadata operations
 - Metadata templates
 
-### 🔎 Advanced Search
+### 🔎 Advanced Search & Filtering
 
-Enhanced search capabilities:
-- Full-text search across file names
-- Filter by size, date, type
-- Search within buckets
-- Saved searches
+Enhanced search and filtering capabilities:
+- ⏳ **Regex Support** - Use regular expressions in filter text
+- ⏳ **Extension Filters** - Filter by file extensions (.pdf, .jpg, etc.)
+- ⏳ **Size Filters** - Filter by file size ranges
+- ⏳ **Date Filters** - Filter by upload date ranges
+- ⏳ **Fuzzy Search** - Match with typos and variations
+- ⏳ **Saved Filters** - Save and reuse common filter patterns
+- ⏳ **Search History** - Access recent searches
+- ⏳ **Highlighted Matches** - Highlight matching text in results
 
 ### 📊 Analytics Dashboard
 
