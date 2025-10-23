@@ -1,7 +1,5 @@
 # Advanced Filtering Guide
 
-**Last Updated:** October 23, 2025 | **Version:** 1.1
-
 This guide covers the comprehensive filtering system in R2 Bucket Manager, including basic text filtering and advanced filters for extensions, file size, and upload dates.
 
 ---
