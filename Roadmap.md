@@ -4,7 +4,7 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ## Recently Completed ✅
 
-### v1.1.1 - File & Folder Filtering (October 23, 2025)
+### v1.0 - File & Folder Filtering (October 23, 2025)
 
 - ✅ **Smart Filtering** - Real-time client-side filtering by filename or folder name
 - ✅ **Type Filters** - Filter by All/Files Only/Folders Only
@@ -13,9 +13,6 @@ Planned features and enhancements for R2-Manager-Worker.
 - ✅ **Responsive Design** - Mobile-friendly filter bar layout
 - ✅ **Case-Insensitive Search** - Matches regardless of capitalization
 - ✅ **Works with All Views** - Filter in both grid and list views
-
-### v1.1.0 - Folder Management (October 23, 2025)
-
 - ✅ **Create Folders** - Create virtual folders with `.keep` placeholder files
 - ✅ **Rename Folders** - Batch rename operations preserving metadata
 - ✅ **Copy Folders** - Copy entire folder structures between buckets
@@ -27,21 +24,7 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ## High Priority
 
-### 📖 Documentation Improvements
-
-- ✅ **GitHub Wiki** - Comprehensive documentation with detailed guides
-- ✅ **Folder Management Guide** - Complete documentation for folder operations
-- ⏳ **Video Tutorials** - Step-by-step deployment and usage videos
-- ⏳ **API Examples** - Code examples for common operations
-
 ## Future Enhancements
-
-### 📁 Enhanced Folder Features
-
-- **Folder Selection** - Select folders for bulk operations
-- **Folder Properties** - View folder size, file count, and metadata
-- **Folder Search** - Search within specific folders
-- **Folder Permissions** - Per-folder access control
 
 ### 🔍 Audit Logging
 
@@ -116,14 +99,6 @@ Enhanced search and filtering capabilities:
 - ⏳ **Saved Filters** - Save and reuse common filter patterns
 - ⏳ **Search History** - Access recent searches
 - ⏳ **Highlighted Matches** - Highlight matching text in results
-
-### 📊 Analytics Dashboard
-
-Usage statistics and insights:
-- Storage usage by bucket
-- Upload/download trends
-- User activity metrics
-- Cost estimation
 
 ### 🔄 Scheduled Operations
 
