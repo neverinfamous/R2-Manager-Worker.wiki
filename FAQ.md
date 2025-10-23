@@ -188,6 +188,31 @@ Not significantly - rate limiting is necessary to avoid hitting Cloudflare API l
 - Using tools like `rclone` for bulk operations
 - Breaking operations into smaller batches
 
+## User Interface
+
+### How do I change the theme (light/dark mode)?
+
+Click the theme toggle button in the header (next to the Logout button) to cycle through:
+- **System** - Automatically follows your OS/browser theme preference
+- **Light** - Force light mode
+- **Dark** - Force dark mode
+
+Your preference is saved and persists across sessions.
+
+### Does the theme change automatically with my system settings?
+
+Yes! When in "System" mode (the default), the application automatically detects and follows your operating system's theme preference. If you change your OS theme while the app is open, it updates instantly.
+
+### Can I customize the theme colors?
+
+Yes! The theme system uses CSS custom properties (variables) that can be customized:
+1. Fork the repository
+2. Edit `src/styles/themes.css`
+3. Modify color values for light/dark themes
+4. Deploy your customized version
+
+See the [Development Guide](Development-Guide#theme-system-architecture) for technical details.
+
 ## Development
 
 ### Can I contribute to the project?

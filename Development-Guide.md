@@ -67,10 +67,19 @@ R2-Manager-Worker/
 │   ├── app.tsx              # Main application component
 │   ├── filegrid.tsx         # File browser with grid/list views
 │   ├── main.tsx             # React entry point
-│   ├── app.css              # Global styles
-│   └── services/
-│       ├── api.ts           # HTTP client & API calls
-│       └── auth.ts          # Authentication utilities
+│   ├── app.css              # Global styles with CSS variables
+│   ├── components/
+│   │   └── ThemeToggle.tsx  # Theme toggle button component
+│   ├── contexts/
+│   │   └── ThemeContext.tsx # Theme state management
+│   ├── hooks/
+│   │   └── useTheme.ts      # Theme hook for components
+│   ├── services/
+│   │   ├── api.ts           # HTTP client & API calls
+│   │   └── auth.ts          # Authentication utilities
+│   └── styles/
+│       ├── themes.css       # CSS variable definitions
+│       └── ThemeToggle.css  # Theme toggle button styles
 │
 ├── worker/                   # Backend Worker code
 │   ├── index.ts             # Worker runtime & API endpoints
@@ -466,6 +475,114 @@ PRs will be reviewed for:
 - Security implications
 - Performance impact
 - Documentation updates
+
+## Theme System Architecture
+
+R2 Bucket Manager includes a comprehensive theme system with light/dark mode support:
+
+### Architecture Overview
+
+**Components:**
+- `ThemeContext.tsx` - React Context for theme state management
+- `useTheme.ts` - Custom hook for accessing theme context
+- `ThemeToggle.tsx` - UI component for theme switching
+- `themes.css` - CSS custom properties for all colors
+- `app.css` - Styles using CSS variables
+
+### Theme Implementation
+
+**How It Works:**
+1. `ThemeProvider` wraps the entire application in `main.tsx`
+2. Theme preference is stored in `localStorage` (key: `r2-manager-theme`)
+3. System preference is detected via `prefers-color-scheme` media query
+4. Theme is applied via `data-theme` attribute on `<html>` element
+5. All colors reference CSS custom properties (`var(--color-name)`)
+
+**Theme Modes:**
+- `system` - Follows OS/browser preference (default)
+- `light` - Force light mode
+- `dark` - Force dark mode
+
+**Color Variables:**
+```css
+/* Light Theme */
+--bg-primary: #ffffff
+--text-primary: #111827
+--accent-blue: #2563eb
+
+/* Dark Theme */
+--bg-primary: #111827
+--text-primary: rgba(255, 255, 255, 0.87)
+--accent-blue: #2563eb
+```
+
+### Adding New Colors
+
+1. **Define in `themes.css`:**
+```css
+:root[data-theme="light"] {
+  --my-color: #hexcode;
+}
+
+:root[data-theme="dark"] {
+  --my-color: #hexcode;
+}
+```
+
+2. **Use in `app.css`:**
+```css
+.my-element {
+  background: var(--my-color);
+}
+```
+
+### Theme Toggle Usage
+
+**In Components:**
+```typescript
+import { useTheme } from '../hooks/useTheme'
+
+function MyComponent() {
+  const { theme, resolvedTheme, setTheme } = useTheme()
+  
+  // theme: 'light' | 'dark' | 'system'
+  // resolvedTheme: 'light' | 'dark'
+  // setTheme: (theme: ThemeMode) => void
+}
+```
+
+**Cycle Through Themes:**
+```typescript
+const cycleTheme = () => {
+  if (theme === 'system') setTheme('light')
+  else if (theme === 'light') setTheme('dark')
+  else setTheme('system')
+}
+```
+
+### Testing Themes
+
+**Manual Testing:**
+1. Click theme toggle button in header
+2. Verify smooth transition between themes
+3. Check localStorage persistence (reload page)
+4. Test system theme detection (change OS theme)
+
+**Browser DevTools:**
+1. Open DevTools → Application → Local Storage
+2. Check for `r2-manager-theme` key
+3. Change OS theme: DevTools → Rendering → Emulate CSS prefers-color-scheme
+
+### Color Contrast Guidelines
+
+All colors meet WCAG 2.1 AA standards:
+- **Normal text:** 4.5:1 contrast ratio minimum
+- **Large text:** 3:1 contrast ratio minimum
+- **Interactive elements:** 3:1 contrast ratio minimum
+
+Use online tools to verify:
+- [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)
+- [Coolors Contrast Checker](https://coolors.co/contrast-checker)
 
 ## Release Process
 
