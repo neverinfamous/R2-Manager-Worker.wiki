@@ -7,7 +7,7 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 ### Getting Started
 - **[Installation & Setup](Installation-&-Setup)** - Complete guide to deploying your own instance
 - **[Quick Start Guide](Quick-Start-Guide)** - Get up and running in minutes
-- **[Configuration Reference](Configuration-Reference)** - Environment variables, secrets, and Wrangler configuration
+- **[Configuration Reference](Configuration-Reference)** - Environment variables, secrets, Wrangler configuration, and hiding buckets
 
 ### Core Features
 - **[Bucket Management](Bucket-Management)** - Create, rename, and delete R2 buckets

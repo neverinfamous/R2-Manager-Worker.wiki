@@ -351,6 +351,134 @@ binding = "ASSETS"
 
 ---
 
+## Hiding Buckets
+
+You can configure R2 Bucket Manager to hide specific buckets from the UI. This is useful for:
+
+- System or internal buckets that shouldn't be modified
+- Buckets managed by other applications
+- Sensitive buckets that require different access controls
+- Backup or archive buckets that don't need regular access
+
+### Configuration
+
+Hidden buckets are defined in the `systemBuckets` array in `worker/index.ts`.
+
+**Location:** `worker/index.ts` (around line 373)
+
+**Default configuration:**
+```typescript
+const systemBuckets = ['r2-bucket', 'sqlite-mcp-server-wiki'];
+```
+
+### How to Hide Buckets
+
+1. **Edit `worker/index.ts`:**
+   ```typescript
+   // Locate this section in the file
+   const systemBuckets = ['r2-bucket', 'sqlite-mcp-server-wiki', 'your-bucket-name'];
+   ```
+
+2. **Add your bucket name(s) to the array:**
+   ```typescript
+   const systemBuckets = [
+     'r2-bucket',
+     'sqlite-mcp-server-wiki',
+     'blog-wiki',           // Add your bucket name
+     'internal-data',       // Add multiple buckets
+     'system-backups'       // as needed
+   ];
+   ```
+
+3. **Deploy the changes:**
+   ```bash
+   npx wrangler deploy
+   ```
+
+### Example Use Cases
+
+#### Hide a single bucket
+```typescript
+const systemBuckets = ['r2-bucket', 'sqlite-mcp-server-wiki', 'blog-wiki'];
+```
+
+#### Hide multiple buckets
+```typescript
+const systemBuckets = [
+  'r2-bucket',
+  'sqlite-mcp-server-wiki',
+  'wiki-content',
+  'cdn-assets',
+  'backup-2024',
+  'internal-logs'
+];
+```
+
+#### Hide all system buckets with a naming pattern
+If your system buckets follow a naming pattern, you could modify the filter logic:
+
+```typescript
+// Example: Hide all buckets starting with 'system-' or 'internal-'
+const filteredBuckets = (data.result.buckets || []).filter((b: { name: string }) => {
+  const isSystemBucket = systemBuckets.includes(b.name);
+  const hasSystemPrefix = b.name.startsWith('system-') || b.name.startsWith('internal-');
+  return !isSystemBucket && !hasSystemPrefix;
+});
+```
+
+### Important Notes
+
+- **Hidden buckets are completely filtered** - They won't appear in the UI or be accessible through the R2 Manager
+- **Bucket names are case-sensitive** - Ensure exact matches including capitalization
+- **Changes require deployment** - Edit and redeploy to apply changes
+- **No runtime configuration** - This setting must be configured in code (not via environment variables)
+- **Hidden ≠ Deleted** - Buckets still exist in your account and can be accessed via Cloudflare Dashboard or API
+
+### Security Considerations
+
+Hiding buckets provides **UI-level filtering only**. It does not:
+- Restrict API access to the buckets
+- Provide additional security controls
+- Prevent access via Cloudflare Dashboard or API
+
+For true access restrictions, use:
+- Cloudflare Access policies
+- R2 bucket policies
+- API token permissions
+
+### Verifying Configuration
+
+After deployment, verify the buckets are hidden:
+
+1. **Access your R2 Manager UI**
+2. **Check the bucket list** - Hidden buckets should not appear
+3. **Check browser console** - No errors should appear related to bucket filtering
+
+### Troubleshooting
+
+**Bucket still appears after deployment:**
+- Verify bucket name matches exactly (case-sensitive)
+- Clear browser cache and reload
+- Check deployment succeeded: `npx wrangler deployments list`
+
+**Added bucket but deployment failed:**
+- Check TypeScript syntax is correct
+- Ensure array syntax is valid (commas between items)
+- Run `npm run build` locally to catch errors before deployment
+
+**Want to temporarily show hidden buckets:**
+- Comment out the bucket name in the array:
+  ```typescript
+  const systemBuckets = [
+    'r2-bucket',
+    // 'blog-wiki',  // Temporarily shown
+    'sqlite-mcp-server-wiki'
+  ];
+  ```
+- Redeploy to apply changes
+
+---
+
 ## Complete Example Configuration
 
 ### .env
