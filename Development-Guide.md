@@ -43,21 +43,73 @@ npm run dev
 - Frontend available at: `http://localhost:5173`
 - Hot module replacement (HMR) enabled
 - React Fast Refresh for instant updates
+- Watches `src/` directory for changes
 
 **Terminal 2: Wrangler Worker (Backend)**
 ```bash
-npx wrangler dev
+npx wrangler dev --config wrangler.dev.toml --local
 ```
 - Worker API available at: `http://localhost:8787`
-- Automatic reload on file changes
-- Local bindings for R2 and D1
+- Automatic reload on `worker/` code changes
+- Uses local bindings with mock data (no remote resources)
+- `wrangler.dev.toml` skips the frontend build step for faster startup
 
 ### Important Notes
 
 - **Authentication is disabled** on localhost during development
-- JWT validation is skipped for local requests
-- No secrets required for local development (uses `--local` flag)
-- To test with remote resources, use: `npx wrangler dev --remote`
+- JWT validation is automatically skipped for requests from localhost
+- CORS is configured to allow `http://localhost:5173` origin with credentials
+- **No Cloudflare secrets required** - returns mock bucket data for local testing
+- The `.env` file is already configured to point to `http://localhost:8787`
+- Mock data includes a single `dev-bucket` for UI testing
+- To test with real R2 buckets, deploy to production and test there
+
+### Troubleshooting Development Servers
+
+**Port already in use:**
+```powershell
+# Windows PowerShell: Kill processes on specific ports
+$port5173 = Get-NetTCPConnection -LocalPort 5173 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique
+$port8787 = Get-NetTCPConnection -LocalPort 8787 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique
+foreach ($p in $port5173) { taskkill /F /PID $p }
+foreach ($p in $port8787) { taskkill /F /PID $p }
+```
+
+**Check if servers are running:**
+```powershell
+# Windows PowerShell
+Get-NetTCPConnection -LocalPort 5173,8787 -ErrorAction SilentlyContinue | Select-Object LocalPort, State
+```
+
+**Wrangler won't start:**
+- Make sure you're using `wrangler.dev.toml` config
+- Check for TypeScript errors in `worker/index.ts`
+- Try deleting `.wrangler/` directory and restarting
+
+**Vite won't start:**
+- Check for port conflicts
+- Delete `node_modules/.vite/` cache
+- Restart with `npm run dev`
+
+### Development Server Architecture
+
+The local development setup uses two separate servers:
+
+1. **Vite (Port 5173)**: Serves the React frontend with HMR
+   - Watches: `src/**/*`
+   - Config: `vite.config.ts` and `.env`
+   - No backend logic
+
+2. **Wrangler (Port 8787)**: Runs the Worker with local bindings
+   - Watches: `worker/**/*`
+   - Config: `wrangler.dev.toml`
+   - Handles API requests from frontend
+
+**CORS and Authentication Flow:**
+- Frontend sends requests to `http://localhost:8787/api/*`
+- Worker detects localhost origin and skips JWT validation
+- Worker sets CORS headers to allow `http://localhost:5173` with credentials
+- No Cloudflare Access involved in local development
 
 ## Project Structure
 
