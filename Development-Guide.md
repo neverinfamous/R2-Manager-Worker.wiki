@@ -723,6 +723,7 @@ Keep entries:
 **Complete list of supported file types and size limits:**
 
 - **Archives** (7Z, GZ, RAR, TAR, ZIP) - up to 500MB
+- **Audio** (AAC, FLAC, M4A, MP3, OGG, OPUS, WAV) - up to 100MB
 - **Code** (CSS, GO, HTML, Java, JS, Rust, TS, Python, etc.) - up to 10MB
 - **Config & Metadata** (CONF, ENV, INI, JSON, JSONC, LOCK, TOML, etc.) - up to 10MB
 - **Data Formats** (AVRO, FEATHER, NDJSON) - up to 50MB
@@ -730,23 +731,26 @@ Keep entries:
 - **Dev Environment** (Dockerfile, editorconfig, .gitignore, nvmrc, etc.) - up to 1MB
 - **Documents** (CSV, Excel, Markdown, PDF, PowerPoint, TXT, Word, etc.) - up to 50MB
 - **Documentation** (NFO) - up to 10MB
+- **Fonts** (EOT, OTF, TTF, WOFF, WOFF2) - up to 10MB
 - **Images** (AVIF, BMP, GIF, HEIC, JPG, PNG, PSD, SVG, WebP) - up to 15MB
 - **Jupyter Notebooks** (.ipynb) - up to 10MB
-- **Videos** (AVI, MKV, MOV, MP4, WebM, WMV) - up to 500MB
+- **Videos** (3GP, AVI, FLV, M4V, MKV, MOV, MP4, MPEG, OGG, WebM, WMV) - up to 500MB
 
 **Category Mapping:**
 
 | Category | Size Limit | Purpose | Extensions |
 |----------|-----------|---------|------------|
 | archive | 500MB | Compressed files | 7z, gz, rar, tar, zip |
+| audio | 100MB | Audio files | aac, flac, m4a, mp3, oga, ogg, opus, wav |
 | code | 10MB | Source code | css, go, html, java, js, py, rb, rs, swift, ts, etc. |
 | config | 10MB | Config files | conf, env, ini, json, jsonc, lock, toml |
 | dataformat | 50MB | Data formats | avro, feather, ndjson |
 | devenv | 1MB | Dev environment | dockerfile, editorconfig, gitignore, nvmrc, browserslistrc |
 | document | 50MB | Docs & spreadsheets | csv, db, doc, docx, md, parquet, pdf, ppt, pptx, rtf, sqlite, txt, xls, xlsx |
 | docs | 10MB | Documentation | nfo |
+| font | 10MB | Font files | eot, otf, ttf, woff, woff2 |
 | image | 15MB | Images | avif, bmp, gif, heic, jpg, jpeg, png, psd, svg, webp |
-| video | 500MB | Videos | avi, mkv, mov, mp4, webm, wmv |
+| video | 500MB | Videos | 3gp, 3g2, avi, flv, m4v, mkv, mov, mp4, mpeg, mpg, mpeg4, ogg, ogv, webm, wmv |
 
 ### Security Considerations
 

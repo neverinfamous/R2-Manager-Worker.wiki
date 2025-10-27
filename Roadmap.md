@@ -4,7 +4,7 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ## Recently Completed ✅
 
-### v1.1.0 - Bulk Bucket Deletion (October 27, 2025)
+### v1.2.0 - Bulk Bucket Deletion (October 27, 2025)
 
 - ✅ **Bulk Selection** - Select multiple buckets with checkboxes and visual highlighting
 - ✅ **Bulk Action Toolbar** - Persistent toolbar showing selection count with "Clear Selection" and "Delete Selected" buttons
@@ -16,7 +16,7 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ### v1.1 - Advanced Filtering System (October 23, 2025)
 
-- ✅ **Extension Filter** - Filter by file extensions with quick presets (Images, Documents, Videos, Code, Archives)
+- ✅ **Extension Filter** - Filter by file extensions with quick presets (Images, Documents, Videos, Audio, Code, Archives, Fonts)
 - ✅ **Size Filter** - Filter by file size with preset ranges (< 1MB, 1-10MB, 10-50MB, 50-100MB, > 100MB) and custom ranges
 - ✅ **Date Filter** - Filter by upload date with presets (Today, Last 7/30/90 Days, This Year) and custom date ranges
 - ✅ **Active Filter Badges** - Visual badges showing all active filters with individual removal

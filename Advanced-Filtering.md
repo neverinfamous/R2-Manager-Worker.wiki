@@ -65,11 +65,13 @@ One-click filters for common file type groups:
 
 | Button | Extensions Included |
 |--------|-------------------|
-| 📷 **Images** | `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, `.heic`, `.svg`, `.bmp` |
-| 📄 **Documents** | `.pdf`, `.doc`, `.docx`, `.xls`, `.xlsx`, `.ppt`, `.pptx`, `.txt`, `.csv` |
-| 🎬 **Videos** | `.mp4`, `.mov`, `.webm` |
+| 📷 **Images** | `.jpg`, `.jpeg`, `.png`, `.gif`, `.webp`, `.avif`, `.heic`, `.svg`, `.bmp`, `.psd` |
+| 📄 **Documents** | `.pdf`, `.doc`, `.docx`, `.xls`, `.xlsx`, `.ppt`, `.pptx`, `.txt`, `.csv`, `.md`, `.rtf` |
+| 🎬 **Videos** | `.mp4`, `.mov`, `.webm`, `.avi`, `.mkv`, `.wmv`, `.flv`, `.mpeg`, `.mpg`, `.3gp`, `.m4v`, `.ogg`, `.ogv` |
+| 🎵 **Audio** | `.mp3`, `.wav`, `.flac`, `.aac`, `.m4a`, `.ogg`, `.oga`, `.opus` |
 | 💻 **Code** | `.js`, `.ts`, `.jsx`, `.tsx`, `.py`, `.java`, `.cpp`, `.cs`, `.go`, `.rs`, `.html`, `.css`, `.json`, `.xml`, `.yaml`, `.yml`, `.sql` |
 | 📦 **Archives** | `.zip`, `.rar`, `.7z`, `.tar`, `.gz` |
+| 🔤 **Fonts** | `.ttf`, `.otf`, `.woff`, `.woff2`, `.eot` |
 
 **How to Use Quick Filters:**
 1. Click the **Extensions** button

@@ -9,8 +9,8 @@ R2-Manager-Worker provides full folder management capabilities built on top of R
 **Key Features:**
 - 📁 Create folders with placeholder `.keep` files
 - ✏️ Rename folders (batch copy + delete operations)
-- 📋 Copy folders between buckets and to folders within buckets (v1.1.1)
-- 🔄 Move folders between buckets and to folders within buckets (v1.1.1)
+- 📋 Copy folders between buckets and to folders within buckets (v1.2.0)
+- 🔄 Move folders between buckets and to folders within buckets (v1.2.0)
 - 🗑️ Delete folders and all contents
 - 🧭 Breadcrumb navigation for folder hierarchy
 - 👁️ Visual folder display with distinct icons
@@ -196,7 +196,7 @@ Content-Type: application/json
 
 ## Copying Folders
 
-Copy a folder and all its contents to another bucket or to a folder within the same/different bucket (v1.1.1).
+Copy a folder and all its contents to another bucket or to a folder within the same/different bucket (v1.2.0).
 
 ### Via Web UI
 
@@ -209,7 +209,7 @@ Copy a folder and all its contents to another bucket or to a folder within the s
 
 Source folder remains unchanged.
 
-### New Features (v1.1.1)
+### New Features (v1.2.0)
 
 - ✅ **Same-Bucket Copies** - Create folder duplicates within the same bucket
 - ✅ **Folder Targeting** - Copy to specific folder locations
@@ -283,7 +283,7 @@ POST /api/folders/my-bucket/reports/copy
 
 ## Moving Folders
 
-Move a folder and all its contents to another bucket or to a folder within the same/different bucket (v1.1.1).
+Move a folder and all its contents to another bucket or to a folder within the same/different bucket (v1.2.0).
 
 ### Via Web UI
 
@@ -296,7 +296,7 @@ Move a folder and all its contents to another bucket or to a folder within the s
 
 Source folder is removed after successful move.
 
-### New Features (v1.1.1)
+### New Features (v1.2.0)
 
 - ✅ **Same-Bucket Moves** - Reorganize folders within the same bucket
 - ✅ **Folder Targeting** - Move to specific folder locations

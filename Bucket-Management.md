@@ -10,7 +10,7 @@ Bucket management is the core functionality of R2-Manager-Worker. You can:
 - **List** all buckets with their sizes
 - **Rename** buckets
 - **Delete** buckets (with optional force delete of all objects)
-- **Bulk Delete** multiple buckets at once (v1.1.0+)
+- **Bulk Delete** multiple buckets at once (v1.2.0+)
 
 ## Creating Buckets
 
@@ -124,7 +124,7 @@ curl -X DELETE https://YOUR_DOMAIN/api/buckets/my-bucket
 curl -X DELETE https://YOUR_DOMAIN/api/buckets/my-bucket?force=true
 ```
 
-### Bulk Bucket Deletion (v1.1.0+)
+### Bulk Bucket Deletion (v1.2.0+)
 
 Delete multiple buckets at once from the main bucket list page.
 

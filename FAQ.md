@@ -11,7 +11,7 @@ R2-Manager-Worker is a web application for managing Cloudflare R2 buckets with e
 ### Why should I use this instead of the Cloudflare dashboard?
 
 The Cloudflare dashboard has limited R2 management capabilities. R2-Manager-Worker provides:
-- Bulk bucket deletion with progress tracking (v1.1.0)
+- Bulk bucket deletion with progress tracking (v1.2.0)
 - Bulk file operations (download multiple files as ZIP)
 - File move/copy between buckets
 - Signed URL generation for easy file sharing
@@ -110,13 +110,18 @@ Most endpoints require authentication. The following are public:
 
 ### What file types can I upload?
 
-All file types are supported! The application handles:
-- Documents (PDF, Word, Excel)
-- Images (JPG, PNG, GIF, WebP)
-- Videos (MP4, WebM, etc.)
-- Archives (ZIP, RAR, etc.)
-- Code files
-- Any other binary or text files
+The application supports a wide range of file types commonly used in R2 buckets:
+- **Documents** (PDF, Word, Excel, PowerPoint, TXT, Markdown, CSV)
+- **Images** (JPG, PNG, GIF, WebP, AVIF, HEIC, SVG, BMP, PSD)
+- **Videos** (MP4, MOV, WebM, AVI, MKV, WMV, FLV, MPEG, 3GP, OGG)
+- **Audio** (MP3, WAV, FLAC, AAC, M4A, OGG, OPUS)
+- **Archives** (ZIP, RAR, 7Z, TAR, GZ)
+- **Fonts** (TTF, OTF, WOFF, WOFF2, EOT)
+- **Code files** (JS, TS, Python, Java, CSS, HTML, JSON, YAML, SQL, etc.)
+- **Databases** (SQLite, Parquet)
+- And many more!
+
+See [Development Guide - File Type Categories](Development-Guide#file-type-categories) for complete list with size limits.
 
 ### What's the maximum file size?
 
@@ -150,7 +155,7 @@ The URL includes a signature that validates the download request without requiri
 
 Yes! File renaming was added in v1.0.2. Right-click on any file and select "Rename" from the context menu.
 
-### Can I delete multiple buckets at once? (v1.1.0+)
+### Can I delete multiple buckets at once? (v1.2.0+)
 
 Yes! Bulk bucket deletion is available:
 1. Select buckets by clicking the checkbox in the top-left corner of each bucket card
@@ -187,7 +192,7 @@ Force delete iterates through all objects in the bucket and deletes them individ
 
 The Worker includes 500ms delays between batches to respect API rate limits.
 
-### How long does bulk bucket deletion take? (v1.1.0+)
+### How long does bulk bucket deletion take? (v1.2.0+)
 
 Bulk deletion processes buckets sequentially (one at a time), not in parallel:
 - Empty bucket ≈ 5-10 seconds
