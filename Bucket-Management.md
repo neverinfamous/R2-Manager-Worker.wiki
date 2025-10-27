@@ -10,6 +10,7 @@ Bucket management is the core functionality of R2-Manager-Worker. You can:
 - **List** all buckets with their sizes
 - **Rename** buckets
 - **Delete** buckets (with optional force delete of all objects)
+- **Bulk Delete** multiple buckets at once (v1.1.0+)
 
 ## Creating Buckets
 
@@ -101,7 +102,9 @@ curl -X PATCH https://YOUR_DOMAIN/api/buckets/old-name \
 
 ## Deleting Buckets
 
-### Via Web UI
+### Single Bucket Deletion
+
+#### Via Web UI
 
 1. Click the bucket you want to delete
 2. Click the **Delete** button
@@ -109,7 +112,7 @@ curl -X PATCH https://YOUR_DOMAIN/api/buckets/old-name \
    - **Empty & Delete** - Delete bucket and all contents
    - **Delete Empty Only** - Fails if bucket has files
 
-### Via API
+#### Via API
 
 **Delete empty bucket:**
 ```bash
@@ -121,11 +124,68 @@ curl -X DELETE https://YOUR_DOMAIN/api/buckets/my-bucket
 curl -X DELETE https://YOUR_DOMAIN/api/buckets/my-bucket?force=true
 ```
 
-### Important Notes
+### Bulk Bucket Deletion (v1.1.0+)
 
-- ⚠️ **This cannot be undone!** All data is permanently deleted.
-- Force delete can take a long time for large buckets
-- Be careful when using `force=true`
+Delete multiple buckets at once from the main bucket list page.
+
+#### Via Web UI
+
+1. **Select Buckets** - Click the checkbox in the top-left corner of each bucket card
+   - Selected buckets are highlighted with a blue border and background
+   - Checkbox appears on hover or when any bucket is selected
+   
+2. **Review Selection** - The bulk action toolbar appears showing:
+   - Number of buckets selected (e.g., "3 buckets selected")
+   - **Clear Selection** button (gray)
+   - **Delete Selected** button (red)
+
+3. **Initiate Deletion** - Click the **Delete Selected** button
+   - The application fetches file counts for all selected buckets
+   - Shows "Preparing..." status during file count calculation
+
+4. **Confirm Deletion** - Review the confirmation modal showing:
+   - List of all buckets to be deleted
+   - Total file count across all selected buckets
+   - Warning about permanent deletion
+   
+5. **Track Progress** - During deletion:
+   - Progress message: "Deleting bucket X of Y..."
+   - Visual progress bar showing completion percentage
+   - Modal cannot be closed during deletion
+
+6. **Completion** - After deletion:
+   - Bucket list automatically refreshes
+   - Selection is cleared
+   - Any errors are displayed for individual failures
+
+#### Features
+
+- **Visual Selection** - Selected buckets highlighted with blue border and background
+- **Bulk Action Toolbar** - Persistent toolbar showing selection count and actions
+- **Enhanced Confirmation Modal**:
+  - Lists all buckets to be deleted by name
+  - Shows total file count across all buckets
+  - Progress tracking during deletion
+  - Visual progress bar
+- **Force Delete** - Automatically deletes all files within each bucket before removing the bucket
+- **Error Handling** - If one bucket fails, the operation continues with remaining buckets
+- **Safety Features** - Clear warnings about permanent deletion that cannot be undone
+
+#### Use Cases
+
+- Clean up multiple test or development buckets
+- Remove outdated project buckets in batch
+- Delete multiple empty buckets efficiently
+- Streamline bucket management workflow
+
+#### Important Notes
+
+- ⚠️ **This cannot be undone!** All data in all selected buckets is permanently deleted.
+- Each bucket is processed sequentially, not in parallel
+- Force delete is automatic - all files are deleted before the bucket is removed
+- Individual bucket failures don't stop the entire operation
+- Progress is displayed in real-time
+- For large buckets with many files, deletion may take several minutes per bucket
 
 ## Bucket Size Calculation
 
@@ -173,11 +233,16 @@ Bucket sizes shown in the UI are calculated by:
 - Backup important data before deletions
 - Test rename operations on small buckets first
 - Use force delete with caution
+- Review the bucket list in bulk delete confirmation modal before confirming
+- Use bulk delete for test/development buckets
+- Clear selection if you accidentally selected the wrong bucket
 
 ❌ **DON'T:**
 - Delete buckets without confirmation
 - Rename critical buckets without planning
 - Use force delete without checking contents
+- Select production buckets for bulk deletion without careful review
+- Rush through the bulk delete confirmation modal
 
 ## Troubleshooting
 

@@ -10,11 +10,11 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 - **[Configuration Reference](Configuration-Reference)** - Environment variables, secrets, Wrangler configuration, and hiding buckets
 
 ### Core Features
-- **[Bucket Management](Bucket-Management)** - Create, rename, and delete R2 buckets
+- **[Bucket Management](Bucket-Management)** - Create, rename, delete R2 buckets, and bulk delete multiple buckets ✨ NEW (v1.1.0)
 - **[Folder Management](Folder-Management)** - Create, rename, copy, move, and delete folders
 - **[File Operations](File-Operations)** - Upload, download, move, copy, and delete files
 - **[Signed URLs & Sharing](Signed-URLs-&-Sharing)** - Generate secure shareable links
-- **[Advanced Filtering](Advanced-Filtering)** - Filter by extension, size, and date with presets ✨ NEW (v1.1)
+- **[Advanced Filtering](Advanced-Filtering)** - Filter by extension, size, and date with presets
 
 ### User Interface
 - **Light/Dark Mode** - Auto-detects system preference with manual toggle (System → Light → Dark)
@@ -38,6 +38,7 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 Cloudflare's dashboard lacks full-featured R2 file management capabilities. This tool provides:
 
 - **Complete Control** - Self-hosted alternative with advanced file and folder operations
+- **Bulk Operations** - Delete multiple buckets at once with progress tracking (v1.1.0)
 - **Advanced Filtering** - Filter by extension, size, and date with quick presets and custom ranges
 - **Folder Management** - Hierarchical navigation with breadcrumbs
 - **Enterprise SSO** - GitHub authentication via Cloudflare Access Zero Trust

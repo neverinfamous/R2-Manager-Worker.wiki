@@ -4,6 +4,16 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ## Recently Completed ✅
 
+### v1.1.0 - Bulk Bucket Deletion (October 27, 2025)
+
+- ✅ **Bulk Selection** - Select multiple buckets with checkboxes and visual highlighting
+- ✅ **Bulk Action Toolbar** - Persistent toolbar showing selection count with "Clear Selection" and "Delete Selected" buttons
+- ✅ **Enhanced Confirmation Modal** - Lists all buckets to be deleted with total file counts across all buckets
+- ✅ **Progress Tracking** - Real-time progress display ("Deleting bucket X of Y") with visual progress bar
+- ✅ **Force Delete** - Automatic deletion of all files within each bucket before bucket removal
+- ✅ **Error Resilience** - Individual bucket failures don't stop the entire operation
+- ✅ **Sequential Processing** - Buckets processed one at a time with progress updates
+
 ### v1.1 - Advanced Filtering System (October 23, 2025)
 
 - ✅ **Extension Filter** - Filter by file extensions with quick presets (Images, Documents, Videos, Code, Archives)
