@@ -391,38 +391,6 @@ DELETE /api/files/:bucket/delete/:file
 
 ---
 
-### Delete Multiple Files
-
-Delete multiple files from a bucket in a single request.
-
-```http
-POST /api/files/:bucket/delete-multiple
-```
-
-**URL Parameters:**
-- `:bucket` - The bucket name
-
-**Request Body:**
-```json
-{
-  "files": ["file1.jpg", "file2.pdf", "folder/file3.png"]
-}
-```
-
-**Response:**
-```json
-{
-  "success": true
-}
-```
-
-**Notes:**
-- Files are deleted sequentially
-- If any file fails to delete, the operation continues for remaining files
-- No partial success reporting - either all succeed or the operation reports failure
-
----
-
 ### Move File
 
 Move a file to another bucket or folder within the same/different bucket.

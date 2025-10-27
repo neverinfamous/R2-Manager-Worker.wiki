@@ -386,9 +386,9 @@ curl -X DELETE https://YOUR_DOMAIN/api/files/my-bucket/delete/myfile.pdf
 
 **Via API:**
 ```bash
-curl -X POST https://YOUR_DOMAIN/api/files/my-bucket/delete-multiple \
-  -H "Content-Type: application/json" \
-  -d '{"files": ["file1.pdf", "file2.jpg"]}'
+# Delete files individually using the DELETE endpoint
+curl -X DELETE https://YOUR_DOMAIN/api/files/my-bucket/delete/file1.pdf
+curl -X DELETE https://YOUR_DOMAIN/api/files/my-bucket/delete/file2.jpg
 ```
 
 ### Bulk Deletion
