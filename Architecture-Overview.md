@@ -49,7 +49,7 @@ Technical architecture and design of R2-Manager-Worker.
 | Layer | Technology | Purpose |
 |-------|-----------|---------|
 | **UI Framework** | React 19.2.0 | Component-based UI |
-| **Build Tool** | Vite 7.1.11 | Fast development and bundling |
+| **Build Tool** | Vite 7.1.12 | Fast development and bundling |
 | **Language** | TypeScript 5.9.3 | Type-safe JavaScript |
 | **Styling** | Vanilla CSS | No dependencies, simple styling |
 
