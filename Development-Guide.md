@@ -64,6 +64,18 @@ npx wrangler dev --config wrangler.dev.toml --local
 - Mock data includes a single `dev-bucket` for UI testing
 - To test with real R2 buckets, deploy to production and test there
 
+### Mock Operations in Local Development
+
+The following operations return simulated success responses for UI testing:
+- ✅ **List buckets** - Returns `dev-bucket`
+- ✅ **Create bucket** - Simulates success
+- ✅ **Rename bucket** - Simulates success
+- ✅ **List files** - Returns empty array
+- ✅ **Upload files** - Simulates success (files not stored)
+- ✅ **Create folders** - Simulates success
+
+**Note:** Files and folders are not actually stored. Local development is for UI/UX testing only. For full functionality, deploy to Cloudflare Workers.
+
 ### Troubleshooting Development Servers
 
 **Port already in use:**
