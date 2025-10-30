@@ -70,12 +70,6 @@ compatibility_date = "2024-01-01"
 [[r2_buckets]]
 binding = "BUCKET"
 bucket_name = "your-bucket-name"  # Replace with your bucket name
-
-# D1 Database binding
-[[d1_databases]]
-binding = "DB"
-database_name = "your-database-name"  # Replace with your database name
-database_id = "your-database-id"      # Will get this in Step 5
 ```
 
 ## Step 5: Create Cloudflare Resources
@@ -98,24 +92,6 @@ npx wrangler r2 bucket create your-bucket-name
 - Only lowercase letters (a-z), numbers (0-9), and hyphens (-)
 - Cannot begin or end with a hyphen
 - Must be 3-63 characters in length
-
-### Create D1 Database
-
-```bash
-npx wrangler d1 create your-database-name
-```
-
-**Important:** Copy the `database_id` from the output. When prompted "Would you like Wrangler to add it on your behalf?", select `No` (you'll add it manually to `wrangler.toml`).
-
-Update `wrangler.toml` with the `database_id` you just received.
-
-### Initialize Database Schema
-
-```bash
-npx wrangler d1 execute your-database-name --remote --file=worker/schema.sql
-```
-
-This creates the necessary tables in your D1 database.
 
 ## Step 6: Configure Cloudflare Access (Zero Trust)
 
@@ -192,7 +168,6 @@ Create an API token with proper permissions:
    - Account → Workers Scripts → Edit
    - Account → Workers KV Storage → Edit  
    - Account → Workers R2 Storage → Edit
-   - Account → D1 → Edit
    - Zone → Workers Routes → Edit (if using custom domain)
 4. Set **Account Resources** to the account you want to deploy to
 5. Set **Zone Resources** to your domain (if using custom domain)
@@ -226,7 +201,7 @@ npx wrangler deploy
 
 The deployment will automatically:
 - Upload your Worker script to Cloudflare's global network
-- Bind your R2 bucket and D1 database
+- Bind your R2 bucket
 - Configure routes based on your `wrangler.toml` settings
 - Make your secrets available to the Worker
 

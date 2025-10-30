@@ -90,7 +90,7 @@ you@example.com
 **Type:** String (API Token)  
 **Required:** Yes
 
-Cloudflare API token with appropriate permissions for Workers, R2, and D1.
+Cloudflare API token with appropriate permissions for Workers and R2.
 
 **How to create:**
 1. Go to [API Tokens page](https://dash.cloudflare.com/profile/api-tokens)
@@ -101,7 +101,6 @@ Cloudflare API token with appropriate permissions for Workers, R2, and D1.
    - Account → Workers Scripts → Edit
    - Account → Workers KV Storage → Edit
    - Account → Workers R2 Storage → Edit
-   - Account → D1 → Edit
    - Zone → Workers Routes → Edit (if using custom domain)
 6. Set **Account Resources** to your account
 7. Set **Zone Resources** to your domain (if applicable)
@@ -248,35 +247,6 @@ bucket_name = "your-bucket-name"
   - Only lowercase letters (a-z), numbers (0-9), and hyphens (-)
   - Cannot begin or end with a hyphen
   - Must be 3-63 characters
-
----
-
-### D1 Database Binding
-
-Binds a D1 database to your Worker.
-
-```toml
-[[d1_databases]]
-binding = "DB"
-database_name = "your-database-name"
-database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-```
-
-| Field | Description | Required |
-|-------|-------------|----------|
-| `binding` | Variable name in Worker code | Yes |
-| `database_name` | Friendly name for database | Yes |
-| `database_id` | UUID of D1 database | Yes |
-
-**How to get database_id:**
-1. Create database: `npx wrangler d1 create your-database-name`
-2. Copy `database_id` from output
-3. Or list databases: `npx wrangler d1 list`
-
-**Initialize schema:**
-```bash
-npx wrangler d1 execute your-database-name --remote --file=worker/schema.sql
-```
 
 ---
 
@@ -502,12 +472,6 @@ node_compat = true
 binding = "BUCKET"
 bucket_name = "my-r2-bucket"
 
-# D1 database binding
-[[d1_databases]]
-binding = "DB"
-database_name = "my-r2-database"
-database_id = "12345678-1234-1234-1234-123456789abc"
-
 # Custom domain (production)
 [[routes]]
 pattern = "r2.example.com"
@@ -614,7 +578,6 @@ npx wrangler deploy
 - Hard-code configuration values
 - Leave `TEAM_DOMAIN` without `https://`
 - Use uppercase letters in bucket names
-- Forget to initialize D1 schema
 
 ---
 
@@ -643,7 +606,7 @@ npx wrangler deploy
 ```
 
 **Key differences:**
-- Local uses simulated R2 and D1
+- Local uses simulated R2
 - Production uses actual Cloudflare resources
 - Secrets only required for production
 
@@ -658,7 +621,6 @@ export interface Env {
   // Bindings
   R2: R2Bucket
   ASSETS: Fetcher
-  DB: D1Database
   
   // Secrets
   CF_EMAIL: string
@@ -716,6 +678,5 @@ npx wrangler tail
 - [Wrangler Configuration Docs](https://developers.cloudflare.com/workers/wrangler/configuration/)
 - [Workers Secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
 - [R2 Bindings](https://developers.cloudflare.com/r2/api/workers/workers-api-usage/)
-- [D1 Bindings](https://developers.cloudflare.com/d1/get-started/)
 - [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
 

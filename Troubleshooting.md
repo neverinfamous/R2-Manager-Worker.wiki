@@ -103,50 +103,6 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 
 ---
 
-## Database Issues
-
-### ❌ "Database error" messages
-
-**Symptoms:**
-- Error when creating or deleting buckets
-- "Failed to execute query" errors
-- Worker logs show D1 errors
-
-**Solutions:**
-
-1. **Verify database exists:**
-   ```bash
-   npx wrangler d1 list
-   ```
-
-2. **Check database_id in wrangler.toml:**
-   ```toml
-   [[d1_databases]]
-   binding = "DB"
-   database_name = "your-database-name"
-   database_id = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"  # UUID from wrangler d1 create
-   ```
-
-3. **Verify schema is initialized:**
-   ```bash
-   npx wrangler d1 execute your-database-name --remote \
-     --command="SELECT name FROM sqlite_master WHERE type='table'"
-   ```
-   
-   Expected output should include `bucket_owners` table.
-
-4. **Re-initialize schema if needed:**
-   ```bash
-   npx wrangler d1 execute your-database-name --remote \
-     --file=worker/schema.sql
-   ```
-
-5. **Check API token has D1 permissions:**
-   - Token must have **D1 → Edit** permission
-   - Update token if needed and set secret
-
----
-
 ## Deployment Issues
 
 ### ❌ Worker deployment fails
@@ -191,7 +147,6 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
    Token needs:
    - Account → Workers Scripts → Edit
    - Account → Workers R2 Storage → Edit
-   - Account → D1 → Edit
    - Zone → Workers Routes → Edit (if using custom domain)
 
 ---

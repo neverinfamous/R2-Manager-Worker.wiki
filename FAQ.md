@@ -24,7 +24,6 @@ The Cloudflare dashboard has limited R2 management capabilities. R2-Manager-Work
 Yes! The application itself is open-source (MIT license). You only pay for Cloudflare services:
 - R2 storage and operations (free tier available)
 - Workers execution (generous free tier)
-- D1 database (free tier available)
 
 See [Cloudflare pricing](https://www.cloudflare.com/plans/) for details.
 
@@ -57,7 +56,6 @@ Yes! You can have separate deployments for:
 Each environment needs its own:
 - Worker deployment
 - R2 bucket
-- D1 database
 - Cloudflare Access application
 
 ### What Cloudflare plan do I need?
@@ -305,10 +303,6 @@ Costs depend on your usage. Typical costs for small-to-medium usage:
 - Free tier: 10GB storage
 - Beyond: $0.015 per GB/month
 
-**D1 Database:**
-- Free tier: 5GB storage, 5 million reads/day
-- Beyond: Minimal costs
-
 **Example:**
 - 1,000 daily users
 - 10GB storage
@@ -317,7 +311,7 @@ Costs depend on your usage. Typical costs for small-to-medium usage:
 ### Are there any hidden costs?
 
 No hidden costs! All pricing is transparent:
-- Workers, R2, and D1 have generous free tiers
+- Workers and R2 have generous free tiers
 - No data transfer fees between Cloudflare services
 - No fees for API requests within Cloudflare network
 

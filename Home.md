@@ -68,7 +68,6 @@ Cloudflare's dashboard lacks full-featured R2 file management capabilities. This
 | Language | TypeScript | 5.9.3 |
 | Backend | Cloudflare Workers | Runtime API |
 | Storage | Cloudflare R2 | S3-compatible |
-| Database | Cloudflare D1 | SQLite |
 | Auth | Cloudflare Access | Zero Trust |
 
 ## 📝 License

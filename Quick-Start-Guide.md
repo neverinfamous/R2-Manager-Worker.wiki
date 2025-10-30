@@ -34,18 +34,6 @@ Create an R2 bucket:
 npx wrangler r2 bucket create my-files
 ```
 
-Create a D1 database:
-```bash
-npx wrangler d1 create my-database
-```
-
-Copy the `database_id` from the output.
-
-Initialize the database:
-```bash
-npx wrangler d1 execute my-database --remote --file=worker/schema.sql
-```
-
 ### Step 5: Update Configuration Files (1 minute)
 
 Edit `wrangler.toml`:
@@ -53,11 +41,6 @@ Edit `wrangler.toml`:
 [[r2_buckets]]
 binding = "BUCKET"
 bucket_name = "my-files"
-
-[[d1_databases]]
-binding = "DB"
-database_name = "my-database"
-database_id = "paste-your-id-here"  # From Step 4
 ```
 
 ## Authentication Setup (10 minutes)
