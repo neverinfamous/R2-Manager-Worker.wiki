@@ -4,7 +4,7 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ## Recently Completed ✅
 
-### v1.2.0 - Bulk Bucket Deletion (October 27, 2025)
+### v1.3.0 - Bulk Bucket Deletion (October 27, 2025)
 
 - ✅ **Bulk Selection** - Select multiple buckets with checkboxes and visual highlighting
 - ✅ **Bulk Action Toolbar** - Persistent toolbar showing selection count with "Clear Selection" and "Delete Selected" buttons

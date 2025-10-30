@@ -11,7 +11,7 @@ R2-Manager-Worker is a web application for managing Cloudflare R2 buckets with e
 ### Why should I use this instead of the Cloudflare dashboard?
 
 The Cloudflare dashboard has limited R2 management capabilities. R2-Manager-Worker provides:
-- Bulk bucket deletion with progress tracking (v1.2.0)
+- Bulk bucket deletion with progress tracking (v1.3.0)
 - Bulk file operations (download multiple files as ZIP)
 - File move/copy between buckets
 - Signed URL generation for easy file sharing
@@ -153,7 +153,7 @@ The URL includes a signature that validates the download request without requiri
 
 Yes! File renaming was added in v1.0.2. Right-click on any file and select "Rename" from the context menu.
 
-### Can I delete multiple buckets at once? (v1.2.0+)
+### Can I delete multiple buckets at once? (v1.3.0+)
 
 Yes! Bulk bucket deletion is available:
 1. Select buckets by clicking the checkbox in the top-left corner of each bucket card
@@ -190,7 +190,7 @@ Force delete iterates through all objects in the bucket and deletes them individ
 
 The Worker includes 500ms delays between batches to respect API rate limits.
 
-### How long does bulk bucket deletion take? (v1.2.0+)
+### How long does bulk bucket deletion take? (v1.3.0+)
 
 Bulk deletion processes buckets sequentially (one at a time), not in parallel:
 - Empty bucket ≈ 5-10 seconds

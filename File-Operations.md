@@ -10,8 +10,8 @@ R2-Manager-Worker supports:
 - 📥 **Download** - Individual files or bulk ZIP archives
 - 🔗 **Share** - Generate signed URLs for easy sharing
 - ✏️ **Rename** - Rename files with validation via context menu
-- 🔄 **Move** - Transfer files between buckets and to folders within buckets (v1.2.0)
-- 📋 **Copy** - Duplicate files across buckets and to folders within buckets (v1.2.0)
+- 🔄 **Move** - Transfer files between buckets and to folders within buckets (v1.3.0)
+- 📋 **Copy** - Duplicate files across buckets and to folders within buckets (v1.3.0)
 - 🗑️ **Delete** - Remove single or multiple files
 - 📁 **Folder Navigation** - Browse files within folders ([see Folder Management](Folder-Management))
 
@@ -234,7 +234,7 @@ Move files between buckets or to folders within the same/different bucket (remov
 
 Files are removed from source location after successful move.
 
-### New Features (v1.2.0)
+### New Features (v1.3.0)
 
 - ✅ **Same-Bucket Moves** - Move files to different folders within the same bucket
 - ✅ **Folder Targeting** - Specify exact folder path for destination
@@ -305,7 +305,7 @@ Copy files between buckets or to folders within the same/different bucket (keeps
 
 Original file remains in source location.
 
-### New Features (v1.2.0)
+### New Features (v1.3.0)
 
 - ✅ **Same-Bucket Copies** - Create duplicates in different folders within same bucket
 - ✅ **Folder Targeting** - Specify exact folder path for destination
@@ -412,7 +412,7 @@ Click the sort dropdown in the toolbar to choose:
 
 ### Filter Files and Folders
 
-**NEW in v1.2.0:** Advanced client-side filtering to quickly find files in large buckets.
+**NEW in v1.3.0:** Advanced client-side filtering to quickly find files in large buckets.
 
 **Filter Bar Location:**
 - Positioned above the file action buttons
