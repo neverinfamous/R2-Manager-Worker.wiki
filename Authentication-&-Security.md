@@ -249,20 +249,11 @@ async function handleApiRequest(request: Request, env: Env): Promise<Response> {
 
 ### Per-Bucket Access Control (Future)
 
-The D1 database includes a `bucket_owners` table for future per-bucket ownership:
-
-```sql
-CREATE TABLE IF NOT EXISTS bucket_owners (
-    bucket_name TEXT PRIMARY KEY,
-    owner_email TEXT NOT NULL,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-);
-```
-
-This can be used to implement:
-- Per-bucket ownership
+Future enhancements planned for access control:
+- Per-bucket ownership tracking
 - Role-based access control (RBAC)
 - User-specific bucket views
+- Audit logging with detailed tracking
 
 ## Local Development
 

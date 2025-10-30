@@ -147,7 +147,8 @@ R2-Manager-Worker/
 │
 ├── worker/                   # Backend Worker code
 │   ├── index.ts             # Worker runtime & API endpoints
-│   └── schema.sql           # D1 database schema
+│   ├── routes/              # API route handlers
+│   └── utils/               # Helper utilities
 │
 ├── public/                   # Static assets
 │   ├── favicon.ico
@@ -178,7 +179,6 @@ R2-Manager-Worker/
 - **Cloudflare Workers** - Serverless edge runtime
 - **TypeScript** - Worker code is also type-safe
 - **R2** - Object storage (S3-compatible)
-- **D1** - SQLite database at the edge
 - **JSZip** - ZIP file creation for bulk downloads
 
 ### Build Tools
@@ -407,28 +407,7 @@ npx wrangler login
 
 ### View Database
 
-**List tables:**
-```bash
-npx wrangler d1 execute your-database-name --remote \
-  --command="SELECT name FROM sqlite_master WHERE type='table'"
-```
-
-**Query data:**
-```bash
-npx wrangler d1 execute your-database-name --remote \
-  --command="SELECT * FROM bucket_owners"
-```
-
-### Update Schema
-
-1. Edit `worker/schema.sql`
-2. Apply changes:
-   ```bash
-   npx wrangler d1 execute your-database-name --remote \
-     --file=worker/schema.sql
-   ```
-
-**Note:** D1 doesn't support migrations yet. Be careful with schema changes in production.
+**Note:** R2 Manager no longer uses a database. All bucket operations use Cloudflare's R2 REST API directly.
 
 ## Adding New Features
 

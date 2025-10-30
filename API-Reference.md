@@ -953,5 +953,4 @@ Access-Control-Allow-Headers: Content-Type, Authorization, X-File-Name, X-Chunk-
 
 - [Cloudflare R2 API Documentation](https://developers.cloudflare.com/r2/api/)
 - [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
-- [Cloudflare D1 Documentation](https://developers.cloudflare.com/d1/)
 

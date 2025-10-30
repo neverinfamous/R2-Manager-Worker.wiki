@@ -49,7 +49,7 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ### 🔍 Audit Logging
 
-Track all user actions in D1 database:
+Track all user actions with detailed logging:
 - File uploads, downloads, deletions
 - Bucket creation, deletion, renaming
 - File move/copy operations
@@ -68,7 +68,7 @@ Define user roles with fine-grained permissions:
 - **Viewer** - Read-only access
 
 **Implementation:**
-- Extend D1 schema with roles table
+- Role management system
 - Per-bucket ownership tracking
 - Policy enforcement in Worker
 
@@ -82,7 +82,7 @@ Track and restore previous versions of files:
 
 **Storage:**
 - Versions stored in R2 with metadata
-- D1 tracks version relationships
+- Metadata tracking for version relationships
 - Configurable retention policy
 
 ### 📴 Offline Upload Queue

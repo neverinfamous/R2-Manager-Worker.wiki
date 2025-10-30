@@ -33,13 +33,13 @@ Technical architecture and design of R2-Manager-Worker.
 │  • Signed URL generation and validation                     │
 └──────────────────────┬──────────────────────────────────────┘
         ┌──────────────┼──────────────┐
-        │              │              │
-        ▼              ▼              ▼
-   ┌─────────┐   ┌─────────┐   ┌──────────┐
-   │   R2    │   │   D1    │   │  Assets  │
-   │ Buckets │   │Database │   │  (Vite)  │
-   │(S3 API) │   │ (SQLite)│   │          │
-   └─────────┘   └─────────┘   └──────────┘
+        │              │
+        ▼              ▼
+   ┌─────────┐   ┌──────────┐
+   │   R2    │   │  Assets  │
+   │ Buckets │   │  (Vite)  │
+   │(S3 API) │   │          │
+   └─────────┘   └──────────┘
 ```
 
 ## Component Stack
@@ -60,7 +60,6 @@ Technical architecture and design of R2-Manager-Worker.
 | **Runtime** | Cloudflare Workers | Serverless edge computing |
 | **Language** | TypeScript | Type-safe Worker code |
 | **Storage** | R2 | Object storage (S3-compatible) |
-| **Database** | D1 | SQLite at the edge |
 | **Auth** | Cloudflare Access | Zero Trust authentication |
 
 ### Deployment
@@ -93,8 +92,8 @@ R2-Manager-Worker/
 │   │                             # • Route matching
 │   │                             # • API endpoints
 │   │                             # • JWT validation
-│   │
-│   └── schema.sql                # D1 database schema
+│   ├── routes/                   # API route handlers
+│   └── utils/                    # Helper utilities
 │
 ├── public/                        # Static assets
 │   ├── favicon.ico
@@ -235,9 +234,8 @@ R2-Manager-Worker/
 
 6. Business Logic
    a. Call Cloudflare R2 API
-   b. Call Cloudflare D1 API
-   c. Process data
-   d. Format response
+   b. Process data
+   c. Format response
 
 7. Return Response
    a. Set CORS headers
@@ -282,7 +280,7 @@ R2-Manager-Worker/
 - ✅ No servers to manage
 - ✅ Excellent performance
 - ✅ Generous free tier
-- ✅ Deep integration with R2 and D1
+- ✅ Deep integration with R2
 
 ### Why R2?
 
@@ -291,14 +289,6 @@ R2-Manager-Worker/
 - ✅ Global edge caching
 - ✅ Integrates with Workers
 - ✅ Excellent performance
-
-### Why D1?
-
-- ✅ SQLite (lightweight and reliable)
-- ✅ No database management required
-- ✅ Integrated with Workers
-- ✅ Simple backup and restore
-- ✅ Perfect for metadata storage
 
 ## Performance Optimizations
 
@@ -318,12 +308,12 @@ R2-Manager-Worker/
 - **Pagination** - Large result sets paginated
 - **Caching** - HTTP caching headers utilized
 
-### Database
+### API Efficiency
 
-- **Indexed Queries** - Efficient D1 operations
-- **Minimal Schema** - Only necessary tables
+- **Direct R2 Access** - No intermediate database layer
+- **Efficient Queries** - Optimized R2 API calls
 - **Connection Pooling** - Worker connections reused
-- **Query Optimization** - Avoid N+1 queries
+- **Request Optimization** - Minimal API calls
 
 ## Security Architecture
 
@@ -345,7 +335,7 @@ R2-Manager-Worker/
 - **HTTPS Only** - All traffic encrypted
 - **Signed URLs** - Downloads validated with HMAC
 - **No Credential Storage** - No passwords stored
-- **Audit Ready** - D1 can store audit logs
+- **Audit Ready** - Logging infrastructure ready
 
 ## Scalability
 
@@ -359,7 +349,6 @@ R2-Manager-Worker/
 ### Vertical Scaling
 
 - **R2 Growth** - Unlimited storage
-- **D1 Growth** - Can grow with database
 - **Request Capacity** - Auto-scales with load
 - **No Limits** - Growth limited by plan, not architecture
 
