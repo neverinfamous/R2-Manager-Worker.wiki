@@ -8,8 +8,12 @@ Before you begin, ensure you have:
 
 - [Cloudflare account](https://dash.cloudflare.com/sign-up) (Free tier works!)
 - [Node.js](https://nodejs.org/) 18+ and npm
-- [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/) installed globally
+- [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/) 4.36.0+ installed globally
 - Domain managed by Cloudflare (optional - can use Workers.dev subdomain)
+
+**Optional - Rate Limiting:**
+- Cloudflare Workers paid plan (rate limiting not available on free tier)
+- All other features work perfectly fine without it
 
 ### Upload Size Limits by Plan
 
@@ -71,6 +75,14 @@ compatibility_date = "2024-01-01"
 binding = "BUCKET"
 bucket_name = "your-bucket-name"  # Replace with your bucket name
 ```
+
+**Optional - Rate Limiting Configuration:**
+
+The `wrangler.toml.example` includes rate limiting bindings pre-configured. These are optional and require:
+- Wrangler 4.36.0 or later
+- Cloudflare Workers paid plan
+
+If you have a paid plan, the rate limiting bindings are already included in the example file. If you don't have a paid plan, simply leave them in place - the application will detect they're not available and work without rate limiting.
 
 ## Step 5: Create Cloudflare Resources
 

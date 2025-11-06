@@ -599,8 +599,10 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
    - Test from your deployed production URL instead
 
 5. **Verify Cloudflare Workers plan:**
-   - Rate limiting requires a paid Cloudflare Workers plan
+   - Rate limiting requires a paid Cloudflare Workers plan ($5/month minimum)
    - Check your plan at [Cloudflare Dashboard](https://dash.cloudflare.com/)
+   - To upgrade: Dashboard → Workers & Pages → Manage Subscription → Select Paid Plan
+   - Note: All other features work on the free tier
 
 ---
 

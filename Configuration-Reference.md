@@ -293,8 +293,19 @@ simple = { limit = 10, period = 60 }
 - **Automatic Bypass**: Rate limiting is automatically disabled for localhost development
 
 **Requirements:**
-- Wrangler CLI version 4.36.0 or later
-- Cloudflare Workers paid plan (rate limiting requires paid plan)
+- Wrangler CLI version 4.36.0 or later (check with `npx wrangler --version`)
+- Cloudflare Workers paid plan (rate limiting not available on free tier)
+
+**How to Enable:**
+1. Ensure you have Wrangler 4.36.0+: `npm install -D wrangler@latest`
+2. Upgrade to Workers paid plan at [Cloudflare Dashboard](https://dash.cloudflare.com/)
+3. Add the rate limiting bindings shown above to your `wrangler.toml`
+4. Deploy: `npx wrangler deploy`
+
+**If you don't have a paid plan:**
+- The application will work perfectly fine without rate limiting
+- Rate limiting is optional and automatically disabled if bindings aren't configured
+- All other features remain fully functional
 
 **Modifying Rate Limits:**
 
