@@ -4,6 +4,24 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ## Recently Completed ✅
 
+### Unreleased - API Rate Limiting (November 6, 2025)
+
+- ✅ **Tiered Rate Limits** - Three-tier rate limiting system based on operation type (READ/WRITE/DELETE)
+- ✅ **Per-User Enforcement** - Independent rate limits for each authenticated user by email
+- ✅ **Cloudflare Workers Rate Limiting API** - Built-in rate limiting using Cloudflare's native API (no KV required)
+- ✅ **Automatic Classification** - Endpoints automatically classified by HTTP method and path
+- ✅ **Detailed Error Responses** - 429 responses include tier, limit, period, and retry guidance
+- ✅ **Violation Logging** - All rate limit violations logged with timestamp, user, endpoint, and tier
+- ✅ **Response Headers** - Standard rate limit headers (Retry-After, X-RateLimit-Limit, X-RateLimit-Period, X-RateLimit-Tier)
+- ✅ **Local Development Bypass** - Rate limiting automatically disabled for localhost testing
+- ✅ **Configurable Limits** - Easy adjustment via wrangler.toml configuration
+- ✅ **Production-Ready** - Minimal performance impact with sub-millisecond latency
+
+**Rate Limit Tiers:**
+- READ operations: 100 requests per 60 seconds
+- WRITE operations: 30 requests per 60 seconds
+- DELETE operations: 10 requests per 60 seconds
+
 ### v1.3.0 - Bulk Bucket Deletion (October 27, 2025)
 
 - ✅ **Bulk Selection** - Select multiple buckets with checkboxes and visual highlighting

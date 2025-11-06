@@ -179,6 +179,47 @@ function generateSignature(path: string, env: Env): string {
 - **SSO integration** - Enterprise users can leverage existing identity providers
 - **Session management** - Cloudflare manages session cookies
 
+### ✅ Rate Limiting
+
+API endpoints are protected by intelligent rate limiting to prevent abuse and ensure fair resource allocation.
+
+**Tiered Rate Limits:**
+- **READ Operations** (GET): 100 requests per 60 seconds
+- **WRITE Operations** (POST/PATCH): 30 requests per 60 seconds
+- **DELETE Operations**: 10 requests per 60 seconds
+
+**Key Benefits:**
+- **Abuse Prevention** - Protects against brute force attacks and API abuse
+- **Fair Resource Sharing** - Ensures no single user can monopolize system resources
+- **DDoS Mitigation** - Automatic throttling of excessive requests
+- **Per-User Enforcement** - Independent limits for each authenticated user
+- **Automatic Logging** - All violations logged for security monitoring
+
+**How It Works:**
+1. Rate limits are enforced after JWT validation
+2. Each user (identified by email) has independent rate limit counters
+3. Limits are applied per Cloudflare location for optimal performance
+4. When exceeded, requests return `429 Too Many Requests` with retry guidance
+5. Violations are logged with timestamp, user email, and endpoint details
+
+**Response on Rate Limit Exceeded:**
+```json
+{
+  "error": "Rate limit exceeded",
+  "message": "You have exceeded the read operation rate limit of 100 requests per 60 seconds. Please wait before retrying.",
+  "tier": "READ",
+  "limit": 100,
+  "period": 60,
+  "retryAfter": 60
+}
+```
+
+**Local Development:**
+Rate limiting is automatically bypassed for `localhost` requests to simplify development and testing workflows.
+
+**Configuration:**
+Rate limits are configurable via `wrangler.toml` and require Wrangler 4.36.0+. See [Configuration Reference](Configuration-Reference#rate-limiting-configuration) for details.
+
 ## Access Control
 
 ### Policy Types
@@ -257,9 +298,10 @@ Future enhancements planned for access control:
 
 ## Local Development
 
-During local development, JWT validation is **disabled** to simplify testing:
+During local development, JWT validation and rate limiting are **disabled** to simplify testing:
 
 - Requests to `localhost` skip authentication
+- Rate limiting is automatically bypassed
 - All API endpoints are accessible without tokens
 - Production JWT validation is not enforced
 

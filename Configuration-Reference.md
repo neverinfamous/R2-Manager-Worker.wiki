@@ -250,6 +250,72 @@ bucket_name = "your-bucket-name"
 
 ---
 
+### Rate Limiting Configuration
+
+Configure rate limiting bindings to protect API endpoints from abuse.
+
+```toml
+[[ratelimits]]
+name = "RATE_LIMITER_READ"
+namespace_id = "1001"
+simple = { limit = 100, period = 60 }
+
+[[ratelimits]]
+name = "RATE_LIMITER_WRITE"
+namespace_id = "1002"
+simple = { limit = 30, period = 60 }
+
+[[ratelimits]]
+name = "RATE_LIMITER_DELETE"
+namespace_id = "1003"
+simple = { limit = 10, period = 60 }
+```
+
+| Field | Description | Required |
+|-------|-------------|----------|
+| `name` | Binding name used in Worker code | Yes |
+| `namespace_id` | Unique identifier for this rate limiter (can be any number) | Yes |
+| `simple.limit` | Maximum number of requests allowed | Yes |
+| `simple.period` | Time period in seconds | Yes |
+
+**Rate Limit Tiers:**
+
+| Binding | Tier | Default Limit | Period | Operations |
+|---------|------|---------------|--------|------------|
+| `RATE_LIMITER_READ` | READ | 100 requests | 60 seconds | GET operations (list buckets, files, search) |
+| `RATE_LIMITER_WRITE` | WRITE | 30 requests | 60 seconds | POST/PATCH operations (uploads, renames, moves) |
+| `RATE_LIMITER_DELETE` | DELETE | 10 requests | 60 seconds | DELETE operations (delete buckets, files, folders) |
+
+**Key Features:**
+- **Per-User Enforcement**: Rate limits apply independently to each authenticated user (by email)
+- **Per-Location**: Limits are enforced at each Cloudflare location separately
+- **Eventually Consistent**: Counters are eventually consistent across the network
+- **Automatic Bypass**: Rate limiting is automatically disabled for localhost development
+
+**Requirements:**
+- Wrangler CLI version 4.36.0 or later
+- Cloudflare Workers paid plan (rate limiting requires paid plan)
+
+**Modifying Rate Limits:**
+
+To change rate limits, edit the `limit` or `period` values and redeploy:
+
+```toml
+# Example: Increase read limit to 200 requests per 60 seconds
+[[ratelimits]]
+name = "RATE_LIMITER_READ"
+namespace_id = "1001"
+simple = { limit = 200, period = 60 }
+```
+
+**Important Notes:**
+- `namespace_id` values must be unique within your Worker but can be any number
+- Changes require redeployment: `npx wrangler deploy`
+- Rate limit counters reset immediately after the period expires
+- There is no cumulative or rolling window - limits are per fixed time period
+
+---
+
 ### Custom Domain Routes
 
 Configure custom domain routing for your Worker.

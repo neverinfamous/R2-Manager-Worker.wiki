@@ -18,6 +18,65 @@ All API endpoints (except signed file downloads) require a valid Cloudflare Acce
 
 The JWT token is passed in the `cf-access-jwt-assertion` cookie or header.
 
+---
+
+## Rate Limiting
+
+API endpoints are protected by tiered rate limiting to prevent abuse and ensure fair resource allocation. Rate limits are enforced per authenticated user (identified by email) per Cloudflare location.
+
+### Rate Limit Tiers
+
+| Tier | Operations | Limit | Period | Example Endpoints |
+|------|-----------|-------|--------|-------------------|
+| **READ** | GET operations | 100 requests | 60 seconds | `GET /api/buckets`, `GET /api/files/:bucket`, `GET /api/search` |
+| **WRITE** | POST/PATCH operations | 30 requests | 60 seconds | `POST /api/files/:bucket/upload`, `PATCH /api/buckets/:name` |
+| **DELETE** | DELETE operations | 10 requests | 60 seconds | `DELETE /api/buckets/:name`, `DELETE /api/files/:bucket/:file` |
+
+### Rate Limit Behavior
+
+- **Per-User Limits**: Each authenticated user has independent rate limits based on their email address
+- **Per-Location Enforcement**: Limits are enforced at each Cloudflare location independently
+- **Eventually Consistent**: Rate limit counters are eventually consistent across the network
+- **Automatic Classification**: Endpoints are automatically classified by HTTP method and path
+
+### Rate Limit Response
+
+When a rate limit is exceeded, the API returns a `429 Too Many Requests` response:
+
+**Response Status:** `429 Too Many Requests`
+
+**Response Headers:**
+- `Retry-After` - Seconds to wait before retrying (typically 60)
+- `X-RateLimit-Limit` - Maximum requests allowed in the period
+- `X-RateLimit-Period` - Time period in seconds (60)
+- `X-RateLimit-Tier` - Which tier was exceeded (`READ`, `WRITE`, or `DELETE`)
+
+**Response Body:**
+```json
+{
+  "error": "Rate limit exceeded",
+  "message": "You have exceeded the read operation rate limit of 100 requests per 60 seconds. Please wait before retrying.",
+  "tier": "READ",
+  "limit": 100,
+  "period": 60,
+  "retryAfter": 60
+}
+```
+
+### Local Development
+
+Rate limiting is automatically disabled for localhost development (`http://localhost:*`) to simplify testing and development workflows.
+
+### Best Practices
+
+1. **Implement Retry Logic**: When receiving a `429` response, wait the duration specified in `Retry-After` header before retrying
+2. **Batch Operations**: Use bulk endpoints where available to minimize API calls
+3. **Cache Results**: Cache frequently accessed data to reduce redundant API calls
+4. **Monitor Headers**: Track rate limit headers to understand usage patterns
+5. **Handle Gracefully**: Display user-friendly messages when rate limits are reached
+
+---
+
 ## Response Format
 
 All responses are JSON with the following general structure:

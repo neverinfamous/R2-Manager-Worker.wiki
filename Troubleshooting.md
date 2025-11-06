@@ -499,6 +499,203 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 
 ---
 
+## Rate Limiting Issues
+
+### ❌ "Rate limit exceeded" (429 error)
+
+**Symptoms:**
+- API requests return 429 status code
+- Error message: "Rate limit exceeded"
+- Operations fail with "Please wait before retrying"
+
+**Solutions:**
+
+1. **Wait before retrying:**
+   - Check the `Retry-After` header in the response
+   - Wait the specified duration (typically 60 seconds) before making more requests
+   - Rate limits reset automatically after the time period
+
+2. **Reduce request frequency:**
+   - Implement client-side caching for frequently accessed data
+   - Use bulk operations where available
+   - Batch multiple operations into fewer API calls
+
+3. **Check which tier is rate limiting:**
+   - Review the `X-RateLimit-Tier` header in the response
+   - **READ** tier: 100 requests per 60 seconds
+   - **WRITE** tier: 30 requests per 60 seconds
+   - **DELETE** tier: 10 requests per 60 seconds
+
+4. **Implement exponential backoff:**
+   ```javascript
+   async function retryWithBackoff(fn, maxRetries = 3) {
+     for (let i = 0; i < maxRetries; i++) {
+       try {
+         return await fn();
+       } catch (error) {
+         if (error.status === 429 && i < maxRetries - 1) {
+           const retryAfter = error.headers.get('Retry-After') || 60;
+           await new Promise(resolve => setTimeout(resolve, retryAfter * 1000));
+         } else {
+           throw error;
+         }
+       }
+     }
+   }
+   ```
+
+5. **Check Worker logs for violations:**
+   ```bash
+   npx wrangler tail
+   ```
+   Look for `[Rate Limit]` entries showing which operations are being rate limited
+
+---
+
+### ❌ Rate limiting not working in production
+
+**Symptoms:**
+- Rate limits not being enforced
+- No 429 responses when expecting them
+- Rate limit violations not logged
+
+**Solutions:**
+
+1. **Verify rate limiting bindings in wrangler.toml:**
+   ```toml
+   [[ratelimits]]
+   name = "RATE_LIMITER_READ"
+   namespace_id = "1001"
+   simple = { limit = 100, period = 60 }
+   
+   [[ratelimits]]
+   name = "RATE_LIMITER_WRITE"
+   namespace_id = "1002"
+   simple = { limit = 30, period = 60 }
+   
+   [[ratelimits]]
+   name = "RATE_LIMITER_DELETE"
+   namespace_id = "1003"
+   simple = { limit = 10, period = 60 }
+   ```
+
+2. **Check Wrangler version:**
+   ```bash
+   npx wrangler --version
+   ```
+   Rate limiting requires Wrangler 4.36.0 or later. Update if necessary:
+   ```bash
+   npm install -D wrangler@latest
+   ```
+
+3. **Verify deployment succeeded:**
+   ```bash
+   npx wrangler deployments list
+   ```
+   Ensure the latest deployment includes rate limiting configuration
+
+4. **Check if you're testing from localhost:**
+   - Rate limiting is automatically disabled for `localhost` requests
+   - Test from your deployed production URL instead
+
+5. **Verify Cloudflare Workers plan:**
+   - Rate limiting requires a paid Cloudflare Workers plan
+   - Check your plan at [Cloudflare Dashboard](https://dash.cloudflare.com/)
+
+---
+
+### ❌ Different rate limits needed for different users
+
+**Symptoms:**
+- Want higher limits for admin users
+- Need per-user or per-role rate limits
+- Current tiered limits are too restrictive/permissive
+
+**Solutions:**
+
+1. **Current implementation uses per-user limits:**
+   - All authenticated users have the same rate limits
+   - Limits are enforced independently per user (by email)
+   - One user hitting limits doesn't affect others
+
+2. **To implement custom per-user limits (requires code modification):**
+   
+   Edit `worker/utils/ratelimit.ts`:
+   ```typescript
+   // Define user tiers
+   const ADMIN_USERS = ['admin@example.com'];
+   const POWER_USERS = ['power@example.com'];
+   
+   function getRateLimiter(env: Env, tier: RateLimitTier, userEmail: string) {
+     // Give admins higher limits
+     if (ADMIN_USERS.includes(userEmail)) {
+       switch (tier) {
+         case 'READ': return { limiter: env.RATE_LIMITER_READ, limit: 500, period: 60 };
+         case 'WRITE': return { limiter: env.RATE_LIMITER_WRITE, limit: 150, period: 60 };
+         case 'DELETE': return { limiter: env.RATE_LIMITER_DELETE, limit: 50, period: 60 };
+       }
+     }
+     
+     // Use default limits
+     return getRateLimiter(env, tier);
+   }
+   ```
+
+3. **To adjust global rate limits:**
+   
+   Edit limits in `wrangler.toml`:
+   ```toml
+   [[ratelimits]]
+   name = "RATE_LIMITER_READ"
+   namespace_id = "1001"
+   simple = { limit = 200, period = 60 }  # Increased from 100
+   ```
+   
+   Then redeploy:
+   ```bash
+   npx wrangler deploy
+   ```
+
+---
+
+### ❌ Rate limit violations being logged excessively
+
+**Symptoms:**
+- Worker logs filled with rate limit violations
+- Too many `[Rate Limit]` entries
+- Difficult to find other log messages
+
+**Solutions:**
+
+1. **This is expected behavior:**
+   - All rate limit violations are logged for security monitoring
+   - Helps identify potential abuse or misconfigured clients
+
+2. **To reduce violations:**
+   - Implement proper retry logic in your API client
+   - Add client-side request throttling
+   - Use caching to reduce redundant API calls
+
+3. **To filter logs:**
+   ```bash
+   # View only non-rate-limit logs
+   npx wrangler tail | grep -v "Rate Limit"
+   
+   # View only rate limit violations
+   npx wrangler tail | grep "Rate Limit"
+   ```
+
+4. **To disable violation logging (not recommended):**
+   
+   Edit `worker/utils/ratelimit.ts` and comment out the logging:
+   ```typescript
+   if (!success) {
+     // console.warn('[Rate Limit] Limit exceeded', { ... });
+   }
+   ```
+
+---
+
 ## Getting Help
 
 If you're still experiencing issues:
