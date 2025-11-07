@@ -39,6 +39,7 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 Cloudflare's dashboard lacks full-featured R2 file management capabilities. This tool provides:
 
 - **Complete Control** - Self-hosted alternative with advanced file and folder operations
+- **Upload Verification** - MD5 checksum verification ensures data integrity (unreleased)
 - **Cross-Bucket Search** - Find files across all buckets with advanced filtering (v1.3.0)
 - **Bulk Operations** - Delete multiple buckets at once with progress tracking (v1.3.0)
 - **Advanced Filtering** - Filter by extension, size, and date with quick presets and custom ranges

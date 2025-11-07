@@ -52,6 +52,7 @@ Technical architecture and design of R2-Manager-Worker.
 | **Build Tool** | Vite 7.1.12 | Fast development and bundling |
 | **Language** | TypeScript 5.9.3 | Type-safe JavaScript |
 | **Styling** | Vanilla CSS | No dependencies, simple styling |
+| **Crypto** | spark-md5 3.0.2 | MD5 checksum calculation (unreleased) |
 
 ### Backend
 

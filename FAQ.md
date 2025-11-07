@@ -73,6 +73,7 @@ Yes! Security features include:
 - **Zero Trust authentication** - All requests authenticated by Cloudflare Access
 - **HTTPS only** - All traffic encrypted via TLS
 - **JWT validation** - Tokens verified on every API call
+- **Upload verification (unreleased)** - MD5 checksum verification ensures data integrity
 - **Signed URLs** - Download links use HMAC signatures
 - **No stored credentials** - No passwords stored anywhere
 
