@@ -65,7 +65,7 @@ Cloudflare's dashboard lacks full-featured R2 file management capabilities. This
 | Component | Technology | Version |
 |-----------|-----------|---------|
 | Frontend | React | 19.2.0 |
-| Build Tool | Vite | 7.1.12 |
+| Build Tool | Vite | 7.2.2 |
 | Language | TypeScript | 5.9.3 |
 | Backend | Cloudflare Workers | Runtime API |
 | Storage | Cloudflare R2 | S3-compatible |
