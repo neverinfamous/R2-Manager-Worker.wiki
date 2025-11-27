@@ -288,7 +288,7 @@ POST /api/files/:bucket/upload
 - `X-File-Name` (required) - The file name (URL-encoded if needed)
 - `X-Chunk-Index` (optional, default: 0) - Zero-based chunk index for multi-part uploads
 - `X-Total-Chunks` (optional, default: 1) - Total number of chunks
-- `X-Chunk-MD5` (unreleased) - MD5 checksum of the chunk for integrity verification
+- `X-Chunk-MD5` - MD5 checksum of the chunk for integrity verification
 
 **Request Body:**
 - `multipart/form-data` with a `file` field containing the file data
@@ -303,7 +303,7 @@ POST /api/files/:bucket/upload
 }
 ```
 
-**Response Fields (Unreleased):**
+**Response Fields:**
 - `etag` - The ETag returned by R2, used for integrity verification
 - `chunkIndex` - The index of the uploaded chunk
 

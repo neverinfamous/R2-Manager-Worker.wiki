@@ -43,7 +43,7 @@ R2-Manager-Worker supports:
 - Pause individual uploads
 - Resume interrupted uploads
 - Cancel uploads at any time
-- **Integrity Verification (Unreleased)** - Automatic MD5 checksum verification
+- **Integrity Verification** - Automatic MD5 checksum verification
   - Visual feedback: "Verifying..." → "✓ Verified"
   - Ensures uploaded files match stored files exactly
   - Prevents data corruption and silent failures
@@ -67,7 +67,7 @@ The application automatically splits large files:
 - **Chunk size:** 10MB per chunk
 - **Auto-retry:** Failed chunks retry automatically
 - **Resume:** Can resume interrupted uploads
-- **Verification (Unreleased):** Each chunk verified with MD5 checksum
+- **Verification:** Each chunk verified with MD5 checksum
 - **Transparent:** You don't need to do anything!
 
 ### Via API

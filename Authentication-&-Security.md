@@ -145,7 +145,7 @@ async function validateAccessJWT(request: Request, env: Env): Promise<string | n
 - **Audience validation** - Tokens work only for specific applications
 - **Issuer validation** - Tokens must come from your Cloudflare team
 
-### ✅ Upload Integrity Verification (Unreleased)
+### ✅ Upload Integrity Verification
 
 - **MD5 checksum validation** - All uploads verified using industry-standard MD5 checksums
 - **Client-side calculation** - Checksums calculated before upload using spark-md5 library

@@ -4,7 +4,16 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ## Recently Completed ✅
 
-### Unreleased - AI Search Integration (November 27, 2025)
+### v2.0.0 - Job History, AI Search & Rate Limiting (November 27, 2025)
+
+- ✅ **Job History Tracking** - Complete audit trail for bulk operations
+  - Filterable job list by status, operation type, bucket, and date range
+  - Event timeline modal showing detailed operation history
+  - Real-time progress tracking with percentage completion
+  - D1 database storage with bulk_jobs and job_audit_events tables
+  - Navigation tabs to switch between "Buckets" and "Job History" views
+
+### v2.0.0 - AI Search Integration (November 27, 2025)
 
 - ✅ **Bucket Compatibility Analysis** - Visual analysis of which files can be indexed by AI Search
 - ✅ **Donut Chart Visualization** - Shows indexable vs non-indexable file ratios with percentages
@@ -24,7 +33,7 @@ Planned features and enhancements for R2-Manager-Worker.
 - Easy integration with existing R2 workflows
 - No external dependencies - uses Cloudflare's native AI Search
 
-### Unreleased - Upload Integrity Verification (November 7, 2025)
+### v2.0.0 - Upload Integrity Verification (November 7, 2025)
 
 - ✅ **Client-Side MD5 Calculation** - Uses spark-md5 library to calculate checksums during upload
 - ✅ **Server-Side ETag Capture** - Worker captures and returns R2's ETag headers for verification
@@ -43,7 +52,7 @@ Planned features and enhancements for R2-Manager-Worker.
 - Provides user confidence with visual verification status
 - Industry-standard practice for cloud storage
 
-### Unreleased - API Rate Limiting (November 6, 2025)
+### v2.0.0 - API Rate Limiting (November 6, 2025)
 
 - ✅ **Tiered Rate Limits** - Three-tier rate limiting system based on operation type (READ/WRITE/DELETE)
 - ✅ **Per-User Enforcement** - Independent rate limits for each authenticated user by email
@@ -117,18 +126,6 @@ Track all user actions with detailed logging:
 - Activity monitoring
 - Usage analytics
 
-### 👥 Role-Based Access Control (RBAC)
-
-Define user roles with fine-grained permissions:
-- **Admin** - Full access to all operations
-- **Editor** - Upload, edit, and delete files
-- **Viewer** - Read-only access
-
-**Implementation:**
-- Role management system
-- Per-bucket ownership tracking
-- Policy enforcement in Worker
-
 ### 📦 File Versioning
 
 Track and restore previous versions of files:
@@ -149,14 +146,6 @@ Service worker support for resumable uploads:
 - Auto-resume when connection restored
 - Progress persistence
 - Retry failed uploads
-
-### 🎨 Custom Branding
-
-Configurable branding for enterprise deployments:
-- `VITE_APP_BRAND` environment variable
-- Custom logo and colors
-- White-label option
-- Custom domain branding
 
 ### 🏷️ Custom Metadata
 
@@ -182,7 +171,6 @@ Further enhance the filtering capabilities:
 Automate routine tasks:
 - Scheduled backups
 - Automatic cleanup of old files
-- Periodic reports
 - Bucket synchronization
 
 ### 🌐 Multi-Region Support
