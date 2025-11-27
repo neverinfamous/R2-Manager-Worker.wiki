@@ -22,6 +22,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - New API endpoints: `GET /api/audit`, `GET /api/audit/summary`
   - Status tracking (success/failed) with detailed metadata
 
+- **Centralized Logger Service** - Replaced all direct `console.*` calls with proper logging abstraction
+  - New `src/services/logger.ts` provides environment-aware logging
+  - Log levels: debug, info, warn, error with configurable minimum level
+  - Development mode: All logs output to console
+  - Production mode: Only warn/error levels output (configurable)
+  - Context tagging for organized logs (e.g., `[API]`, `[FileGrid]`, `[Auth]`)
+  - Extensible for future remote logging integration
+  - Passes strict ESLint `no-console` rule without suppressions
+  - 39 console statements replaced across 8 source files
+
 ---
 
 ## [2.0.0] - 2025-11-27
