@@ -327,6 +327,42 @@ simple = { limit = 200, period = 60 }
 
 ---
 
+### AI Binding Configuration
+
+Enable Cloudflare AI services for AI Search integration.
+
+```toml
+[ai]
+binding = "AI"
+```
+
+| Field | Description | Required |
+|-------|-------------|----------|
+| `binding` | Variable name in Worker code for AI access | Yes (for AI Search) |
+
+**What this enables:**
+- AI Search (AutoRAG) queries via Workers AI binding
+- Semantic search across R2 bucket contents
+- AI-powered question answering
+
+**Requirements:**
+- Cloudflare Workers paid plan (AI features not available on free tier)
+- AI Search instance created in Cloudflare Dashboard
+
+**If you don't have AI Search configured:**
+- The AI Search feature will show a link to the Cloudflare Dashboard for setup
+- All other R2 Manager features work without this binding
+- The application gracefully falls back when AI binding is not present
+
+**Creating an AI Search Instance:**
+1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com/) → AI → AI Search
+2. Click "Create" and select your R2 bucket as the data source
+3. Configure embedding and generation models
+4. Wait for initial indexing to complete
+5. The instance will appear in R2 Manager's AI Search panel
+
+---
+
 ### Custom Domain Routes
 
 Configure custom domain routing for your Worker.

@@ -10,8 +10,9 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 - **[Configuration Reference](Configuration-Reference)** - Environment variables, secrets, Wrangler configuration, and hiding buckets
 
 ### Core Features
-- **[Bucket Management](Bucket-Management)** - Create, rename, delete R2 buckets, and bulk delete multiple buckets ✨ NEW (v1.3.0)
-- **[Cross-Bucket Search](Cross-Bucket-Search)** - Search for files across all buckets with advanced filtering ✨ NEW (v1.3.0)
+- **[Bucket Management](Bucket-Management)** - Create, rename, delete R2 buckets, and bulk delete multiple buckets
+- **[AI Search](AI-Search)** - Connect buckets to Cloudflare AI Search for semantic search and RAG ✨ NEW (Unreleased)
+- **[Cross-Bucket Search](Cross-Bucket-Search)** - Search for files across all buckets with advanced filtering
 - **[Folder Management](Folder-Management)** - Create, rename, copy, move, and delete folders
 - **[File Operations](File-Operations)** - Upload, download, move, copy, and delete files
 - **[Signed URLs & Sharing](Signed-URLs-&-Sharing)** - Generate secure shareable links
@@ -40,9 +41,10 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 Cloudflare's dashboard lacks full-featured R2 file management capabilities. This tool provides:
 
 - **Complete Control** - Self-hosted alternative with advanced file and folder operations
+- **AI Search Integration** - Connect to Cloudflare AI Search for semantic search and RAG (unreleased)
 - **Upload Verification** - MD5 checksum verification ensures data integrity (unreleased)
-- **Cross-Bucket Search** - Find files across all buckets with advanced filtering (v1.3.0)
-- **Bulk Operations** - Delete multiple buckets at once with progress tracking (v1.3.0)
+- **Cross-Bucket Search** - Find files across all buckets with advanced filtering
+- **Bulk Operations** - Delete multiple buckets at once with progress tracking
 - **Advanced Filtering** - Filter by extension, size, and date with quick presets and custom ranges
 - **Folder Management** - Hierarchical navigation with breadcrumbs
 - **Enterprise SSO** - GitHub authentication via Cloudflare Access Zero Trust

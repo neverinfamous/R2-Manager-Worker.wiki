@@ -4,6 +4,26 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ## Recently Completed ✅
 
+### Unreleased - AI Search Integration (November 27, 2025)
+
+- ✅ **Bucket Compatibility Analysis** - Visual analysis of which files can be indexed by AI Search
+- ✅ **Donut Chart Visualization** - Shows indexable vs non-indexable file ratios with percentages
+- ✅ **Supported File Types** - Markdown, text, JSON, YAML, HTML, and code files up to 4MB
+- ✅ **Dashboard Integration** - Direct link to Cloudflare Dashboard for AI Search instance creation
+- ✅ **Dual Search Modes** - AI-powered search (with LLM response) and semantic search (retrieval only)
+- ✅ **Instance Management** - List, sync, and query existing AI Search instances from the UI
+- ✅ **Search Results Display** - Real-time results with relevance scores and content snippets
+- ✅ **Configurable Options** - Adjustable result limits and reranking settings
+- ✅ **Workers AI Binding** - Uses Cloudflare's native AI binding for optimal performance
+- ✅ **Mock Data Support** - Full local development support with simulated responses
+- ✅ **New API Endpoints** - Complete REST API for compatibility, instances, and queries
+
+**Benefits:**
+- Enables semantic search across R2 bucket contents
+- AI-powered question answering based on your data
+- Easy integration with existing R2 workflows
+- No external dependencies - uses Cloudflare's native AI Search
+
 ### Unreleased - Upload Integrity Verification (November 7, 2025)
 
 - ✅ **Client-Side MD5 Calculation** - Uses spark-md5 library to calculate checksums during upload

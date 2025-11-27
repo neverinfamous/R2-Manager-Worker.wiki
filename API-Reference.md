@@ -947,6 +947,274 @@ DELETE /api/folders/:bucket/:folderPath
 
 ---
 
+## AI Search
+
+### Check Bucket Compatibility
+
+Analyze a bucket's files for AI Search indexability.
+
+```http
+GET /api/ai-search/compatibility/:bucketName
+```
+
+**URL Parameters:**
+- `:bucketName` - The bucket name to analyze
+
+**Response:**
+```json
+{
+  "bucketName": "my-bucket",
+  "totalFiles": 100,
+  "indexableFiles": 75,
+  "nonIndexableFiles": 25,
+  "totalSize": 52428800,
+  "indexableSize": 39321600,
+  "files": {
+    "indexable": [
+      { "key": "docs/readme.md", "size": 1024, "extension": ".md" }
+    ],
+    "nonIndexable": [
+      { "key": "images/photo.png", "size": 2048576, "extension": ".png", "reason": "Unsupported extension: .png" }
+    ]
+  },
+  "supportedExtensions": [".txt", ".md", ".json", ".yaml", ".yml", ".html", ".js", ".ts", ".py", ".css", ".xml"]
+}
+```
+
+**Supported File Types:**
+- Text: `.txt`, `.rst`, `.log`, `.ini`, `.conf`, `.env`
+- Markdown: `.md`, `.mdx`, `.markdown`
+- Data: `.json`, `.yaml`, `.yml`, `.toml`
+- Code: `.js`, `.ts`, `.jsx`, `.tsx`, `.py`, `.html`, `.css`, `.xml`
+- Scripts: `.sh`, `.bat`, `.ps1`
+- Documents: `.tex`, `.latex`
+
+**Size Limit:** 4MB per file
+
+---
+
+### List AI Search Instances
+
+List all AI Search instances in your account.
+
+```http
+GET /api/ai-search/instances
+```
+
+**Response:**
+```json
+{
+  "instances": [
+    {
+      "name": "my-rag",
+      "description": "My RAG instance",
+      "created_at": "2025-01-01T00:00:00.000Z",
+      "status": "active",
+      "data_source": {
+        "type": "r2",
+        "bucket_name": "my-bucket"
+      }
+    }
+  ]
+}
+```
+
+**Instance Status Values:**
+- `active` - Instance is ready for queries
+- `indexing` - Instance is currently indexing data
+- `paused` - Instance is paused
+- `error` - Instance encountered an error
+
+**Note:** If the AI Search management API is not available, the response will include a `dashboardUrl` field linking to the Cloudflare Dashboard.
+
+---
+
+### Create AI Search Instance
+
+Create a new AI Search instance connected to an R2 bucket.
+
+```http
+POST /api/ai-search/instances
+```
+
+**Request Body:**
+```json
+{
+  "name": "my-rag",
+  "description": "My RAG instance for documentation",
+  "bucketName": "my-bucket",
+  "embeddingModel": "@cf/baai/bge-base-en-v1.5",
+  "generationModel": "@cf/meta/llama-3.1-8b-instruct"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "instance": {
+    "name": "my-rag",
+    "status": "indexing",
+    "data_source": { "type": "r2", "bucket_name": "my-bucket" }
+  }
+}
+```
+
+**Note:** Instance creation may redirect to Cloudflare Dashboard if the API is not available.
+
+---
+
+### Delete AI Search Instance
+
+Delete an AI Search instance.
+
+```http
+DELETE /api/ai-search/instances/:instanceName
+```
+
+**URL Parameters:**
+- `:instanceName` - The AI Search instance name
+
+**Response:**
+```json
+{
+  "success": true
+}
+```
+
+---
+
+### Trigger Instance Sync
+
+Manually trigger a sync/re-index of an AI Search instance.
+
+```http
+POST /api/ai-search/instances/:instanceName/sync
+```
+
+**URL Parameters:**
+- `:instanceName` - The AI Search instance name
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Sync triggered successfully",
+  "job_id": "job-123-abc"
+}
+```
+
+---
+
+### Semantic Search
+
+Perform semantic search (retrieval only, no AI generation).
+
+```http
+POST /api/ai-search/:instanceName/search
+```
+
+**URL Parameters:**
+- `:instanceName` - The AI Search instance name
+
+**Request Body:**
+```json
+{
+  "query": "How do I configure authentication?",
+  "rewrite_query": false,
+  "max_num_results": 10,
+  "score_threshold": 0.5,
+  "reranking": {
+    "enabled": true,
+    "model": "@cf/baai/bge-reranker-base"
+  }
+}
+```
+
+**Response:**
+```json
+{
+  "data": [
+    {
+      "file_id": "abc123",
+      "filename": "docs/auth.md",
+      "score": 0.92,
+      "content": [
+        { "id": "1", "type": "text", "text": "Authentication is configured via..." }
+      ]
+    }
+  ],
+  "has_more": false,
+  "next_page": null
+}
+```
+
+---
+
+### AI-Powered Search
+
+Perform AI-powered search with generated response.
+
+```http
+POST /api/ai-search/:instanceName/ai-search
+```
+
+**URL Parameters:**
+- `:instanceName` - The AI Search instance name
+
+**Request Body:**
+```json
+{
+  "query": "How do I configure authentication?",
+  "rewrite_query": true,
+  "max_num_results": 5,
+  "score_threshold": 0.5,
+  "stream": false
+}
+```
+
+**Response:**
+```json
+{
+  "response": "To configure authentication, you need to...",
+  "data": [
+    {
+      "file_id": "abc123",
+      "filename": "docs/auth.md",
+      "score": 0.92,
+      "content": [
+        { "id": "1", "type": "text", "text": "Authentication is configured via..." }
+      ]
+    }
+  ],
+  "has_more": false,
+  "next_page": null
+}
+```
+
+**Streaming Response:**
+Set `stream: true` to receive a streaming response with `Content-Type: text/event-stream`.
+
+---
+
+### Get Dashboard URL
+
+Get the Cloudflare Dashboard URL for AI Search management.
+
+```http
+GET /api/ai-search/dashboard-url
+```
+
+**Response:**
+```json
+{
+  "url": "https://dash.cloudflare.com/?to=/:account/ai/ai-search",
+  "accountId": "abc123..."
+}
+```
+
+---
+
 ## Static Assets
 
 ### Site Manifest

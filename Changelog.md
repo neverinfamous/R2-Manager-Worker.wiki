@@ -12,6 +12,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
+- **AI Search Integration** - Connect R2 buckets to Cloudflare AI Search (formerly AutoRAG) for semantic search
+  - Bucket compatibility analysis shows which files can be indexed by AI Search
+  - Visual donut chart displaying indexable vs non-indexable file ratios
+  - Supported file types: markdown, text, JSON, YAML, HTML, code files (up to 4MB each)
+  - Direct link to Cloudflare Dashboard for creating AI Search instances
+  - Query interface with two search modes: AI-powered (with LLM response) and semantic search (retrieval only)
+  - Instance management: list, sync, and query existing AI Search instances
+  - Real-time search results with relevance scores and content snippets
+  - Configurable result limits and reranking options
+  - Mock data support for local development
+  - New API endpoints: `/api/ai-search/*` for compatibility, instances, and queries
+  - Requires `[ai]` binding in wrangler.toml for Workers AI access
+
+- **Accessibility Improvements** - Added id/name attributes to form elements for better accessibility compliance
+
 - **Strict TypeScript & ESLint Compliance** - Achieved full strict type safety across the codebase
   - Fixed 280+ ESLint errors and 55 type safety warnings
   - Enabled `strictTypeChecked` and `stylisticTypeChecked` ESLint rule sets
