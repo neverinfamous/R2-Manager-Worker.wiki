@@ -119,12 +119,6 @@ Track all user actions with detailed logging:
 - File uploads, downloads, deletions
 - Bucket creation, deletion, renaming
 - File move/copy operations
-- User authentication events
-
-**Benefits:**
-- Compliance and security auditing
-- Activity monitoring
-- Usage analytics
 
 ### 📦 File Versioning
 
