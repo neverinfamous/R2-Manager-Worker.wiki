@@ -10,7 +10,8 @@
 ## Core Features
 
 - **[Bucket Management](Bucket-Management)** - Create, rename, delete buckets
-- **[AI Search](AI-Search)** - Semantic search with Cloudflare AI ⭐ NEW
+- **[Job History](Job-History)** - Track bulk operations with audit trail ⭐ NEW
+- **[AI Search](AI-Search)** - Semantic search with Cloudflare AI
 - **[Cross-Bucket Search](Cross-Bucket-Search)** - Search across all buckets with filters
 - **[File Operations](File-Operations)** - Upload, download, move, copy, delete files
 - **[Folder Management](Folder-Management)** - Organize files hierarchically

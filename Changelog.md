@@ -8,9 +8,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
-## [Unreleased]
+## [2.0.0] - 2025-11-27
+
+### 🎉 Major Release Highlights
+
+Version 2.0.0 is a major release featuring **Job History tracking**, **AI Search integration**, **API rate limiting**, **upload integrity verification**, and **strict TypeScript compliance**. This release represents a significant evolution of the R2 Bucket Manager with enterprise-grade features.
 
 ### Added
+
+- **Job History Tracking** - Complete audit trail for bulk operations
+  - Track all bulk operations: downloads, uploads, deletions, file moves/copies
+  - Filterable job list by status, operation type, bucket, date range
+  - Real-time progress tracking with percentage completion
+  - Event timeline modal showing detailed operation history
+  - Job search by ID for quick lookup
+  - D1 database storage with `bulk_jobs` and `job_audit_events` tables
+  - New navigation tabs to switch between "Buckets" and "Job History" views
+  - API endpoints: `GET /api/jobs`, `GET /api/jobs/:jobId`, `GET /api/jobs/:jobId/events`
 
 - **AI Search Integration** - Connect R2 buckets to Cloudflare AI Search (formerly AutoRAG) for semantic search
   - Bucket compatibility analysis shows which files can be indexed by AI Search
@@ -80,14 +94,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
-- **Architecture Simplification** - Removed D1 database dependency
-  - Removed D1 database binding from all configuration files
-  - Removed D1 operations from worker routes (bucket ownership tracking)
-  - Removed D1 type definitions and interfaces from worker types
-  - All bucket operations now use Cloudflare R2 REST API directly
-  - Simplified deployment process (no database setup required)
-  - Updated all documentation to reflect D1 removal (22 files updated)
-  - Updated 11 wiki pages to remove D1 references and setup steps
+- **Architecture Enhancement** - Added D1 database for job history metadata
+  - New `METADATA` D1 database binding for job tracking
+  - Schema includes `bulk_jobs` and `job_audit_events` tables with proper indexes
+  - Optimized queries for filtering, sorting, and pagination
+  - Previous D1 removal for bucket ownership still applies (simpler auth model)
 
 ### Fixed
 
@@ -301,6 +312,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## Release Notes
 
+### Version 2.0.0 (2025-11-27)
+
+This major release brings **Job History tracking**, **AI Search integration**, **API rate limiting**, **upload integrity verification**, and **strict TypeScript compliance** to the R2 Bucket Manager. Version 2.0.0 represents a significant evolution with enterprise-grade features for auditing, AI-powered search, and robust API protection.
+
+**Key Features:**
+- **Job History Tracking:** Complete audit trail for all bulk operations
+  - Track downloads, uploads, deletions, moves, and copies
+  - Filterable job list with status, operation type, bucket, and date filters
+  - Event timeline modal showing detailed operation progress
+  - Real-time progress tracking with percentage completion
+- **AI Search Integration:** Connect R2 buckets to Cloudflare AI Search
+  - Semantic search and AI-powered question answering
+  - Bucket compatibility analysis with visual reports
+- **API Rate Limiting:** Tiered protection (100/30/10 requests per minute)
+- **Upload Verification:** MD5 checksum verification for all uploads
+- **Multi-Bucket Download:** Download multiple buckets as a single ZIP
+- **Strict TypeScript:** Enterprise-grade type safety (280+ errors fixed)
+
 ### Version 1.2.0 (2025-10-27)
 
 This minor release adds the highly requested **cross-bucket search** feature, allowing users to search for files across all buckets from the main page. The new search interface includes powerful filtering options (extension, size, date) and displays results in a sortable table with full file operations (download, move, copy, delete). This release also includes **bulk bucket deletion**, major code refactoring for improved maintainability, and several important bug fixes.
@@ -332,6 +361,6 @@ Initial production release with full R2 bucket management capabilities, enterpri
 
 - **GitHub Issues:** [Report bugs or request features](https://github.com/neverinfamous/R2-Manager-Worker/issues)
 - **GitHub Discussions:** [Ask questions and discuss](https://github.com/neverinfamous/R2-Manager-Worker/discussions)
-- **Release Article:** [v1.3.0 Release](https://adamic.tech/articles/2025-10-27-r2-bucket-manager-v1-3-0)
+- **Release Article:** [v2.0.0 Release](https://adamic.tech/articles/2025-11-27-r2-bucket-manager-v2-0-0)
 
 

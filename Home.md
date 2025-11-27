@@ -11,7 +11,8 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 
 ### Core Features
 - **[Bucket Management](Bucket-Management)** - Create, rename, delete R2 buckets, and bulk delete multiple buckets
-- **[AI Search](AI-Search)** - Connect buckets to Cloudflare AI Search for semantic search and RAG ✨ NEW (Unreleased)
+- **[Job History](Job-History)** - Track bulk operations with complete audit trail and event timeline ✨ NEW
+- **[AI Search](AI-Search)** - Connect buckets to Cloudflare AI Search for semantic search and RAG
 - **[Cross-Bucket Search](Cross-Bucket-Search)** - Search for files across all buckets with advanced filtering
 - **[Folder Management](Folder-Management)** - Create, rename, copy, move, and delete folders
 - **[File Operations](File-Operations)** - Upload, download, move, copy, and delete files
@@ -41,10 +42,12 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 Cloudflare's dashboard lacks full-featured R2 file management capabilities. This tool provides:
 
 - **Complete Control** - Self-hosted alternative with advanced file and folder operations
-- **AI Search Integration** - Connect to Cloudflare AI Search for semantic search and RAG (unreleased)
-- **Upload Verification** - MD5 checksum verification ensures data integrity (unreleased)
+- **Job History Tracking** - Complete audit trail for all bulk operations with event timeline
+- **AI Search Integration** - Connect to Cloudflare AI Search for semantic search and RAG
+- **Upload Verification** - MD5 checksum verification ensures data integrity
+- **API Rate Limiting** - Tiered protection (100/30/10 requests per minute by operation type)
 - **Cross-Bucket Search** - Find files across all buckets with advanced filtering
-- **Bulk Operations** - Delete multiple buckets at once with progress tracking
+- **Bulk Operations** - Download/delete multiple buckets at once with progress tracking
 - **Advanced Filtering** - Filter by extension, size, and date with quick presets and custom ranges
 - **Folder Management** - Hierarchical navigation with breadcrumbs
 - **Enterprise SSO** - GitHub authentication via Cloudflare Access Zero Trust
@@ -55,7 +58,7 @@ Cloudflare's dashboard lacks full-featured R2 file management capabilities. This
 ## ⚡ Quick Links
 
 - **[🎯 Live Demo](https://r2.adamic.workers.dev/)** - Try R2 Bucket Manager in action
-- **[📰 v1.3.0 Release Article](https://adamic.tech/articles/2025-10-27-r2-bucket-manager-v1-3-0)** - Cross-bucket search, bulk deletion, and major improvements
+- **[📰 v2.0.0 Release Article](https://adamic.tech/articles/2025-11-27-r2-bucket-manager-v2-0-0)** - Job history, AI search, rate limiting, and more
 - **[GitHub Repository](https://github.com/neverinfamous/R2-Manager-Worker)**
 - **[Docker Hub](https://hub.docker.com/r/writenotenow/r2-bucket-manager)**
 - **[Report an Issue](https://github.com/neverinfamous/R2-Manager-Worker/issues)**
