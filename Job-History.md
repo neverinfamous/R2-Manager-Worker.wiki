@@ -1,16 +1,19 @@
-# Job History
+# Job History & Audit Logging
 
-R2 Bucket Manager v2.0.0 introduces comprehensive job history tracking for all bulk operations. Track downloads, uploads, deletions, and file transfers with a complete audit trail and event timeline.
+R2 Bucket Manager provides comprehensive tracking for all operations - both bulk jobs and individual user actions. Track downloads, uploads, deletions, file transfers, bucket operations, and folder management with a complete audit trail.
 
 ## Overview
 
 The Job History feature provides:
 
-- **Complete Audit Trail** - Every bulk operation is logged with timestamps, user info, and progress data
+- **Complete Audit Trail** - Every operation is logged with timestamps, user info, and status
+- **Bulk Job Tracking** - Multi-item operations with progress tracking and event timeline
+- **Individual Action Logging** - Single file uploads, downloads, deletes, renames tracked instantly
+- **Folder & Bucket Auditing** - All folder and bucket operations are logged
 - **Filterable Job List** - Filter by status, operation type, bucket, date range, and more
-- **Event Timeline** - View detailed progress history for each job
-- **Real-time Progress** - Monitor active operations with live percentage updates
-- **Error Tracking** - See which items failed and why
+- **Event Timeline** - View detailed progress history for bulk jobs
+- **Real-time Progress** - Monitor active bulk operations with live percentage updates
+- **Error Tracking** - See which operations failed and why
 
 ## Accessing Job History
 
@@ -30,16 +33,34 @@ Filter jobs by their current state:
 - **Cancelled** - User-cancelled jobs
 
 ### Operation Type Filter
-Filter by the type of operation:
-- **All** - Show all operation types
+Filter by the type of operation. Operations are organized into groups:
+
+**Bulk Operations:**
 - **bulk_upload** - Multiple file uploads
 - **bulk_download** - ZIP downloads (single or multi-bucket)
-- **bulk_delete** - File or folder deletions
-- **bucket_delete** - Bucket deletions
-- **file_move** - File move operations
-- **file_copy** - File copy operations
-- **folder_move** - Folder move operations
-- **folder_copy** - Folder copy operations
+- **bulk_delete** - Multiple file deletions
+
+**File Operations:**
+- **file_upload** - Single file upload
+- **file_download** - Single file download (signed URL generation)
+- **file_delete** - Single file deletion
+- **file_rename** - File rename
+- **file_move** - File move to another bucket/folder
+- **file_copy** - File copy to another bucket/folder
+
+**Folder Operations:**
+- **folder_create** - Folder creation
+- **folder_delete** - Folder deletion
+- **folder_rename** - Folder rename
+- **folder_move** - Folder move to another bucket/folder
+- **folder_copy** - Folder copy to another bucket/folder
+
+**Bucket Operations:**
+- **bucket_create** - Bucket creation
+- **bucket_delete** - Bucket deletion
+- **bucket_rename** - Bucket rename
+
+**AI Search:**
 - **ai_search_sync** - AI Search sync operations
 
 ### Additional Filters
@@ -90,23 +111,29 @@ Each event includes:
 
 ## Tracked Operations
 
-The following operations are automatically tracked:
+All operations are automatically tracked across two tables:
 
-### Multi-Bucket ZIP Download
-- Tracks all buckets being downloaded
-- Records progress per bucket
-- Logs file fetch errors
+### Bulk Operations (with Progress Tracking)
+Stored in `bulk_jobs` table with detailed progress and event timeline:
+- **Multi-Bucket ZIP Download** - Tracks all buckets being downloaded with per-bucket progress
+- **Single-Bucket ZIP Download** - Tracks files being downloaded with progress as files are added to ZIP
+- **Bulk Uploads** - Multiple file uploads with progress tracking
+- **Bulk Deletions** - Multiple file deletions with progress tracking
+- **Folder Move/Copy** - Folder operations involving multiple files
 
-### Single-Bucket ZIP Download
-- Tracks files being downloaded
-- Records progress as files are added to ZIP
-- Logs any fetch failures
-
-### Future Operations (Coming Soon)
-- Bulk file uploads
-- Bulk deletions
-- File/folder move operations
-- File/folder copy operations
+### Individual Actions (Instant Logging)
+Stored in `audit_log` table for quick, single-item operations:
+- **File Upload** - Each file upload logged with size and status
+- **File Download** - Signed URL generations logged
+- **File Delete** - Each file deletion tracked
+- **File Rename** - File renames with old/new paths
+- **File Move/Copy** - Single file transfers with source and destination
+- **Folder Create** - New folder creation
+- **Folder Delete** - Folder deletions
+- **Folder Rename** - Folder renames with old/new paths
+- **Bucket Create** - New bucket creation
+- **Bucket Delete** - Bucket deletions
+- **Bucket Rename** - Bucket renames with old/new names
 
 ## Configuration
 
@@ -139,14 +166,14 @@ Job history requires a Cloudflare D1 database for metadata storage.
 
 ### Database Schema
 
-The job history uses two tables:
+The job history uses three tables:
 
 #### `bulk_jobs`
-Stores job metadata:
+Stores bulk job metadata with progress tracking:
 - `job_id` - Unique job identifier
 - `bucket_name` - Target bucket name(s)
 - `operation_type` - Type of operation
-- `status` - Current job status
+- `status` - Current job status (queued, running, completed, failed, cancelled)
 - `total_items` - Total items to process
 - `processed_items` - Items completed
 - `error_count` - Number of errors
@@ -157,7 +184,7 @@ Stores job metadata:
 - `metadata` - Additional JSON data
 
 #### `job_audit_events`
-Stores event timeline:
+Stores event timeline for bulk jobs:
 - `id` - Event ID
 - `job_id` - Associated job
 - `event_type` - Type of event (started, progress, error, completed, failed)
@@ -165,25 +192,46 @@ Stores event timeline:
 - `timestamp` - Event timestamp
 - `details` - JSON event details
 
+#### `audit_log`
+Stores individual action logs (instant operations):
+- `id` - Unique log entry ID
+- `operation_type` - Type of operation (file_upload, file_delete, bucket_create, etc.)
+- `bucket_name` - Target bucket (nullable for cross-bucket operations)
+- `object_key` - File or folder path (nullable)
+- `user_email` - User who performed the action
+- `status` - Operation status (success, failed)
+- `timestamp` - When the operation occurred
+- `metadata` - JSON data with operation-specific details
+- `size_bytes` - File size for upload/move/copy operations
+- `destination_bucket` - Target bucket for move/copy/rename operations
+- `destination_key` - Target path for move/copy/rename operations
+
 ## API Reference
 
-### List Jobs
+### List Jobs (Combined View)
 ```
 GET /api/jobs
 ```
 
+Returns both bulk jobs and audit log entries in a unified format.
+
 Query parameters:
-- `status` - Filter by status (queued, running, completed, failed, cancelled)
-- `operation_type` - Filter by operation type
+- `status` - Filter by status (completed/success, failed, running, queued, cancelled)
+- `operation_type` - Filter by operation type (file_upload, bulk_download, bucket_create, etc.)
 - `bucket_name` - Filter by bucket
 - `start_date` - Filter by start date (ISO format)
 - `end_date` - Filter by end date (ISO format)
 - `job_id` - Search by job ID
-- `min_errors` - Minimum error count
+- `min_errors` - Minimum error count (bulk jobs only)
 - `limit` - Results per page (default: 50)
 - `offset` - Pagination offset
 - `sort_by` - Sort field (started_at, total_items, error_count)
 - `sort_order` - Sort direction (asc, desc)
+
+**Note:** When filtering by operation type, the API automatically queries the appropriate table:
+- Bulk operation types query `bulk_jobs`
+- Individual action types query `audit_log`
+- No filter queries both tables and merges results
 
 ### Get Job Details
 ```
@@ -197,7 +245,44 @@ Returns the full job record with all metadata.
 GET /api/jobs/:jobId/events
 ```
 
-Returns the event timeline for a specific job.
+Returns the event timeline for a specific bulk job.
+
+### List Audit Log Entries
+```
+GET /api/audit
+```
+
+Query the audit log directly for individual action entries.
+
+Query parameters:
+- `operation_type` - Filter by operation type
+- `bucket_name` - Filter by bucket
+- `status` - Filter by status (success, failed)
+- `start_date` - Filter by start date (ISO format)
+- `end_date` - Filter by end date (ISO format)
+- `user_email` - Filter by user email
+- `limit` - Results per page (default: 50)
+- `offset` - Pagination offset
+- `sort_by` - Sort field (timestamp, operation_type, bucket_name, size_bytes)
+- `sort_order` - Sort direction (asc, desc)
+
+### Get Audit Summary
+```
+GET /api/audit/summary
+```
+
+Get operation counts grouped by type.
+
+Query parameters:
+- `start_date` - Filter by start date (ISO format)
+- `end_date` - Filter by end date (ISO format)
+- `bucket_name` - Filter by bucket
+
+Response includes:
+- `operation_type` - Type of operation
+- `count` - Total operations
+- `success_count` - Successful operations
+- `failed_count` - Failed operations
 
 ## Troubleshooting
 

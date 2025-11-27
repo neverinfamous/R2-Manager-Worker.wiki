@@ -1215,6 +1215,105 @@ GET /api/ai-search/dashboard-url
 
 ---
 
+## Audit Logging
+
+### List Audit Log Entries
+
+Query individual action logs with filtering and pagination.
+
+```http
+GET /api/audit
+```
+
+**Query Parameters:**
+- `operation_type` - Filter by operation type (e.g., `file_upload`, `bucket_create`)
+- `bucket_name` - Filter by bucket name
+- `status` - Filter by status (`success`, `failed`)
+- `start_date` - Filter by start date (ISO format)
+- `end_date` - Filter by end date (ISO format)
+- `user_email` - Filter by user email
+- `limit` (optional, default: 50) - Results per page
+- `offset` (optional, default: 0) - Pagination offset
+- `sort_by` (optional, default: `timestamp`) - Sort field (`timestamp`, `operation_type`, `bucket_name`, `size_bytes`)
+- `sort_order` (optional, default: `desc`) - Sort direction (`asc`, `desc`)
+
+**Response:**
+```json
+{
+  "success": true,
+  "result": {
+    "entries": [
+      {
+        "id": 1,
+        "operation_type": "file_upload",
+        "bucket_name": "my-bucket",
+        "object_key": "documents/report.pdf",
+        "user_email": "user@example.com",
+        "status": "success",
+        "timestamp": "2025-11-27T10:30:00.000Z",
+        "metadata": null,
+        "size_bytes": 1048576,
+        "destination_bucket": null,
+        "destination_key": null
+      }
+    ],
+    "total": 150,
+    "limit": 50,
+    "offset": 0
+  }
+}
+```
+
+**Supported Operation Types:**
+- **File Operations:** `file_upload`, `file_download`, `file_delete`, `file_rename`, `file_move`, `file_copy`
+- **Folder Operations:** `folder_create`, `folder_delete`, `folder_rename`, `folder_move`, `folder_copy`
+- **Bucket Operations:** `bucket_create`, `bucket_delete`, `bucket_rename`
+
+---
+
+### Get Audit Summary
+
+Get operation counts grouped by type for analytics.
+
+```http
+GET /api/audit/summary
+```
+
+**Query Parameters:**
+- `start_date` - Filter by start date (ISO format)
+- `end_date` - Filter by end date (ISO format)
+- `bucket_name` - Filter by bucket name
+
+**Response:**
+```json
+{
+  "success": true,
+  "result": {
+    "summary": [
+      {
+        "operation_type": "file_upload",
+        "count": 125,
+        "success_count": 123,
+        "failed_count": 2
+      },
+      {
+        "operation_type": "file_delete",
+        "count": 45,
+        "success_count": 45,
+        "failed_count": 0
+      }
+    ]
+  }
+}
+```
+
+**Notes:**
+- Summary is ordered by count (most frequent operations first)
+- Useful for dashboards and analytics
+- Can be filtered by date range and bucket
+
+---
+
 ## Static Assets
 
 ### Site Manifest

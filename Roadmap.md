@@ -111,14 +111,24 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ## High Priority
 
-## Future Enhancements
+## In Progress / Unreleased
 
-### 🔍 Audit Logging
+### 🔍 Audit Logging ✅
 
 Track all user actions with detailed logging:
-- File uploads, downloads, deletions
-- Bucket creation, deletion, renaming
-- File move/copy operations
+- ✅ File uploads, downloads, deletions, renames
+- ✅ Bucket creation, deletion, renaming
+- ✅ File move/copy operations
+- ✅ Folder create, delete, rename, move, copy
+- ✅ New `audit_log` database table
+- ✅ Unified Job History view with both bulk jobs and individual actions
+- ✅ API endpoints: `GET /api/audit` and `GET /api/audit/summary`
+- ✅ Grouped operation type dropdown in UI
+- ✅ Status tracking (success/failed) with metadata
+
+**Status:** Complete, awaiting release
+
+## Future Enhancements
 
 ### 📦 File Versioning
 

@@ -8,6 +8,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- **Audit Logging for Individual Actions** - Extended Job History to track all user operations
+  - **File Operations:** Upload, download, delete, rename, move, copy
+  - **Folder Operations:** Create, delete, rename, move, copy
+  - **Bucket Operations:** Create, delete, rename
+  - New `audit_log` database table with indexes
+  - Unified Job History UI displays both bulk jobs and individual actions
+  - Grouped operation type dropdown (Bulk, File, Folder, Bucket, AI)
+  - New API endpoints: `GET /api/audit`, `GET /api/audit/summary`
+  - Status tracking (success/failed) with detailed metadata
+
+---
+
 ## [2.0.0] - 2025-11-27
 
 ### 🎉 Major Release Highlights
