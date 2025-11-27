@@ -10,6 +10,7 @@
 ## Core Features
 
 - **[Bucket Management](Bucket-Management)** - Create, rename, delete buckets
+- **[Cross-Bucket Search](Cross-Bucket-Search)** - Search across all buckets with filters ⭐ NEW
 - **[File Operations](File-Operations)** - Upload, download, move, copy, delete files
 - **[Folder Management](Folder-Management)** - Organize files hierarchically
 - **[Signed URLs & Sharing](Signed-URLs-&-Sharing)** - Generate secure shareable links

@@ -11,7 +11,7 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 
 ### Core Features
 - **[Bucket Management](Bucket-Management)** - Create, rename, delete R2 buckets, and bulk delete multiple buckets ✨ NEW (v1.3.0)
-- **Cross-Bucket Search** - Search for files across all buckets with advanced filtering ✨ NEW (v1.3.0)
+- **[Cross-Bucket Search](Cross-Bucket-Search)** - Search for files across all buckets with advanced filtering ✨ NEW (v1.3.0)
 - **[Folder Management](Folder-Management)** - Create, rename, copy, move, and delete folders
 - **[File Operations](File-Operations)** - Upload, download, move, copy, and delete files
 - **[Signed URLs & Sharing](Signed-URLs-&-Sharing)** - Generate secure shareable links
