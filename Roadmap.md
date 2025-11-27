@@ -130,6 +130,25 @@ Track all user actions with detailed logging:
 
 ## Future Enhancements
 
+### 🏷️ Custom Metadata
+
+Add and manage custom metadata on files:
+- User-defined tags and labels
+- Search by metadata
+- Bulk metadata operations
+- Metadata templates
+
+### 🔎 Advanced Search Enhancements
+
+Further enhance the filtering capabilities:
+- ⏳ **Regex Support** - Use regular expressions in filter text
+- ⏳ **Fuzzy Search** - Match with typos and variations
+- ⏳ **Saved Filter Presets** - Save and reuse common filter combinations
+- ⏳ **Search History** - Access recent filter patterns
+- ⏳ **Highlighted Matches** - Highlight matching text in results
+- ⏳ **Folder Recursive Filters** - Include subfolders in extension detection
+- ⏳ **Boolean Logic** - Advanced AND/OR/NOT operators for filters
+
 ### 📦 File Versioning
 
 Track and restore previous versions of files:
@@ -150,25 +169,6 @@ Service worker support for resumable uploads:
 - Auto-resume when connection restored
 - Progress persistence
 - Retry failed uploads
-
-### 🏷️ Custom Metadata
-
-Add and manage custom metadata on files:
-- User-defined tags and labels
-- Search by metadata
-- Bulk metadata operations
-- Metadata templates
-
-### 🔎 Advanced Search Enhancements
-
-Further enhance the filtering capabilities:
-- ⏳ **Regex Support** - Use regular expressions in filter text
-- ⏳ **Fuzzy Search** - Match with typos and variations
-- ⏳ **Saved Filter Presets** - Save and reuse common filter combinations
-- ⏳ **Search History** - Access recent filter patterns
-- ⏳ **Highlighted Matches** - Highlight matching text in results
-- ⏳ **Folder Recursive Filters** - Include subfolders in extension detection
-- ⏳ **Boolean Logic** - Advanced AND/OR/NOT operators for filters
 
 ### 🔄 Scheduled Operations
 
