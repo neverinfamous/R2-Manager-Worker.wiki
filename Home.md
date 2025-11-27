@@ -32,6 +32,7 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 ### Support
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 - **[FAQ](FAQ)** - Frequently asked questions
+- **[Changelog](Changelog)** - Release history and version updates ⭐ NEW
 - **[Roadmap](Roadmap)** - Planned features and enhancements
 
 ## 🎯 Why R2-Manager-Worker?

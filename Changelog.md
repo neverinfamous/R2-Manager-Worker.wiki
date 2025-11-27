@@ -1,0 +1,308 @@
+# Changelog
+
+**Last Updated:** November 27, 2025
+
+All notable changes to R2 Bucket Manager are documented here.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [Unreleased]
+
+### Added
+
+- **Upload Integrity Verification** - MD5 checksum verification for all file uploads
+  - Client-side MD5 calculation using spark-md5 library
+  - Server-side ETag capture from R2 responses
+  - Automatic verification after upload completion
+  - Visual feedback in UI: "Verifying..." → "✓ Verified"
+  - Checksum mismatch detection with clear error messages
+  - Works for both single-chunk (<10MB) and multi-chunk (>10MB) uploads
+  - Per-chunk verification for chunked uploads
+  - Minimal performance overhead (~2-3% of upload time)
+  - Industry-standard data integrity verification
+  - Prevents silent upload failures and data corruption
+
+- **API Rate Limiting** - Tiered rate limiting to protect API endpoints from abuse
+  - Three-tier rate limiting system based on operation type (READ/WRITE/DELETE)
+  - READ operations: 100 requests per 60 seconds (GET endpoints)
+  - WRITE operations: 30 requests per 60 seconds (POST/PATCH endpoints)
+  - DELETE operations: 10 requests per 60 seconds (DELETE endpoints)
+  - Per-user enforcement using authenticated email as rate limit key
+  - Automatic endpoint classification by HTTP method and path
+  - Detailed 429 error responses with tier, limit, period, and retry guidance
+  - Violation logging with timestamp, user email, endpoint, and tier
+  - Standard rate limit response headers (Retry-After, X-RateLimit-*)
+  - Automatic bypass for localhost development
+  - Configurable limits via wrangler.toml
+  - Uses Cloudflare Workers Rate Limiting API (no KV required)
+  - Minimal performance impact with sub-millisecond latency
+
+- **Multi-Bucket Download** - Download multiple selected buckets as a single ZIP archive
+  - "Select All" button on main page to quickly select all buckets
+  - "Download Selected" button in bulk action toolbar
+  - Downloads all selected buckets as one ZIP file with each bucket as a folder
+  - Progress tracking with visual feedback (Preparing → Downloading → Complete)
+  - Automatic deselection after successful download
+  - No size limit enforcement (downloads all files from all selected buckets)
+  - Timestamped ZIP filename: `buckets-YYYY-MM-DDTHH-MM-SS.zip`
+  - Works seamlessly with existing bulk selection UI
+
+### Changed
+
+- **Architecture Simplification** - Removed D1 database dependency
+  - Removed D1 database binding from all configuration files
+  - Removed D1 operations from worker routes (bucket ownership tracking)
+  - Removed D1 type definitions and interfaces from worker types
+  - All bucket operations now use Cloudflare R2 REST API directly
+  - Simplified deployment process (no database setup required)
+  - Updated all documentation to reflect D1 removal (22 files updated)
+  - Updated 11 wiki pages to remove D1 references and setup steps
+
+### Fixed
+
+- **Workers.dev Subdomain** - Fixed subdomain being disabled on every deployment
+  - Added `workers_dev = true` to wrangler.toml to persist setting
+  - Added `preview_urls = true` to enable version-specific preview URLs
+  - Updated wrangler.toml.example with both settings
+  - Now `*.workers.dev` subdomain remains enabled after deployments
+
+### Technical Details
+
+- **Rate Limiting Implementation:**
+  - New utility module: `worker/utils/ratelimit.ts` (154 lines)
+  - New rate limit bindings in wrangler.toml (RATE_LIMITER_READ, RATE_LIMITER_WRITE, RATE_LIMITER_DELETE)
+  - Updated TypeScript types with RateLimit and RateLimitResult interfaces
+  - Integrated rate limiting check in worker/index.ts after authentication
+  - Rate limit check executes before route handling with 429 response on violation
+  - Automatic classification: GET → READ, POST/PATCH → WRITE, DELETE → DELETE
+  - ~150 lines of new code for rate limiting logic
+  - Requires Wrangler 4.36.0 or later
+  - Requires Cloudflare Workers paid plan
+
+- **Multi-Bucket Download Implementation:**
+  - New API method: `downloadMultipleBuckets()` in `src/services/api.ts`
+  - New worker endpoint: `POST /api/files/download-buckets-zip` in `worker/routes/files.ts`
+  - Uses JSZip to create nested folder structure (bucket/file.ext)
+  - Parallel file fetching from multiple buckets
+  - Frontend state management with progress tracking
+  - ~200 lines of new code across 3 files
+
+- **UI Enhancements:**
+  - Green "Select All" button positioned on left side of toolbar
+  - Blue "Download Selected" button between "Clear Selection" and "Delete Selected"
+  - Toolbar shows/hides buttons based on selection state
+  - Visual spacing improvements (3px between checkbox and bucket name)
+
+---
+
+## [1.2.0] - 2025-10-27
+
+### Added
+
+- **Cross-Bucket Search** - Search for files across all buckets from the main page
+  - Expandable/collapsible search interface on bucket list page
+  - Search by filename with real-time debounced search (300ms)
+  - Filter by file extension with quick filters (Images, Documents, Videos, Code, Archives)
+  - Filter by file size with preset ranges (< 1 MB, 1-10 MB, etc.) and custom range
+  - Filter by upload date with preset ranges (Today, Last 7/30/90 Days, This Year) and custom range
+  - Server-side parallel search across all buckets for optimal performance
+  - Search results displayed in sortable table (Filename, Bucket, Size, Upload Date)
+  - Click column headers to sort results (ascending/descending)
+  - Full file actions available from search results (download, move, copy, delete)
+  - Clickable bucket badges to navigate directly to source bucket
+  - "Clear All" button to reset all filters and collapse search panel
+  - Loading and empty state indicators
+  - Active filter count badge when search is collapsed
+  - Responsive design for mobile and tablet devices
+  - Mock data support for local development
+
+- **Bulk Bucket Deletion** - Select and force delete multiple buckets at once from the main page
+  - Checkbox selection for each bucket card with visual highlighting
+  - Bulk action toolbar showing selection count and action buttons
+  - "Clear Selection" button to deselect all buckets
+  - "Delete Selected" button to initiate bulk force delete
+  - Enhanced confirmation modal supporting both single and multiple bucket deletions
+  - Progress tracking during bulk deletion ("Deleting bucket X of Y...")
+  - Visual progress bar showing deletion progress
+  - Individual failure handling - one bucket failing doesn't stop the operation
+  - Automatic file count calculation across all selected buckets
+  - Selected buckets highlighted with blue border and background
+  - Force delete functionality removes all files before deleting buckets
+
+### Fixed
+
+- **File Transfer Path Logic** - Fixed files being moved/copied into incorrectly nested folders
+  - Files now correctly go to root folder when no destination path specified
+  - Folder paths properly handled whether they end with `/` or not
+  - Fixed issue where filename was treated as folder name, creating `filename/filename` structure
+  - Transfer modal help text updated for clarity
+
+- **File Rename Operations** - Fixed image previews and video playback breaking after renaming files
+  - Images now properly reload with updated filenames and fresh signed URLs after rename
+  - Video files maintain playback functionality after rename operations
+  - Subsequent rename operations now work correctly (fixed "Source file not found" error)
+  - File list now refreshes synchronously after rename to prevent stale data
+
+- **Context Menu** - Fixed "Copy Link" throwing TypeError when accessed from right-click menu
+  - Changed `handleCopySignedUrl` to accept optional event parameter
+  - Added optional chaining for event.stopPropagation()
+
+- **ESLint Configuration** - Added `.wrangler` directory to ignored paths to prevent false positives
+
+- **React Hook Pattern** - Fixed `set-state-in-effect` error by replacing `useEffect` with `useMemo`
+
+### Changed
+
+- **Code Architecture** - Major refactoring for improved maintainability
+  - Extracted `useFileSort` hook (122 lines) - Manages sorting state and logic
+  - Extracted `useModalState` hook (95 lines) - Consolidates modal/dropdown states
+  - Extracted `useFileFilters` hook (244 lines) - Handles all filtering logic
+  - Extracted `useSearch` hook (217 lines) - Cross-bucket search state management
+  - Reduced main filegrid file from 1,782 to 1,579 lines (11.4% reduction)
+  - Improved code reusability and testability with custom hooks
+  - All functionality preserved with zero regressions
+
+### Technical Details
+
+- **New Backend Components:**
+  - `worker/routes/search.ts` (200 lines) - Parallel cross-bucket search API endpoint
+  - Search endpoint: `GET /api/search` with query params for filters
+
+- **New Frontend Components:**
+  - `src/components/search/CrossBucketSearch.tsx` (207 lines) - Main search interface
+  - `src/components/search/SearchResultsTable.tsx` (393 lines) - Results table with actions
+  - `src/hooks/useSearch.ts` (217 lines) - Search state management with debouncing
+  - `src/types/search.ts` (40 lines) - Type definitions for search functionality
+  - `src/styles/search.css` (383 lines) - Complete search component styling
+
+- **Modified Files:**
+  - `worker/index.ts` - Integrated search routes
+  - `src/services/api.ts` - Added `searchAcrossBuckets()` method
+  - `src/app.tsx` - Integrated search component above bucket grid
+  - `eslint.config.js` - Added `.wrangler` to ignores
+
+- **Total New Code:** ~1,440 lines across 6 new files
+- **TypeScript Compilation:** Clean (0 errors)
+- **ESLint:** Clean (0 errors, 0 warnings)
+- **Bundle Size Impact:** +0.1 kB gzipped (366.23 kB → 366.33 kB)
+- **Browser Testing:** All features verified working in Chrome/Edge
+
+---
+
+## [1.0.1] - 2025-10-26
+
+### Fixed
+
+- **Local Development Environment** - Fixed broken local development setup
+  - Added `wrangler.dev.toml` configuration for development (skips frontend build)
+  - Fixed CORS configuration to allow `http://localhost:5173` origin with credentials
+  - Added automatic authentication bypass for localhost requests
+  - Added mock bucket data support for local testing without Cloudflare API credentials
+  - Fixed 500 errors when ASSETS binding is missing in development mode
+  - Configured `.env` file for proper localhost API endpoint
+
+### Changed
+
+- Updated `worker/index.ts` to detect localhost and handle development mode
+- Updated README.md with correct local development instructions
+- Updated Development Guide wiki with accurate setup steps
+- Updated `wrangler.toml.example` to clarify production vs development usage
+
+### Documentation
+
+- Added comprehensive local development section to README
+- Updated Development Guide wiki with troubleshooting steps
+- Clarified that local dev returns mock data and doesn't require secrets
+
+---
+
+## [1.0.0] - 2025-10-24
+
+### Added
+
+- **Initial Release** - Full-featured R2 bucket manager
+  - Bucket management (create, rename, delete with force option)
+  - Folder management (create, rename, copy, move, delete)
+  - File operations (upload, download, rename, copy, move, delete)
+  - Advanced filtering system:
+    - Extension filters (images, documents, videos, code, archives)
+    - Size filters (preset ranges and custom)
+    - Date filters (preset ranges and custom)
+    - Active filter badges and statistics
+  - Chunked file uploads (10MB chunks, up to 500MB files)
+  - Bulk file downloads as ZIP archives
+  - Signed URL generation for secure file sharing
+  - Light/Dark/System theme support with toggle
+  - Breadcrumb navigation for folder hierarchies
+  - Grid and list view modes
+  - Real-time search and filtering
+  - GitHub SSO via Cloudflare Access (Zero Trust)
+  - Responsive design for mobile and desktop
+  - Production deployment on Cloudflare Workers
+
+### Tech Stack
+
+| Component | Technology | Version |
+|-----------|-----------|---------|
+| Frontend | React | 19.2.0 |
+| Build Tool | Vite | 7.1.11 |
+| Language | TypeScript | 5.9.3 |
+| Backend | Cloudflare Workers | Runtime API |
+| Storage | Cloudflare R2 | S3-compatible |
+| Auth | Cloudflare Access | Zero Trust |
+
+### Documentation
+
+- Comprehensive README with quick start guide
+- GitHub Wiki with complete documentation:
+  - Installation & Setup Guide
+  - API Reference
+  - Configuration Reference
+  - Development Guide
+  - Authentication & Security
+  - Troubleshooting
+  - FAQ
+- Docker deployment guide
+- Contributing guidelines
+- Security policy
+
+---
+
+## Release Notes
+
+### Version 1.2.0 (2025-10-27)
+
+This minor release adds the highly requested **cross-bucket search** feature, allowing users to search for files across all buckets from the main page. The new search interface includes powerful filtering options (extension, size, date) and displays results in a sortable table with full file operations (download, move, copy, delete). This release also includes **bulk bucket deletion**, major code refactoring for improved maintainability, and several important bug fixes.
+
+**Key Features:**
+- **Cross-Bucket Search:** Search all buckets at once with advanced filters
+  - Real-time search with 300ms debounce
+  - Filter by extension, size, and date
+  - Sortable results table with full file operations
+  - Server-side parallel search for fast results
+- **Bulk Bucket Deletion:** Select and delete multiple buckets at once
+  - Visual checkbox selection with highlighting
+  - Progress bar and status tracking
+  - Force delete removes all files automatically
+- **Bug Fixes:** Fixed file transfer path logic, rename operations, and ESLint configuration
+- **Code Quality:** Major refactoring with extracted hooks for better maintainability
+
+### Version 1.0.1 (2025-10-26)
+
+This patch release fixes the local development environment which was previously non-functional. Developers can now run both frontend (Vite) and backend (Wrangler) servers locally with automatic authentication bypass and mock data support. No changes to production functionality.
+
+### Version 1.0.0 (2025-10-24)
+
+Initial production release with full R2 bucket management capabilities, enterprise authentication, and modern UI/UX.
+
+---
+
+## Stay Updated
+
+- **GitHub Issues:** [Report bugs or request features](https://github.com/neverinfamous/R2-Manager-Worker/issues)
+- **GitHub Discussions:** [Ask questions and discuss](https://github.com/neverinfamous/R2-Manager-Worker/discussions)
+- **Release Article:** [v1.3.0 Release](https://adamic.tech/articles/2025-10-27-r2-bucket-manager-v1-3-0)
+
+
