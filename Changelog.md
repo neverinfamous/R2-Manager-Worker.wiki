@@ -108,7 +108,7 @@ Version 3.0.0 brings **Metrics Dashboard**, **Webhooks**, **S3 Import**, **autom
 
 - **Dependency Updates** - Updated critical dependencies to latest versions
   - `wrangler` -> ^4.53.0
-  - `vite` -> ^7.2.6
+  - `vite` -> ^7.2.7
   - `lucide-react` -> ^0.556.0
   - `esbuild` -> ^0.27.1 (unpinned from overrides)
 
