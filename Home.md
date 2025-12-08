@@ -12,6 +12,7 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 ### Core Features
 - **[Bucket Management](Bucket-Management)** - Create, rename, delete R2 buckets, and bulk delete multiple buckets
 - **[Job History](Job-History)** - Track bulk operations with complete audit trail and event timeline ✨ NEW
+- **[Webhooks](Webhooks)** - Configure HTTP notifications for events with HMAC security ✨ NEW
 - **[AI Search](AI-Search)** - Connect buckets to Cloudflare AI Search for semantic search and RAG
 - **[Cross-Bucket Search](Cross-Bucket-Search)** - Search for files across all buckets with advanced filtering
 - **[Folder Management](Folder-Management)** - Create, rename, copy, move, and delete folders
@@ -58,7 +59,7 @@ Cloudflare's dashboard lacks full-featured R2 file management capabilities. This
 ## ⚡ Quick Links
 
 - **[🎯 Live Demo](https://r2.adamic.workers.dev/)** - Try R2 Bucket Manager in action
-- **[📰 v2.0.0 Release Article](https://adamic.tech/articles/2025-11-27-r2-bucket-manager-v2-0-0)** - Job history, AI search, rate limiting, and more
+- **[📰 v3.0.0 Release Article](https://adamic.tech/articles/2025-12-08-r2-bucket-manager-v3-0-0)** - Metrics dashboard, webhooks, S3 import, and more
 - **[GitHub Repository](https://github.com/neverinfamous/R2-Manager-Worker)**
 - **[Docker Hub](https://hub.docker.com/r/writenotenow/r2-bucket-manager)**
 - **[Report an Issue](https://github.com/neverinfamous/R2-Manager-Worker/issues)**
@@ -70,8 +71,8 @@ Cloudflare's dashboard lacks full-featured R2 file management capabilities. This
 
 | Component | Technology | Version |
 |-----------|-----------|---------|
-| Frontend | React | 19.2.0 |
-| Build Tool | Vite | 7.2.2 |
+| Frontend | React | 19.2.1 |
+| Build Tool | Vite | 7.2.7 |
 | Language | TypeScript | 5.9.3 |
 | Backend | Cloudflare Workers | Runtime API |
 | Storage | Cloudflare R2 | S3-compatible |

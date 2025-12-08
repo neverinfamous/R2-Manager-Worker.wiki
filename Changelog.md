@@ -1,6 +1,6 @@
 # Changelog
 
-**Last Updated:** November 27, 2025
+**Last Updated:** December 8, 2025
 
 All notable changes to R2 Bucket Manager are documented here.
 
@@ -10,7 +10,69 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+---
+
+## [3.0.0] - 2025-12-08
+
+### 🎉 Major Release Highlights
+
+Version 3.0.0 brings **Metrics Dashboard**, **Webhooks**, **S3 Import**, **automated database migrations**, **audit logging for individual actions**, and **centralized logging**. This major release adds powerful monitoring, integration, and migration capabilities.
+
 ### Added
+
+- **Bucket Item Count** - Display the number of files/objects in each bucket
+  - Grid view: Shows item count below total size on bucket cards
+  - List view: New "Items" column in the bucket table
+  - Zero additional API overhead - counts objects during existing size calculation
+  - Values formatted with locale-aware number separators for large counts
+
+- **Client-Side API Caching** - Optimized performance with intelligent caching
+  - Bucket list cache with 5-minute TTL (300 seconds)
+  - File list cache (first page only) with 5-minute TTL
+  - Cache is used on initial load, bypassed on user-triggered refreshes
+  - Automatic cache invalidation on mutations (create/delete/rename operations)
+  - Exponential backoff retry logic for rate limits (429) and service errors (503/504)
+  - Retry pattern: 2s → 4s → 8s with max 3 attempts
+  - Significantly faster page loads on repeat visits (~50-80% improvement)
+  - Reduced API calls and improved resilience to transient errors
+
+- **Metrics Dashboard** - R2 analytics and usage statistics
+  - New "Metrics" tab in main navigation
+  - Summary cards: Total Requests, Success Rate, Total Storage, Object Count
+  - Time range selector: 24 Hours, 7 Days, 30 Days
+  - Requests trend line chart with per-bucket breakdown
+  - Storage usage bar chart by bucket
+  - Sortable per-bucket metrics table
+  - 2-minute client-side cache for performance
+  - New backend route: `GET /api/metrics?range=24h|7d|30d`
+  - Uses Cloudflare GraphQL Analytics API (`r2OperationsAdaptiveGroups`, `r2StorageAdaptiveGroups`)
+  - Mock data support for local development
+
+- **Persistent View Preference** - The List/Grid view preference is now saved and persists between sessions.
+  - Applied to both **Buckets** list and **Files** grid views.
+  - Defaults to **List** view for new sessions.
+  - Uses local storage to remember user choice.
+
+- **Webhooks Tab** - Configure HTTP notifications for bucket and file events
+  - New "Webhooks" tab in the main navigation
+  - Create, edit, delete, and test webhook configurations
+  - HMAC-SHA256 signature support for secure payload verification
+  - Event types: file_upload, file_download, file_delete, bucket_create, bucket_delete, job_failed, job_completed
+  - New backend routes: `/api/webhooks/*` for CRUD operations
+  - New `webhooks` table in D1 database
+
+- **Automated Database Upgrades** - One-click schema migrations
+  - Upgrade banner appears when database schema is outdated
+  - Automatically detects legacy installations without version tracking
+  - Click "Upgrade Now" to apply pending migrations
+  - Schema version tracking via `schema_version` table
+  - New backend routes: `/api/migrations/status`, `/api/migrations/apply`
+
+- **Bucket Filter Bar** - Client-side filtering for main bucket list
+  - Filter buckets by name (instant search)
+  - Filter by bucket size with presets (Small, Medium, Large) and custom ranges
+  - Filter by creation date with presets (Last 7 Days, This Year) and custom ranges
+  - Consistent UI with existing file filter bar
 
 - **Audit Logging for Individual Actions** - Extended Job History to track all user operations
   - **File Operations:** Upload, download, delete, rename, move, copy
@@ -30,7 +92,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - Context tagging for organized logs (e.g., `[API]`, `[FileGrid]`, `[Auth]`)
   - Extensible for future remote logging integration
   - Passes strict ESLint `no-console` rule without suppressions
-  - 39 console statements replaced across 8 source files
+  - Replaced ~150 specific console statements across 15+ backend files with structured logger
+
+- **S3 Import (Super Slurper Integration)** - Migrate data from Amazon S3 to R2
+  - New backend route: `worker/routes/s3-import.ts`
+  - Create, list, get, and abort migration jobs
+  - Supports AWS S3, Google Cloud Storage, and S3-compatible storage
+  - Frontend panel with three tabs: New Migration, Active Jobs, History
+  - Credentials form with AWS region selector and validation
+  - Real-time job progress tracking with abort capability
+  - Dashboard fallback link for manual job creation
+  - Mock data support for local development
+
+### Changed
+
+- **Dependency Updates** - Updated critical dependencies to latest versions
+  - `wrangler` -> ^4.53.0
+  - `vite` -> ^7.2.6
+  - `lucide-react` -> ^0.556.0
+  - `esbuild` -> ^0.27.1 (unpinned from overrides)
+
+- **UI Refinements** - Improved layout and visual consistency
+  - Moved **List/Grid View Toggle** to Bulk Actions Toolbar for better grouping.
+  - Updated **Rename** button to match standard blue accent color.
+  - Updated **Delete** button to use a muted red (opacity 0.9) for reduced harshness in dark mode.
+  - Improved spacing in Bulk Actions Toolbar.
+
+### Security
+
+- **Accessibility** - Added missing `id` and `name` attributes to "Select All Buckets" checkbox.
 
 ---
 
@@ -338,6 +428,26 @@ Version 2.0.0 is a major release featuring **Job History tracking**, **AI Search
 
 ## Release Notes
 
+### Version 3.0.0 (2025-12-08)
+
+This major release brings **Metrics Dashboard**, **Webhooks**, **S3 Import**, **automated database migrations**, **audit logging for individual actions**, and **centralized logging** to the R2 Bucket Manager. Version 3.0.0 adds powerful monitoring, integration, and migration capabilities.
+
+**Key Features:**
+- **Metrics Dashboard:** R2 analytics and usage statistics
+  - View requests, success rates, storage, and object counts
+  - Time range selector: 24 Hours, 7 Days, 30 Days
+  - Interactive charts and per-bucket metrics table
+- **Webhooks:** Configure HTTP notifications for events
+  - Support for file, bucket, and job events
+  - HMAC-SHA256 signature verification
+  - Test webhooks and manage configurations
+- **S3 Import:** Migrate data from Amazon S3 to R2
+  - Integration with Cloudflare Super Slurper
+  - Real-time progress tracking with abort capability
+- **Audit Logging:** Track all individual file, folder, and bucket operations
+- **Automated Database Migrations:** One-click schema upgrades
+- **Client-Side API Caching:** 50-80% performance improvement on repeat visits
+
 ### Version 2.0.0 (2025-11-27)
 
 This major release brings **Job History tracking**, **AI Search integration**, **API rate limiting**, **upload integrity verification**, and **strict TypeScript compliance** to the R2 Bucket Manager. Version 2.0.0 represents a significant evolution with enterprise-grade features for auditing, AI-powered search, and robust API protection.
@@ -387,6 +497,7 @@ Initial production release with full R2 bucket management capabilities, enterpri
 
 - **GitHub Issues:** [Report bugs or request features](https://github.com/neverinfamous/R2-Manager-Worker/issues)
 - **GitHub Discussions:** [Ask questions and discuss](https://github.com/neverinfamous/R2-Manager-Worker/discussions)
-- **Release Article:** [v2.0.0 Release](https://adamic.tech/articles/2025-11-27-r2-bucket-manager-v2-0-0)
+- **Release Article:** [v3.0.0 Release](https://adamic.tech/articles/2025-12-08-r2-bucket-manager-v3-0-0)
+- **Previous Release:** [v2.0.0 Release](https://adamic.tech/articles/2025-11-27-r2-bucket-manager-v2-0-0)
 
 

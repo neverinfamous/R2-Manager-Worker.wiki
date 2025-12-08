@@ -4,6 +4,18 @@ Planned features and enhancements for R2-Manager-Worker.
 
 ## Recently Completed ✅
 
+### v3.0.0 - Metrics, Webhooks & S3 Import (December 8, 2025)
+
+- ✅ **Metrics Dashboard** - R2 analytics and usage statistics with interactive charts
+- ✅ **Webhooks** - HTTP notifications for file, bucket, and job events with HMAC verification
+- ✅ **S3 Import** - Migrate data from Amazon S3 to R2 via Super Slurper integration
+- ✅ **Audit Logging** - Track all individual file, folder, and bucket operations
+- ✅ **Automated Database Migrations** - One-click schema upgrades with version tracking
+- ✅ **Client-Side API Caching** - 50-80% performance improvement on repeat visits
+- ✅ **Centralized Logger Service** - Structured logging with environment-aware configuration
+- ✅ **Bucket Filter Bar** - Client-side filtering for main bucket list
+- ✅ **Persistent View Preference** - Saved List/Grid view selection across sessions
+
 ### v2.0.0 - Job History, AI Search & Rate Limiting (November 27, 2025)
 
 - ✅ **Job History Tracking** - Complete audit trail for bulk operations

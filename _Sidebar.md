@@ -11,7 +11,9 @@
 
 - **[Bucket Management](Bucket-Management)** - Create, rename, delete buckets
 - **[Job History](Job-History)** - Track bulk operations with audit trail ⭐ NEW
+- **[Webhooks](Webhooks)** - Configure HTTP notifications for events ⭐ NEW
 - **[AI Search](AI-Search)** - Semantic search with Cloudflare AI
+- **[S3 Import](S3-Import)** - Migrate from AWS S3 to R2 ⭐ NEW
 - **[Cross-Bucket Search](Cross-Bucket-Search)** - Search across all buckets with filters
 - **[File Operations](File-Operations)** - Upload, download, move, copy, delete files
 - **[Folder Management](Folder-Management)** - Organize files hierarchically
@@ -43,4 +45,3 @@
 - **[Docker Hub](https://hub.docker.com/r/writenotenow/r2-bucket-manager)**
 - **[Issues & Features](https://github.com/neverinfamous/R2-Manager-Worker/issues)**
 - **[GitHub Discussions](https://github.com/neverinfamous/R2-Manager-Worker/discussions)**
-

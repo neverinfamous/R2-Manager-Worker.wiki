@@ -48,8 +48,8 @@ Technical architecture and design of R2-Manager-Worker.
 
 | Layer | Technology | Purpose |
 |-------|-----------|---------|
-| **UI Framework** | React 19.2.0 | Component-based UI |
-| **Build Tool** | Vite 7.2.2 | Fast development and bundling |
+| **UI Framework** | React 19.2.1 | Component-based UI |
+| **Build Tool** | Vite 7.2.7 | Fast development and bundling |
 | **Language** | TypeScript 5.9.3 | Type-safe JavaScript |
 | **Styling** | Vanilla CSS | No dependencies, simple styling |
 | **Crypto** | spark-md5 3.0.2 | MD5 checksum calculation for upload verification |
