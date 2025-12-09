@@ -10,7 +10,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
----
+### Changed
+- **Build Optimization**: Reduced bundle size and improved initial page load
+  - Configured Vite manual chunks to split vendor libraries:
+    - `vendor-react`: React core (11 KB gzip)
+    - `vendor-icons`: lucide-react (1.6 KB gzip)
+    - `vendor-utils`: jszip, jose, spark-md5, react-dropzone (20 KB gzip)
+  - Implemented lazy loading for tab-based feature components with React.lazy and Suspense:
+    - MetricsDashboard, S3ImportPanel, JobHistory, WebhookManager now load on-demand
+    - Added loading spinner fallback during chunk loading
+  - Main bundle reduced from 473KB → 332KB (-30%)
+  - ~60KB of feature code now loads only when respective tabs are accessed
 
 ## [3.0.0] - 2025-12-08
 
