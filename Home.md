@@ -59,7 +59,7 @@ Cloudflare's dashboard lacks full-featured R2 file management capabilities. This
 ## ⚡ Quick Links
 
 - **[🎯 Live Demo](https://r2.adamic.workers.dev/)** - Try R2 Bucket Manager in action
-- **[📰 v3.0.0 Release Article](https://adamic.tech/articles/2025-12-08-r2-bucket-manager-v3-0-0)** - Metrics dashboard, webhooks, S3 import, and more
+- **[📰 v3.1.0 Release Article](https://adamic.tech/articles/r2-manager)** - Bucket tagging, color tags, and more
 - **[GitHub Repository](https://github.com/neverinfamous/R2-Manager-Worker)**
 - **[Docker Hub](https://hub.docker.com/r/writenotenow/r2-bucket-manager)**
 - **[Report an Issue](https://github.com/neverinfamous/R2-Manager-Worker/issues)**

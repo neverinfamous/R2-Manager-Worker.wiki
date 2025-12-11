@@ -1,6 +1,6 @@
 # Changelog
 
-**Last Updated:** December 8, 2025
+**Last Updated:** December 11, 2025
 
 All notable changes to R2 Bucket Manager are documented here.
 
@@ -8,9 +8,43 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
-## [Unreleased]
+## [3.1.0] - 2025-12-11
+
+### Added
+
+- **Bucket Tagging** - Organize and search buckets with custom text tags
+  - Add/remove multiple tags per bucket
+  - Tag picker integrated in bucket list (compact) and grid views
+  - New "Search" navigation tab with sub-tabs:
+    - "Files" sub-tab: Cross-bucket file search (moved from expandable dialog)
+    - "Tags" sub-tab: Search buckets by tag with match-all/match-any modes
+  - Tag management: add, remove, import/export tags
+  - New backend routes: `/api/tags`, `/api/buckets/:name/tags`
+  - New `bucket_tags` table in D1 database with indexes
+  - 5-minute backend caching for tag queries
+  - Keyboard accessible tag picker component
+  - WCAG-compliant UI with ARIA labels
+
+- **Automated Database Migrations** - One-click schema upgrades
+  - Upgrade banner appears when database schema is outdated
+  - Automatically detects legacy installations without version tracking
+  - Click "Upgrade Now" to apply pending migrations
+  - Schema version tracking via `schema_version` table
+  - New backend routes: `/api/migrations/status`, `/api/migrations/apply`
+
+- **Bucket Color Tags** - Visual organization with 27-color palette
+  - Click palette icon to assign colors to buckets
+  - Color picker with 6-column grid layout and fixed positioning
+  - Available in both Grid and List views
+  - "Remove color" option to clear assignments
+  - Colors persist in D1 database (`bucket_colors` table)
+  - New backend routes: `GET /api/buckets/colors`, `PUT /api/buckets/:name/color`
+  - 5-minute client-side caching with invalidation on mutations
+  - WCAG-compliant UI with ARIA labels
+
 
 ### Changed
+
 - **Build Optimization**: Reduced bundle size and improved initial page load
   - Configured Vite manual chunks to split vendor libraries:
     - `vendor-react`: React core (11 KB gzip)
@@ -438,6 +472,24 @@ Version 2.0.0 is a major release featuring **Job History tracking**, **AI Search
 
 ## Release Notes
 
+### Version 3.1.0 (2025-12-11)
+
+This minor release brings **Bucket Tagging**, **Bucket Color Tags**, **Automated Database Migrations**, and **Build Optimization** to the R2 Bucket Manager. Version 3.1.0 adds powerful organization and search capabilities for buckets.
+
+**Key Features:**
+- **Bucket Tagging:** Organize and search buckets with custom text tags
+  - Add/remove multiple tags per bucket
+  - Search buckets by tag with match-all/match-any modes
+  - Tag management: add, remove, import/export tags
+  - New "Search" navigation tab with Files and Tags sub-tabs
+- **Bucket Color Tags:** Visual organization with 27-color palette
+  - Click palette icon to assign colors to buckets
+  - Available in both Grid and List views
+  - Colors persist in D1 database
+- **Build Optimization:** 30% bundle size reduction
+  - Configured Vite manual chunks for vendor libraries
+  - Lazy loading for tab-based feature components
+
 ### Version 3.0.0 (2025-12-08)
 
 This major release brings **Metrics Dashboard**, **Webhooks**, **S3 Import**, **automated database migrations**, **audit logging for individual actions**, and **centralized logging** to the R2 Bucket Manager. Version 3.0.0 adds powerful monitoring, integration, and migration capabilities.
@@ -507,7 +559,7 @@ Initial production release with full R2 bucket management capabilities, enterpri
 
 - **GitHub Issues:** [Report bugs or request features](https://github.com/neverinfamous/R2-Manager-Worker/issues)
 - **GitHub Discussions:** [Ask questions and discuss](https://github.com/neverinfamous/R2-Manager-Worker/discussions)
-- **Release Article:** [v3.0.0 Release](https://adamic.tech/articles/2025-12-08-r2-bucket-manager-v3-0-0)
-- **Previous Release:** [v2.0.0 Release](https://adamic.tech/articles/2025-11-27-r2-bucket-manager-v2-0-0)
+- **Release Article:** [v3.1.0 Release](https://adamic.tech/articles/2025-12-11-r2-bucket-manager-v3-1-0)
+- **Previous Release:** [v3.0.0 Release](https://adamic.tech/articles/2025-12-08-r2-bucket-manager-v3-0-0)
 
 
