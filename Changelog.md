@@ -56,6 +56,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - Main bundle reduced from 473KB → 332KB (-30%)
   - ~60KB of feature code now loads only when respective tabs are accessed
 
+- **S3 Import Performance** - Optimized S3 Import tab to prevent 429 rate limit errors
+  - **Frontend Caching**: 2-minute TTL cache for job list (`Map<key, {data, timestamp}>`)
+  - **Automatic Retry**: Exponential backoff (2s → 4s → 8s) for 429/503/504 errors
+  - Tab switches use cached data; manual refresh bypasses cache
+  - Cache invalidation on job create/abort mutations
+  - **Backend Retry Logic**: Same exponential backoff pattern for Cloudflare API calls
+  - **Structured Error Codes**: Module-prefixed codes (`S3_LIST_JOBS_FAILED`, `S3_CREATE_JOB_FAILED`, etc.)
+  - Respects `Retry-After` header from rate limit responses
+
 ## [3.0.0] - 2025-12-08
 
 ### 🎉 Major Release Highlights
