@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Documentation
+
+- **Added** [Upgrade Guide](Upgrade-Guide) to wiki - Comprehensive documentation for the automated in-app upgrade system covering all 4 schema migrations
+
 ### Fixed
 
 - **Local Development Environment** - Fixed issues preventing local dev from working ([#149](https://github.com/neverinfamous/R2-Manager-Worker/issues/149))

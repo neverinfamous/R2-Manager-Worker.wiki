@@ -6,6 +6,7 @@
 - **[Quick Start Guide](Quick-Start-Guide)** - Get up and running in minutes
 - **[Installation & Setup](Installation-&-Setup)** - Complete deployment guide
 - **[Configuration Reference](Configuration-Reference)** - Environment variables and settings
+- **[Upgrade Guide](Upgrade-Guide)** - Database schema migrations
 
 ## Core Features
 
