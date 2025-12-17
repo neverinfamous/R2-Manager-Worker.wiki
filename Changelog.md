@@ -1,10 +1,27 @@
 # Changelog
 
-**Last Updated:** December 11, 2025
+**Last Updated:** December 17, 2025
 
 All notable changes to R2 Bucket Manager are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [Unreleased]
+
+### Fixed
+
+- **Local Development Environment** - Fixed issues preventing local dev from working ([#149](https://github.com/neverinfamous/R2-Manager-Worker/issues/149))
+  - **URL Signing Key Fallback:** Auto-generates random signing key when `URL_SIGNING_KEY` is not configured
+  - **Metrics API:** Updated to use `VITE_WORKER_API` environment variable for cross-port requests
+  - **Webhooks API:** Updated to use `VITE_WORKER_API` environment variable for cross-port requests
+  - **Vite Compatibility:** Replaced `process.env.NODE_ENV` with `import.meta.env.DEV` for browser environment
+  - Thanks to [@denzyve](https://github.com/denzyve) for identifying these issues in [PR #150](https://github.com/neverinfamous/R2-Manager-Worker/pull/150)
+
+- **Docker Scout Security Scan** - Fixed vulnerability check incorrectly blocking builds
+  - Grep pattern now correctly parses CRITICAL/HIGH counts from Docker Scout output
+  - MEDIUM/LOW vulnerabilities no longer falsely trigger build failures
 
 ---
 
