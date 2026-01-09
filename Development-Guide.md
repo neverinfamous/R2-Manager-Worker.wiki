@@ -169,9 +169,9 @@ R2-Manager-Worker/
 
 ### Frontend
 
-- **React 19.2.3** - UI framework with latest features
-- **TypeScript 5.9.3** - Type-safe JavaScript
-- **Vite 7.3.1** - Fast build tool and dev server
+- **React** - UI framework with latest features
+- **TypeScript** - Type-safe JavaScript
+- **Vite** - Fast build tool and dev server
 - **CSS** - No framework, vanilla CSS for simplicity
 
 ### Backend
