@@ -12,6 +12,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
+- **Metrics Dashboard Storage Tab** - Dedicated storage trend visualization
+  - New \"Storage\" tab with storage and object count over time charts
+  - Storage distribution chart by bucket
+  - Storage details table with per-bucket breakdown and percentage
+
+- **Metrics Bucket Filtering** - Filter metrics by specific bucket
+  - Dropdown selector in metrics header
+  - API support for `bucketName` query parameter
+  - Filtered views show bucket-specific metrics
+
 - **AI Search Instance Status** - Real-time visibility into indexing jobs
   - Instance cards now display last sync time and files indexed count
   - Status data fetched in parallel with instance list for fast loading

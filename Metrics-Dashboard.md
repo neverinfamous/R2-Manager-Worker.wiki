@@ -4,13 +4,20 @@ The Metrics Dashboard provides comprehensive analytics for your R2 buckets, powe
 
 ## Overview
 
-The Metrics Dashboard displays:
-- 📊 **Total Requests** - Operations volume across all buckets
-- ✅ **Success Rate** - Percentage of successful operations
-- 💾 **Total Storage** - Combined payload size across buckets
-- 📦 **Object Count** - Total objects stored in R2
-- 📈 **Trend Charts** - Request volume over time
+The Metrics Dashboard features a **tabbed interface** with two views:
+
+### Overview Tab
+- 📊 **Total Operations** - Read and write operations across all buckets
+- 💾 **Total Storage** - Combined storage size across buckets
+- 📈 **Class A/B Operations** - Breakdown by operation class
+- 📊 **Operations Chart** - Request volume over time
 - 📋 **Per-Bucket Breakdown** - Detailed metrics for each bucket
+
+### Storage Tab
+- 📈 **Storage Trend** - Total storage usage over time
+- 📦 **Object Count Trend** - Number of objects over time
+- 📊 **Storage by Bucket** - Distribution chart across buckets
+- 📋 **Storage Details Table** - Per-bucket breakdown with percentages
 
 ## Accessing the Dashboard
 
@@ -40,6 +47,13 @@ Choose the time range for your metrics:
 | **Last 24 Hours** | Recent activity | Real-time monitoring |
 | **Last 7 Days** | Weekly trends | Weekly planning |
 | **Last 30 Days** | Monthly overview | Monthly billing review |
+
+### Bucket Filter
+
+Filter metrics by a specific bucket:
+- Select a bucket from the dropdown to see metrics for that bucket only
+- Select "All Buckets" to see aggregate metrics across all buckets
+- Filtered views work with both Overview and Storage tabs
 
 ### Requests Chart
 
