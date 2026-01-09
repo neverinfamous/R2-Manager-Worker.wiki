@@ -85,6 +85,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - WRITE operations: 30 → 100 requests per 60 seconds
   - DELETE operations: 10 → 30 requests per 60 seconds
 
+- **Support Email in Error Messages** - All API error responses now include support contact
+  - New centralized `createErrorResponse` utility in `worker/utils/error-response.ts`
+  - Support email (`admin@adamic.tech`) automatically included for all 4xx/5xx errors
+  - Updated 70+ error response locations across 8 route files
+  - Consistent error format: `{ error: string, support?: string, code?: string, details?: string }`
+
 ---
 
 ## [3.1.0] - 2025-12-11
