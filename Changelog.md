@@ -91,6 +91,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - Updated 70+ error response locations across 8 route files
   - Consistent error format: `{ error: string, support?: string, code?: string, details?: string }`
 
+- **Dependency Updates** - Updated all outdated packages to latest versions
+  - `@cloudflare/workers-types` 4.20251213.0 → 4.20260109.0
+  - `@types/node` 25.0.2 → 25.0.3
+  - `esbuild` 0.27.1 → 0.27.2
+  - `eslint-plugin-react-refresh` 0.4.25 → 0.4.26
+  - `globals` 16.5.0 → 17.0.0 (major version bump)
+  - `lucide-react` 0.561.0 → 0.562.0
+  - `typescript-eslint` 8.49.0 → 8.52.0
+  - `vite` 7.3.0 → 7.3.1
+  - `wrangler` 4.55.0 → 4.58.0
+
 ---
 
 ## [3.1.0] - 2025-12-11
