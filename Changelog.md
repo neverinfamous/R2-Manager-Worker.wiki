@@ -19,6 +19,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - Helper payloads for future job-level events: `bulk_download_complete`, `s3_import_complete`
   - Total webhook events increased from 7 to 15
 
+- **Auto-Detect Dev/Prod API Endpoint** - Simplified local development workflow
+  - Added `.env.development` file for automatic API URL switching
+  - Vite auto-loads development config during `npm run dev`
+  - No manual commenting/uncommenting of `VITE_WORKER_API` required
+
 ### Documentation
 
 - **Added** [Upgrade Guide](Upgrade-Guide) to wiki - Comprehensive documentation for the automated in-app upgrade system covering all 4 schema migrations
