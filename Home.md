@@ -67,17 +67,6 @@ Cloudflare's dashboard lacks full-featured R2 file management capabilities. This
 - **[Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)**
 - **[Cloudflare R2 Documentation](https://developers.cloudflare.com/r2/)**
 
-## 🚀 Tech Stack
-
-| Component | Technology | Version |
-|-----------|-----------|---------|
-| Frontend | React | 19.2.3 |
-| Build Tool | Vite | 7.3.1 |
-| Language | TypeScript | 5.9.3 |
-| Backend | Cloudflare Workers | Runtime API |
-| Storage | Cloudflare R2 | S3-compatible |
-| Auth | Cloudflare Access | Zero Trust |
-
 ## 📝 License
 
 This project is licensed under the MIT License - see the [LICENSE](https://github.com/neverinfamous/R2-Manager-Worker/blob/main/LICENSE) file for details.
