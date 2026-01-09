@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+---
+
+## [3.2.0] - 2026-01-09
+
 ### Added
 
 - **Metrics Dashboard Storage Tab** - Dedicated storage trend visualization
@@ -587,6 +591,30 @@ Version 2.0.0 is a major release featuring **Job History tracking**, **AI Search
 
 ## Release Notes
 
+### Version 3.2.0 (2026-01-09)
+
+This minor release brings **Metrics Storage Tab**, **Health Dashboard**, **Expanded Webhook Events**, **AI Search Improvements**, and significant **Developer Experience** enhancements to the R2 Bucket Manager. Version 3.2.0 adds powerful monitoring, operational visibility, and streamlined local development.
+
+**Key Features:**
+- **Metrics Dashboard Storage Tab:** Dedicated storage trend visualization with bucket filtering
+  - New "Storage" tab with storage and object count charts
+  - Storage distribution chart and per-bucket breakdown
+  - Filter metrics by specific bucket
+- **Health Dashboard:** At-a-glance operational status
+  - System health score (0-100)
+  - Failed jobs alert and low activity detection
+  - Organization status (color/tag coverage)
+- **AI Search Instance Status:** Real-time indexing job visibility
+  - Last sync time and files indexed on instance cards
+  - New `/api/ai-search/instances/:name/status` endpoint
+- **Dynamic File Type Detection:** Live supported types from Cloudflare API
+- **Expanded Webhook Events:** 6 new events (15 total including file_move, file_copy, folder_create, etc.)
+- **Auto-Detect Dev/Prod API:** `.env.development` for automatic API URL switching
+- **Increased Rate Limits:** 300/100/30 requests per minute for READ/WRITE/DELETE
+- **Support Email in Errors:** All API errors now include support contact
+- **7 AI Search Bug Fixes:** Instance listing, sync, query results, status display
+- **Local Development Fixes:** URL signing key fallback, cross-port API requests
+
 ### Version 3.1.0 (2025-12-11)
 
 This minor release brings **Bucket Tagging**, **Bucket Color Tags**, **Automated Database Migrations**, and **Build Optimization** to the R2 Bucket Manager. Version 3.1.0 adds powerful organization and search capabilities for buckets.
@@ -674,7 +702,7 @@ Initial production release with full R2 bucket management capabilities, enterpri
 
 - **GitHub Issues:** [Report bugs or request features](https://github.com/neverinfamous/R2-Manager-Worker/issues)
 - **GitHub Discussions:** [Ask questions and discuss](https://github.com/neverinfamous/R2-Manager-Worker/discussions)
-- **Release Article:** [v3.1.0 Release](https://adamic.tech/articles/2025-12-11-r2-bucket-manager-v3-1-0)
-- **Previous Release:** [v3.0.0 Release](https://adamic.tech/articles/2025-12-08-r2-bucket-manager-v3-0-0)
+- **Release Article:** [v3.2.0 Release](https://adamic.tech/articles/r2-manager)
+- **Previous Release:** [v3.1.0 Release](https://adamic.tech/articles/r2-manager)
 
 
