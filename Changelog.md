@@ -10,6 +10,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- **Dependency Updates** - Updated npm dependencies to latest versions
+  - `@cloudflare/workers-types`: 4.20260103.0 → 4.20260109.0
+  - `typescript-eslint`: 8.51.0 → 8.52.0
+  - `vite`: 7.3.0 → 7.3.1
+  - `wrangler`: 4.56.0 → 4.58.0
+
 ---
 
 ## [3.2.0] - 2026-01-09
