@@ -87,21 +87,31 @@ bucket_name = "my-files"
 
 ## Deploy Secrets (5 minutes)
 
+Set each secret when prompted:
+
+**Account ID** (from Cloudflare Dashboard):
 ```bash
 npx wrangler secret put ACCOUNT_ID
-# Paste your Account ID from Cloudflare Dashboard
+```
 
+**Cloudflare Email:**
+```bash
 npx wrangler secret put CF_EMAIL
-# Paste your Cloudflare email
+```
 
+**API Token** (create at https://dash.cloudflare.com/profile/api-tokens):
+```bash
 npx wrangler secret put API_KEY
-# Paste your API token (create at https://dash.cloudflare.com/profile/api-tokens)
+```
 
+**Team Domain** (format: `https://yourteam.cloudflareaccess.com`):
+```bash
 npx wrangler secret put TEAM_DOMAIN
-# Paste: https://yourteam.cloudflareaccess.com
+```
 
+**Application Audience (AUD) Tag:**
+```bash
 npx wrangler secret put POLICY_AUD
-# Paste your Application Audience (AUD) Tag
 ```
 
 ## Deploy (2 minutes)

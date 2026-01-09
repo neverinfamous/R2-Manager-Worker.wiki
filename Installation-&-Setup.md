@@ -7,7 +7,7 @@ This guide will walk you through deploying your own instance of R2-Manager-Worke
 Before you begin, ensure you have:
 
 - [Cloudflare account](https://dash.cloudflare.com/sign-up) (Free tier works!)
-- [Node.js](https://nodejs.org/) 18+ and npm
+- [Node.js](https://nodejs.org/) 20+ and npm
 - [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/) 4.36.0+ installed globally
 - Domain managed by Cloudflare (optional - can use Workers.dev subdomain)
 
