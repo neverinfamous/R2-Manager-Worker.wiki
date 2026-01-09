@@ -13,7 +13,7 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 - **[Bucket Management](Bucket-Management)** - Create, rename, delete R2 buckets, and bulk delete multiple buckets
 - **[Job History](Job-History)** - Track bulk operations with complete audit trail and event timeline ✨ NEW
 - **[Webhooks](Webhooks)** - Configure HTTP notifications for events with HMAC security ✨ NEW
-- **[AI Search](AI-Search)** - Connect buckets to Cloudflare AI Search for semantic search and RAG
+- **[AI Search](AI-Search)** - Connect buckets to Cloudflare AI Search for semantic search and RAG ✨ NEW
 - **[Cross-Bucket Search](Cross-Bucket-Search)** - Search for files across all buckets with advanced filtering
 - **[Folder Management](Folder-Management)** - Create, rename, copy, move, and delete folders
 - **[File Operations](File-Operations)** - Upload, download, move, copy, and delete files
@@ -44,7 +44,7 @@ Cloudflare's dashboard lacks full-featured R2 file management capabilities. This
 
 - **Complete Control** - Self-hosted alternative with advanced file and folder operations
 - **Job History Tracking** - Complete audit trail for all bulk operations with event timeline
-- **AI Search Integration** - Connect to Cloudflare AI Search for semantic search and RAG
+- **AI Search Integration** - Connect to Cloudflare AI Search for natural language queries, semantic search, and RAG with support for PDF, DOCX, and 20+ file formats
 - **Upload Verification** - MD5 checksum verification ensures data integrity
 - **API Rate Limiting** - Tiered protection (100/30/10 requests per minute by operation type)
 - **Cross-Bucket Search** - Find files across all buckets with advanced filtering

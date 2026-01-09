@@ -1,6 +1,6 @@
 # Changelog
 
-**Last Updated:** December 17, 2025
+**Last Updated:** January 9, 2026
 
 All notable changes to R2 Bucket Manager are documented here.
 
@@ -11,6 +11,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ## [Unreleased]
 
 ### Added
+
+- **AI Search Instance Status** - Real-time visibility into indexing jobs
+  - Instance cards now display last sync time and files indexed count
+  - Status data fetched in parallel with instance list for fast loading
+  - New backend endpoint: `GET /api/ai-search/instances/:name/status`
+  - Returns job history with up to 10 recent indexing jobs
+
+- **Dynamic File Type Detection** - Always up-to-date supported file types
+  - New backend endpoint: `GET /api/ai-search/supported-types`
+  - Dynamically fetches supported types from Cloudflare `toMarkdown()` API
+  - 5-minute cache with fallback to hardcoded list if API unavailable
+  - Includes `.pdf`, `.docx`, `.odt`, `.jpeg` and other newly-supported formats
+
+- **Health Dashboard** - New tab providing at-a-glance operational status
+  - System health score (0-100) based on job failures, webhook config, and organization
+  - Summary cards for buckets, operations, webhooks, and recent jobs
+  - Failed jobs alert with expandable details
+  - Low activity bucket detection (7+ days without activity)
+  - Organization status displays (color/tag coverage)
+  - 2-minute caching for performance
+  - New backend route: `GET /api/health`
 
 - **Expanded Webhook Events** - 6 new granular event types for R2 operations
   - `file_move`, `file_copy`, `file_rename` - Track file transfer and rename operations
@@ -36,6 +57,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - **Webhooks API:** Updated to use `VITE_WORKER_API` environment variable for cross-port requests
   - **Vite Compatibility:** Replaced `process.env.NODE_ENV` with `import.meta.env.DEV` for browser environment
   - Thanks to [@denzyve](https://github.com/denzyve) for identifying these issues in [PR #150](https://github.com/neverinfamous/R2-Manager-Worker/pull/150)
+
+- **AI Search Instance Listing** - Fixed instances not appearing in the Instances tab
+  - Corrected API response parsing to handle Cloudflare's array format (was expecting `data.result.rags`, now handles direct array in `data.result`)
+  - Updated `AISearchInstance` type to use `id` and `source` fields from actual API response
+
+- **AI Search Sync** - Fixed "Route not found" error when syncing instances
+  - Changed HTTP method from `POST` to `PATCH` as required by Cloudflare's API
+
+- **AI Search Query Results** - Fixed empty results when querying instances
+  - Added response transformation to unwrap `result` from Cloudflare's API response wrapper
+  - Frontend now correctly receives `{ response, data }` instead of `{ success, result: { response, data } }`
+
+- **AI Search Instance Status** - Fixed "Last sync" time not displaying on instance cards
+  - Updated `AISearchIndexingJob` type to match actual Cloudflare Jobs API response
+  - Changed from `completed_at` to `ended_at` field for sync timestamps
+  - Changed from `status === 'completed'` to `!end_reason` for detecting successful jobs
 
 - **Docker Scout Security Scan** - Fixed vulnerability check incorrectly blocking builds
   - Grep pattern now correctly parses CRITICAL/HIGH counts from Docker Scout output

@@ -63,6 +63,8 @@ The Compatibility tab analyzes your bucket to show:
 
 **Supported File Types:**
 
+> **Note:** Supported file types are now dynamically fetched from Cloudflare's API and may include additional formats like `.pdf`, `.docx`, `.odt`, and images. Use the `/api/ai-search/supported-types` endpoint to get the current list.
+
 | Category | Extensions | Max Size |
 |----------|-----------|----------|
 | Text | `.txt`, `.rst`, `.log` | 4MB |
@@ -73,6 +75,8 @@ The Compatibility tab analyzes your bucket to show:
 | Code | `.js`, `.ts`, `.jsx`, `.tsx`, `.py`, `.css`, `.xml` | 4MB |
 | Scripts | `.sh`, `.bat`, `.ps1` | 4MB |
 | LaTeX | `.tex`, `.latex` | 4MB |
+| Documents | `.pdf`, `.docx`, `.odt` | 4MB |
+| Images | `.jpeg`, `.jpg`, `.png`, `.webp` | 4MB |
 
 **Files are non-indexable if:**
 - File extension is not supported (e.g., images, videos, binaries)
@@ -85,6 +89,8 @@ The Instances tab displays your AI Search instances:
 
 - **Instance Cards** - Show name, status, bucket, and available actions
 - **Status Badges** - Active (green), Indexing (blue), Paused (yellow), Error (red)
+- **Last Sync** - Displays the timestamp of the most recent completed sync job
+- **Files Indexed** - Shows the count of successfully indexed files
 - **Sync Button** - Trigger a manual re-index of the instance
 - **Query Button** - Jump to the Query tab with this instance selected
 
@@ -151,6 +157,22 @@ POST /api/ai-search/:instanceName/ai-search
 ```
 
 Perform search with AI-generated response.
+
+### Supported File Types
+
+```http
+GET /api/ai-search/supported-types
+```
+
+Get dynamically-fetched list of supported file types from Cloudflare. Cached for 5 minutes.
+
+### Instance Status
+
+```http
+GET /api/ai-search/instances/:name/status
+```
+
+Get detailed instance status including last sync time, files indexed, and recent job history.
 
 **See [API Reference](API-Reference#ai-search) for complete endpoint documentation.**
 
