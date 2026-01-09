@@ -10,6 +10,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Expanded Webhook Events** - 6 new granular event types for R2 operations
+  - `file_move`, `file_copy`, `file_rename` - Track file transfer and rename operations
+  - `folder_create`, `folder_delete` - Monitor folder lifecycle events  
+  - `bucket_rename` - Capture bucket rename operations
+  - Helper payloads for future job-level events: `bulk_download_complete`, `s3_import_complete`
+  - Total webhook events increased from 7 to 15
+
 ### Documentation
 
 - **Added** [Upgrade Guide](Upgrade-Guide) to wiki - Comprehensive documentation for the automated in-app upgrade system covering all 4 schema migrations
