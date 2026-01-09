@@ -78,6 +78,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - Grep pattern now correctly parses CRITICAL/HIGH counts from Docker Scout output
   - MEDIUM/LOW vulnerabilities no longer falsely trigger build failures
 
+### Changed
+
+- **Increased API Rate Limits** - Prevents 429 errors during rapid UI navigation
+  - READ operations: 100 → 300 requests per 60 seconds
+  - WRITE operations: 30 → 100 requests per 60 seconds
+  - DELETE operations: 10 → 30 requests per 60 seconds
+
 ---
 
 ## [3.1.0] - 2025-12-11
