@@ -121,45 +121,7 @@ Planned features and enhancements for R2-Manager-Worker.
 - ✅ **Visual Folder Display** - Folders appear above files with distinct icons
 - ✅ **Folder Validation** - Real-time name validation with helpful error messages
 
-## High Priority
-
-## In Progress / Unreleased
-
-### 🔍 Audit Logging ✅
-
-Track all user actions with detailed logging:
-- ✅ File uploads, downloads, deletions, renames
-- ✅ Bucket creation, deletion, renaming
-- ✅ File move/copy operations
-- ✅ Folder create, delete, rename, move, copy
-- ✅ New `audit_log` database table
-- ✅ Unified Job History view with both bulk jobs and individual actions
-- ✅ API endpoints: `GET /api/audit` and `GET /api/audit/summary`
-- ✅ Grouped operation type dropdown in UI
-- ✅ Status tracking (success/failed) with metadata
-
-**Status:** Complete, awaiting release
-
 ## Future Enhancements
-
-### 🏷️ Custom Metadata
-
-Add and manage custom metadata on files:
-- User-defined tags and labels
-- Search by metadata
-- Bulk metadata operations
-- Metadata templates
-
-### 🔎 Advanced Search Enhancements
-
-Further enhance the filtering capabilities:
-- ⏳ **Regex Support** - Use regular expressions in filter text
-- ⏳ **Fuzzy Search** - Match with typos and variations
-- ⏳ **Saved Filter Presets** - Save and reuse common filter combinations
-- ⏳ **Search History** - Access recent filter patterns
-- ⏳ **Highlighted Matches** - Highlight matching text in results
-- ⏳ **Folder Recursive Filters** - Include subfolders in extension detection
-- ⏳ **Boolean Logic** - Advanced AND/OR/NOT operators for filters
 
 ### 📦 File Versioning
 
