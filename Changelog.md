@@ -26,6 +26,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - `codeql.yml`: Added `fail-on: error` to block builds on security vulnerabilities
   - Removed standalone `deploy.yml` (consolidated into Docker workflow)
 
+### Fixed
+
+- **CodeQL Alerts** - Resolved 4 code scanning issues
+  - Removed redundant null check on narrowed variable in `files.ts`
+  - Removed unused variable `url` in `src/worker.js`
+  - Removed useless `hasMore = false` assignments before `break` in `folders.ts`
+  - Removed always-true conditional `userEmail ?? undefined` in `index.ts`
+
 ---
 
 ## [3.2.0] - 2026-01-09
