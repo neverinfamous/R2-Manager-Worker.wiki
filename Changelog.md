@@ -18,6 +18,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - `vite`: 7.3.0 → 7.3.1
   - `wrangler`: 4.56.0 → 4.58.0
 
+- **CI/CD Improvements** - Modernized GitHub Actions workflows to match d1/do/kv-manager fleet pattern
+  - `docker-publish.yml`: Migrated from single-job to 5-job architecture (lint, codeql, build-platform, security-scan, merge-and-push)
+  - Native ARM builds via `ubuntu-24.04-arm` runner (replaces slow QEMU emulation)
+  - Lint and CodeQL gates block Docker builds on failure
+  - Uses `docker/scout-action@v1` for CVE scanning with SARIF upload to GitHub Security
+  - `codeql.yml`: Added `fail-on: error` to block builds on security vulnerabilities
+  - Removed standalone `deploy.yml` (consolidated into Docker workflow)
+
 ---
 
 ## [3.2.0] - 2026-01-09
