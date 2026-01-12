@@ -1,6 +1,6 @@
 # Changelog
 
-**Last Updated:** January 9, 2026
+**Last Updated:** January 12, 2026
 
 All notable changes to R2 Bucket Manager are documented here.
 
@@ -13,7 +13,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 ### Changed
 
 - **Dependency Updates** - Updated npm dependencies to latest versions
-  - `@cloudflare/workers-types`: 4.20260103.0 → 4.20260109.0
+  - `@cloudflare/workers-types`: 4.20260109.0 → 4.20260111.0
+  - `@types/node`: 25.0.3 → 25.0.6
+  - `@types/react`: 19.2.7 → 19.2.8
+  - `baseline-browser-mapping`: 2.9.11 → 2.9.14
+  - `caniuse-lite`: 1.0.30001762 → 1.0.30001764
+  - `rollup`: 4.54.0 → 4.55.1
   - `typescript-eslint`: 8.51.0 → 8.52.0
   - `vite`: 7.3.0 → 7.3.1
   - `wrangler`: 4.56.0 → 4.58.0
