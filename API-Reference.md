@@ -28,9 +28,9 @@ API endpoints are protected by tiered rate limiting to prevent abuse and ensure 
 
 | Tier | Operations | Limit | Period | Example Endpoints |
 |------|-----------|-------|--------|-------------------|
-| **READ** | GET operations | 100 requests | 60 seconds | `GET /api/buckets`, `GET /api/files/:bucket`, `GET /api/search` |
-| **WRITE** | POST/PATCH operations | 30 requests | 60 seconds | `POST /api/files/:bucket/upload`, `PATCH /api/buckets/:name` |
-| **DELETE** | DELETE operations | 10 requests | 60 seconds | `DELETE /api/buckets/:name`, `DELETE /api/files/:bucket/:file` |
+| **READ** | GET operations | 300 requests | 60 seconds | `GET /api/buckets`, `GET /api/files/:bucket`, `GET /api/search` |
+| **WRITE** | POST/PATCH operations | 100 requests | 60 seconds | `POST /api/files/:bucket/upload`, `PATCH /api/buckets/:name` |
+| **DELETE** | DELETE operations | 30 requests | 60 seconds | `DELETE /api/buckets/:name`, `DELETE /api/files/:bucket/:file` |
 
 ### Rate Limit Behavior
 

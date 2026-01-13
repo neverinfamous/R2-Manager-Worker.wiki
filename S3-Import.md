@@ -1,6 +1,6 @@
 # S3 Import
 
-**Last Updated:** December 7, 2025
+**Last Updated:** January 12, 2026
 
 Migrate data from Amazon S3, Google Cloud Storage, or S3-compatible storage providers to Cloudflare R2 using the Super Slurper API.
 

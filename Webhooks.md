@@ -29,14 +29,21 @@ To manage webhooks, navigate to the **Webhooks** tab in the main navigation.
 
 ## Supported Events
 
-The following events are available for subscription:
+The following 15 events are available for subscription:
 
 | Event Type | Description |
 | :--- | :--- |
-| `file_upload` | Triggered when a file is successfully uploaded or copied to a bucket. |
+| `file_upload` | Triggered when a file is successfully uploaded to a bucket. |
+| `file_download` | Triggered when a file is downloaded from a bucket. |
 | `file_delete` | Triggered when a file is deleted from a bucket. |
+| `file_move` | Triggered when a file is moved between buckets or folders. |
+| `file_copy` | Triggered when a file is copied to another bucket or folder. |
+| `file_rename` | Triggered when a file is renamed. |
+| `folder_create` | Triggered when a new folder is created. |
+| `folder_delete` | Triggered when a folder is deleted. |
 | `bucket_create` | Triggered when a new bucket is created. |
 | `bucket_delete` | Triggered when a bucket is deleted. |
+| `bucket_rename` | Triggered when a bucket is renamed. |
 | `job_completed` | Triggered when a bulk job (e.g., bulk delete, multi-bucket download) finishes successfully. |
 | `job_failed` | Triggered when a bulk job fails or encounters errors. |
 | `migration_completed` | Triggered when a database migration is successfully applied. |

@@ -282,9 +282,9 @@ simple = { limit = 10, period = 60 }
 
 | Binding | Tier | Default Limit | Period | Operations |
 |---------|------|---------------|--------|------------|
-| `RATE_LIMITER_READ` | READ | 100 requests | 60 seconds | GET operations (list buckets, files, search) |
-| `RATE_LIMITER_WRITE` | WRITE | 30 requests | 60 seconds | POST/PATCH operations (uploads, renames, moves) |
-| `RATE_LIMITER_DELETE` | DELETE | 10 requests | 60 seconds | DELETE operations (delete buckets, files, folders) |
+| `RATE_LIMITER_READ` | READ | 300 requests | 60 seconds | GET operations (list buckets, files, search) |
+| `RATE_LIMITER_WRITE` | WRITE | 100 requests | 60 seconds | POST/PATCH operations (uploads, renames, moves) |
+| `RATE_LIMITER_DELETE` | DELETE | 30 requests | 60 seconds | DELETE operations (delete buckets, files, folders) |
 
 **Key Features:**
 - **Per-User Enforcement**: Rate limits apply independently to each authenticated user (by email)
