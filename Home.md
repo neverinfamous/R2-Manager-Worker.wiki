@@ -11,6 +11,7 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 
 ### Core Features
 - **[Bucket Management](Bucket-Management)** - Create, rename, delete R2 buckets, and bulk delete multiple buckets
+- **[Object Lifecycles](Object-Lifecycles)** - Automate expiration and transition to Infrequent Access storage ✨ NEW
 - **[Job History](Job-History)** - Track bulk operations with complete audit trail and event timeline ✨ NEW
 - **[Webhooks](Webhooks)** - Configure HTTP notifications for events with HMAC security ✨ NEW
 - **[AI Search](AI-Search)** - Connect buckets to Cloudflare AI Search for semantic search and RAG ✨ NEW
