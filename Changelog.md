@@ -1,6 +1,6 @@
 # Changelog
 
-**Last Updated:** January 12, 2026
+**Last Updated:** January 14, 2026
 
 All notable changes to R2 Bucket Manager are documented here.
 
@@ -16,7 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - View configured lifecycle rules for any bucket
   - Create expiration rules to automatically delete objects after specified days
   - Create transition rules to move objects to Infrequent Access storage (33% cost savings)
-  - Filter rules by prefix/suffix for targeted object lifecycle policies
+  - Filter rules by prefix for targeted object lifecycle policies
   - New backend route: `GET/PUT /api/lifecycle/:bucketName`
   - New types: `LifecycleRule`, `LifecycleRulesResponse`
   - New API methods: `getLifecycleRules()`, `setLifecycleRules()`, `deleteLifecycleRule()`
@@ -25,15 +25,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **Dependency Updates** - Updated npm dependencies to latest versions
   - `@babel/core`: 7.28.5 → 7.28.6
-  - `@cloudflare/workers-types`: 4.20260109.0 → 4.20260113.0
-  - `@types/node`: 25.0.3 → 25.0.7
+  - `@cloudflare/workers-types`: 4.20260109.0 → 4.20260114.0
+  - `@types/node`: 25.0.3 → 25.0.8
   - `@types/react`: 19.2.7 → 19.2.8
   - `baseline-browser-mapping`: 2.9.11 → 2.9.14
   - `caniuse-lite`: 1.0.30001762 → 1.0.30001764
   - `rollup`: 4.54.0 → 4.55.1
   - `typescript-eslint`: 8.51.0 → 8.53.0
   - `vite`: 7.3.0 → 7.3.1
-  - `wrangler`: 4.56.0 → 4.58.0
+  - `wrangler`: 4.56.0 → 4.59.1
 
 - **CI/CD Improvements** - Modernized GitHub Actions workflows to match d1/do/kv-manager fleet pattern
   - `docker-publish.yml`: Migrated from single-job to 5-job architecture (lint, codeql, build-platform, security-scan, merge-and-push)
