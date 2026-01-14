@@ -8,6 +8,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [Unreleased]
+
+### Security
+
+- **Docker Security** - Fixed 3 curl CVEs in Docker image
+  - CVE-2025-14819 (MEDIUM 5.3) - curl upgraded to 8.18.0+
+  - CVE-2025-14524 (MEDIUM 5.3) - curl upgraded to 8.18.0+
+  - CVE-2025-14017 (N/A) - curl upgraded to 8.18.0+
+
+---
+
 ## [3.3.0] - 2026-01-14
 
 ### Added
