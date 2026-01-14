@@ -8,6 +8,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Docker Base Image** - Upgraded from Node 20 to Node 24 Alpine (current LTS)
+
+### Security
+
+- **Docker Security** - Documented 3 curl CVEs as accepted upstream risks
+  - CVE-2025-14819 (MEDIUM 5.3) - Fix 8.18.0-r0 not yet in Alpine repos
+  - CVE-2025-14524 (MEDIUM 5.3) - Fix 8.18.0-r0 not yet in Alpine repos
+  - CVE-2025-14017 (N/A) - Fix 8.18.0-r0 not yet in Alpine repos
+  - Will upgrade when Alpine publishes patched packages
+
+---
+
 ## [3.3.0] - 2026-01-14
 
 ### Added
