@@ -12,7 +12,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Changed
 
-- **Docker Base Image** - Upgraded from Node 20 to Node 24 Alpine (current LTS)
+- **Node.js 24 LTS Baseline** - Upgraded from Node 20 to Node 24 LTS across all configurations
+  - Dockerfile already using `node:24-alpine` for both builder and runtime stages
+  - GitHub Actions workflows updated to use Node 24.x as primary version
+  - `package.json` now includes `engines` field requiring Node.js >=24.0.0
+  - README prerequisites updated to specify Node.js 24+ (LTS)
+  - DOCKER_README updated to reflect Node 24-alpine base image
 
 ### Security
 
