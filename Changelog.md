@@ -10,6 +10,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Object Lifecycle Management** - Manage R2 bucket lifecycle rules via Cloudflare REST API
+  - View configured lifecycle rules for any bucket
+  - Create expiration rules to automatically delete objects after specified days
+  - Create transition rules to move objects to Infrequent Access storage (33% cost savings)
+  - Filter rules by prefix/suffix for targeted object lifecycle policies
+  - New backend route: `GET/PUT /api/lifecycle/:bucketName`
+  - New types: `LifecycleRule`, `LifecycleRulesResponse`
+  - New API methods: `getLifecycleRules()`, `setLifecycleRules()`, `deleteLifecycleRule()`
+
 ### Changed
 
 - **Dependency Updates** - Updated npm dependencies to latest versions
