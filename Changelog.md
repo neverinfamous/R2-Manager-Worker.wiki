@@ -30,6 +30,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Security
 
+- **tar Package Security** - Updated tar override to 7.5.4 to fix HIGH severity CVEs
+  - CVE-2026-23745 (HIGH 8.2) - Path Traversal via hardlink/symlink escape
+  - CVE-2026-23950 (HIGH 8.8) - Unicode handling race condition on macOS APFS
+
 - **Docker Security** - Documented 3 curl CVEs as accepted upstream risks
   - CVE-2025-14819 (MEDIUM 5.3) - Fix 8.18.0-r0 not yet in Alpine repos
   - CVE-2025-14524 (MEDIUM 5.3) - Fix 8.18.0-r0 not yet in Alpine repos
