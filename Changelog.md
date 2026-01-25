@@ -1,6 +1,6 @@
 # Changelog
 
-**Last Updated:** January 14, 2026
+**Last Updated:** January 25, 2026
 
 All notable changes to R2 Bucket Manager are documented here.
 
@@ -18,6 +18,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - `package.json` now includes `engines` field requiring Node.js >=24.0.0
   - README prerequisites updated to specify Node.js 24+ (LTS)
   - DOCKER_README updated to reflect Node 24-alpine base image
+
+- **Dependency Updates** - Updated npm dependencies to latest versions
+  - `@cloudflare/workers-types`: 4.20260118.0 → 4.20260124.0
+  - `@types/node`: 25.0.9 → 25.0.10
+  - `@types/react`: 19.2.8 → 19.2.9
+  - `globals`: 17.0.0 → 17.1.0
+  - `lucide-react`: 0.562.0 → 0.563.0
+  - `typescript-eslint`: 8.53.0 → 8.53.1
+  - `wrangler`: 4.59.2 → 4.60.0
 
 ### Security
 
