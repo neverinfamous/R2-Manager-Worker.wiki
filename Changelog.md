@@ -22,13 +22,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Dependency Updates** - Updated npm dependencies to latest versions
   - `@cloudflare/workers-types`: 4.20260118.0 → 4.20260127.0
   - `@types/node`: 25.0.9 → 25.0.10
-  - `@types/react`: 19.2.8 → 19.2.9
+  - `@types/react`: 19.2.8 → 19.2.10
   - `globals`: 17.0.0 → 17.1.0
   - `lucide-react`: 0.562.0 → 0.563.0
   - `react`: 19.2.3 → 19.2.4
   - `react-dom`: 19.2.3 → 19.2.4
   - `typescript-eslint`: 8.53.0 → 8.54.0
-  - `wrangler`: 4.59.2 → 4.60.0
+  - `wrangler`: 4.59.2 → 4.61.0
 
 ### Security
 
@@ -41,6 +41,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - CVE-2025-14524 (MEDIUM 5.3) - Fix 8.18.0-r0 not yet in Alpine repos
   - CVE-2025-14017 (N/A) - Fix 8.18.0-r0 not yet in Alpine repos
   - Will upgrade when Alpine publishes patched packages
+
+### Fixed
+
+- **React 19 Compatibility** - Resolved deprecated `FormEvent` usage
+  - Replaced deprecated `React.FormEvent` with inline type `{ preventDefault(): void }` in form handlers
+  - Fixed in `app.tsx`, `AISearchQuery.tsx`, `CreateLifecycleRuleModal.tsx`, `S3CredentialsForm.tsx`
+  - Removed unused eslint-disable directives in `filegrid.tsx`
+  - Added missing `sortedFilesRef` to useCallback dependency arrays
 
 ---
 
