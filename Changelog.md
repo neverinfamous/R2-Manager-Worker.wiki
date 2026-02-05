@@ -50,6 +50,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - Removed unused eslint-disable directives in `filegrid.tsx`
   - Added missing `sortedFilesRef` to useCallback dependency arrays
 
+- **ESLint Disable Remediation** - Properly fixed all eslint-disable suppressions across the codebase
+  - `JobHistory.tsx`: Refactored to use separate `fetchJobs` callback with proper dependency management
+  - `JobHistoryDialog.tsx`: Wrapped `loadEvents` in useCallback with proper dependencies
+  - `ThemeContext.tsx`: Split context into `theme-context-value.ts` to satisfy `react-refresh/only-export-components`
+  - `useFileFilters.ts`: Replaced useEffect + setState with useMemo for `availableExtensions`
+  - `api.ts`: Extracted file validation regex to documented top-level constant `INVALID_FILENAME_CHARS`
+  - `logger.ts`: Consolidated 8 individual eslint-disable-next-line comments into single scoped block disable
+  - `filegrid.tsx`: Captured ref values at effect start for cleanup function pattern
+
 ---
 
 ## [3.3.0] - 2026-01-14
