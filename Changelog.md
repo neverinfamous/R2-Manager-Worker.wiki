@@ -20,15 +20,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - DOCKER_README updated to reflect Node 24-alpine base image
 
 - **Dependency Updates** - Updated npm dependencies to latest versions
-  - `@cloudflare/workers-types`: 4.20260118.0 → 4.20260127.0
-  - `@types/node`: 25.0.9 → 25.0.10
-  - `@types/react`: 19.2.8 → 19.2.10
-  - `globals`: 17.0.0 → 17.1.0
-  - `lucide-react`: 0.562.0 → 0.563.0
-  - `react`: 19.2.3 → 19.2.4
-  - `react-dom`: 19.2.3 → 19.2.4
-  - `typescript-eslint`: 8.53.0 → 8.54.0
-  - `wrangler`: 4.59.2 → 4.61.0
+  - `@babel/core`: 7.28.6 → 7.29.0
+  - `@cloudflare/workers-types`: 4.20260127.0 → 4.20260203.0
+  - `@types/node`: 25.0.10 → 25.2.0
+  - `@types/react`: 19.2.10 → 19.2.11
+  - `@vitejs/plugin-react`: 5.1.2 → 5.1.3
+  - `eslint-plugin-react-refresh`: 0.4.26 → 0.5.0 (major version)
+  - `globals`: 17.1.0 → 17.3.0
+  - `react-dropzone`: 14.3.8 → 14.4.0
+  - `wrangler`: 4.61.0 → 4.62.0
 
 ### Security
 
