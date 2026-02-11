@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
-## [Unreleased]
+## [3.4.0] - 2026-02-11
 
 ### Added
 
@@ -702,6 +702,35 @@ Version 2.0.0 is a major release featuring **Job History tracking**, **AI Search
 
 ## Release Notes
 
+### Version 3.4.0 (2026-02-11)
+
+This minor release brings **Local Uploads**, **Node.js 24 LTS Baseline**, **React 19 Compatibility Fixes**, **Lifecycle Rules Bug Fix**, and comprehensive **ESLint Disable Remediation** to the R2 Bucket Manager. Version 3.4.0 adds faster upload performance and modernizes the runtime baseline.
+
+**Key Features:**
+
+- **Local Uploads Toggle (BETA):** Enable per-bucket local uploads for up to 75% faster upload performance
+  - Inline toggle in list and grid bucket views
+  - Optimistic UI updates with loading and error states
+  - New backend routes and API methods
+- **Node.js 24 LTS Baseline:** Upgraded from Node 20 to Node 24 across all configurations
+- **Security:** Fixed HIGH severity tar CVEs (CVE-2026-23745, CVE-2026-23950)
+- **Bug Fixes:** Fixed lifecycle rules day display (86,400 → 1), React 19 FormEvent deprecation, ESLint disable remediation across 7 files
+- **Dependency Updates:** 12 packages updated including wrangler 4.61.0 → 4.64.0
+
+### Version 3.3.0 (2026-01-14)
+
+This minor release brings **Object Lifecycle Management** to the R2 Bucket Manager. Version 3.3.0 adds automated expiration and storage class transition capabilities for cost optimization.
+
+**Key Features:**
+
+- **Object Lifecycle Management:** Manage R2 bucket lifecycle rules via Cloudflare REST API
+  - Create expiration rules to automatically delete objects after specified days
+  - Create transition rules to move objects to Infrequent Access storage (33% cost savings)
+  - Filter rules by prefix for targeted lifecycle policies
+- **CI/CD Improvements:** Modernized GitHub Actions with 5-job Docker architecture and native ARM builds
+- **CodeQL Fixes:** Resolved 4 code scanning issues
+- **Dependency Updates:** 10 packages updated including wrangler 4.56.0 → 4.59.1
+
 ### Version 3.2.0 (2026-01-09)
 
 This minor release brings **Metrics Storage Tab**, **Health Dashboard**, **Expanded Webhook Events**, **AI Search Improvements**, and significant **Developer Experience** enhancements to the R2 Bucket Manager. Version 3.2.0 adds powerful monitoring, operational visibility, and streamlined local development.
@@ -818,5 +847,5 @@ Initial production release with full R2 bucket management capabilities, enterpri
 
 - **GitHub Issues:** [Report bugs or request features](https://github.com/neverinfamous/R2-Manager-Worker/issues)
 - **GitHub Discussions:** [Ask questions and discuss](https://github.com/neverinfamous/R2-Manager-Worker/discussions)
-- **Release Article:** [v3.2.0 Release](https://adamic.tech/articles/r2-manager)
-- **Previous Release:** [v3.1.0 Release](https://adamic.tech/articles/r2-manager)
+- **Release Article:** [v3.4.0 Release](https://adamic.tech/articles/r2-manager)
+- **Previous Release:** [v3.3.0 Release](https://adamic.tech/articles/r2-manager)
