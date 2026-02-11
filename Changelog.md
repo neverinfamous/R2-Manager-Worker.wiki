@@ -52,6 +52,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - Removed unused eslint-disable directives in `filegrid.tsx`
   - Added missing `sortedFilesRef` to useCallback dependency arrays
 
+- **Lifecycle Rules Display** - Fixed lifecycle rules showing incorrect day values (e.g., 86,400 days instead of 1 day)
+  - `CreateLifecycleRuleModal.tsx` incorrectly converted days to seconds (`days * 86400`) before setting `maxAge`
+  - Cloudflare R2 lifecycle API `maxAge` is already in days, not seconds
+  - Affects both Expiration (Delete) and Transition to Infrequent Access rule types
+
+
 - **ESLint Disable Remediation** - Properly fixed all eslint-disable suppressions across the codebase
   - `JobHistory.tsx`: Refactored to use separate `fetchJobs` callback with proper dependency management
   - `JobHistoryDialog.tsx`: Wrapped `loadEvents` in useCallback with proper dependencies
