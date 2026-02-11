@@ -14,8 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **Local Uploads Toggle (BETA)** - Enable/disable R2 Local Uploads per bucket for faster upload performance
   - Up to 75% reduction in upload latency by writing to storage near the client
-  - Inline toggle in both list and grid bucket views with BETA badge
-  - Info tooltip explaining the feature and no-additional-cost benefit
+  - Inline toggle in both list and grid bucket views
   - Optimistic UI updates with loading and error states
   - New backend route: `GET/PUT /api/local-uploads/:bucketName`
   - New types: `LocalUploadsStatus`, `LocalUploadsResponse`

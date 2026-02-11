@@ -30,6 +30,7 @@ This opens a browser window for authentication. Follow the prompts.
 ### Step 4: Create Cloudflare Resources (2 minutes)
 
 Create an R2 bucket:
+
 ```bash
 npx wrangler r2 bucket create my-files
 ```
@@ -37,6 +38,7 @@ npx wrangler r2 bucket create my-files
 ### Step 5: Update Configuration Files (1 minute)
 
 Edit `wrangler.toml`:
+
 ```toml
 [[r2_buckets]]
 binding = "BUCKET"
@@ -90,26 +92,31 @@ bucket_name = "my-files"
 Set each secret when prompted:
 
 **Account ID** (from Cloudflare Dashboard):
+
 ```bash
 npx wrangler secret put ACCOUNT_ID
 ```
 
 **Cloudflare Email:**
+
 ```bash
 npx wrangler secret put CF_EMAIL
 ```
 
 **API Token** (create at https://dash.cloudflare.com/profile/api-tokens):
+
 ```bash
 npx wrangler secret put API_KEY
 ```
 
 **Team Domain** (format: `https://yourteam.cloudflareaccess.com`):
+
 ```bash
 npx wrangler secret put TEAM_DOMAIN
 ```
 
 **Application Audience (AUD) Tag:**
+
 ```bash
 npx wrangler secret put POLICY_AUD
 ```
@@ -117,11 +124,13 @@ npx wrangler secret put POLICY_AUD
 ## Deploy (2 minutes)
 
 Build the frontend:
+
 ```bash
 npm run build
 ```
 
 Deploy to Cloudflare:
+
 ```bash
 npx wrangler deploy
 ```
@@ -145,11 +154,13 @@ Your app is now live! 🎉
 Want to develop locally? Start both servers:
 
 **Terminal 1:**
+
 ```bash
 npm run dev
 ```
 
 **Terminal 2:**
+
 ```bash
 npx wrangler dev
 ```
@@ -160,12 +171,12 @@ Then visit `http://localhost:5173`
 
 ## Troubleshooting Quick Fixes
 
-| Issue | Solution |
-|-------|----------|
-| Authentication fails | Check `TEAM_DOMAIN` includes `https://` |
-| Bucket not found | Verify `bucket_name` in `wrangler.toml` matches exactly |
-| Deploy fails | Run `npx wrangler login` again |
-| Secrets not working | Check: `npx wrangler secret list` |
+| Issue                | Solution                                                |
+| -------------------- | ------------------------------------------------------- |
+| Authentication fails | Check `TEAM_DOMAIN` includes `https://`                 |
+| Bucket not found     | Verify `bucket_name` in `wrangler.toml` matches exactly |
+| Deploy fails         | Run `npx wrangler login` again                          |
+| Secrets not working  | Check: `npx wrangler secret list`                       |
 
 ## Common Questions
 

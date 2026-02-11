@@ -31,6 +31,7 @@ Cross-Bucket Search enables you to find files across your entire R2 infrastructu
 ### Search Interface Layout
 
 The search interface includes:
+
 - **Search Input** - Text field for entering your search query
 - **Filter Buttons** - Extension, Size, and Date filter controls
 - **Active Filters Display** - Shows all currently applied filters
@@ -57,11 +58,11 @@ The search interface includes:
 
 ### Example Searches
 
-| Query | Matches |
-|-------|---------|
-| `report` | monthly-report.pdf, Q4_Report.xlsx, sales_report_2024.csv |
-| `backup` | backup-2025.tar.gz, system_backup.zip |
-| `invoice` | invoice_001.pdf, 2025-invoice-template.docx |
+| Query     | Matches                                                   |
+| --------- | --------------------------------------------------------- |
+| `report`  | monthly-report.pdf, Q4_Report.xlsx, sales_report_2024.csv |
+| `backup`  | backup-2025.tar.gz, system_backup.zip                     |
+| `invoice` | invoice_001.pdf, 2025-invoice-template.docx               |
 
 ---
 
@@ -105,13 +106,13 @@ Filter files by their storage size using preset ranges or custom values.
 
 Click one of these buttons for quick filtering:
 
-| Range | Size |
-|-------|------|
-| **< 1 MB** | 0 - 1,048,576 bytes |
-| **1 - 10 MB** | 1 - 10 MB |
-| **10 - 50 MB** | 10 - 50 MB |
-| **50 - 100 MB** | 50 - 100 MB |
-| **> 100 MB** | 100 MB and above |
+| Range           | Size                |
+| --------------- | ------------------- |
+| **< 1 MB**      | 0 - 1,048,576 bytes |
+| **1 - 10 MB**   | 1 - 10 MB           |
+| **10 - 50 MB**  | 10 - 50 MB          |
+| **50 - 100 MB** | 50 - 100 MB         |
+| **> 100 MB**    | 100 MB and above    |
 
 #### Custom Size Range
 
@@ -144,13 +145,13 @@ Filter files by their upload date using preset ranges or custom dates.
 
 Click one of these buttons for quick filtering:
 
-| Range | Time Period |
-|-------|-------------|
-| **Today** | Last 24 hours |
-| **Last 7 Days** | Past week |
-| **Last 30 Days** | Past month |
-| **Last 90 Days** | Past quarter |
-| **This Year** | Current calendar year |
+| Range            | Time Period           |
+| ---------------- | --------------------- |
+| **Today**        | Last 24 hours         |
+| **Last 7 Days**  | Past week             |
+| **Last 30 Days** | Past month            |
+| **Last 90 Days** | Past quarter          |
+| **This Year**    | Current calendar year |
 
 #### Custom Date Range
 
@@ -183,27 +184,34 @@ Click one of these buttons for quick filtering:
 You can combine multiple filter types simultaneously for precise results:
 
 **Example 1: Find recent images**
+
 1. Enter text search: `product`
 2. Apply Extensions filter: Images (📷)
 3. Apply Date filter: Last 7 Days
+
 - Result: All product images uploaded in the last week
 
 **Example 2: Find large documents**
+
 1. Enter text search: `report`
 2. Apply Extensions filter: Documents (📄)
 3. Apply Size filter: 50 - 100 MB
+
 - Result: All reports between 50-100 MB in size
 
 **Example 3: Find code files**
+
 1. No text search (leave empty for all files)
 2. Apply Extensions filter: Code (💻)
 3. Apply Size filter: < 1 MB
 4. Apply Date filter: This Year
+
 - Result: All source code files under 1 MB uploaded this year
 
 ### Filter Priority
 
 Filters work with AND logic:
+
 - A file must match **ALL** active filters to appear in results
 - If no files match all criteria, results will be empty
 - Remove filters one by one to broaden your search
@@ -222,27 +230,28 @@ Filters work with AND logic:
 
 Results are displayed in a sortable table with the following columns:
 
-| Column | Information |
-|--------|-------------|
-| **Filename** | Name of the file found |
-| **Bucket** | R2 bucket containing the file (clickable) |
-| **Size** | File size in human-readable format (B, KB, MB, GB) |
-| **Upload Date** | Date and time file was uploaded to R2 |
+| Column          | Information                                        |
+| --------------- | -------------------------------------------------- |
+| **Filename**    | Name of the file found                             |
+| **Bucket**      | R2 bucket containing the file (clickable)          |
+| **Size**        | File size in human-readable format (B, KB, MB, GB) |
+| **Upload Date** | Date and time file was uploaded to R2              |
 
 ### Sorting Results
 
 **Click column headers** to sort results:
+
 - **First click** - Sort ascending (A→Z or 0→9)
 - **Second click** - Sort descending (Z→A or 9→0)
 - **Third click** - Remove sort (return to default order)
 
 ### Sorting Examples
 
-| Action | Result |
-|--------|--------|
-| Click **Filename** | Files sorted alphabetically |
-| Click **Bucket** | Files grouped by bucket name |
-| Click **Size** | Files sorted by size (small→large) |
+| Action                | Result                               |
+| --------------------- | ------------------------------------ |
+| Click **Filename**    | Files sorted alphabetically          |
+| Click **Bucket**      | Files grouped by bucket name         |
+| Click **Size**        | Files sorted by size (small→large)   |
 | Click **Upload Date** | Files sorted by date (oldest→newest) |
 
 ### Navigating Results
@@ -337,15 +346,15 @@ GET /api/search
 
 ### Query Parameters
 
-| Parameter | Type | Description | Example |
-|-----------|------|-------------|---------|
-| `query` | string | Search term (filename match) | `query=report` |
-| `extensions` | string | Comma-separated extensions | `extensions=.jpg,.png` |
-| `minSize` | number | Minimum file size in bytes | `minSize=1048576` |
-| `maxSize` | number | Maximum file size in bytes | `maxSize=104857600` |
-| `startDate` | string | Start date (ISO 8601) | `startDate=2025-01-01` |
-| `endDate` | string | End date (ISO 8601) | `endDate=2025-12-31` |
-| `limit` | number | Max results to return | `limit=50` |
+| Parameter    | Type   | Description                  | Example                |
+| ------------ | ------ | ---------------------------- | ---------------------- |
+| `query`      | string | Search term (filename match) | `query=report`         |
+| `extensions` | string | Comma-separated extensions   | `extensions=.jpg,.png` |
+| `minSize`    | number | Minimum file size in bytes   | `minSize=1048576`      |
+| `maxSize`    | number | Maximum file size in bytes   | `maxSize=104857600`    |
+| `startDate`  | string | Start date (ISO 8601)        | `startDate=2025-01-01` |
+| `endDate`    | string | End date (ISO 8601)          | `endDate=2025-12-31`   |
+| `limit`      | number | Max results to return        | `limit=50`             |
 
 ### Example Request
 
@@ -396,6 +405,7 @@ curl "http://localhost:8787/api/search?query=report&extensions=.pdf,.docx&minSiz
 **Scenario:** You manage multiple project buckets and need to find all marketing materials.
 
 **Solution:**
+
 1. Search for: `marketing`
 2. Filter by: Documents + Images (multi-select extensions)
 3. Result: All marketing files across all buckets instantly visible
@@ -406,6 +416,7 @@ curl "http://localhost:8787/api/search?query=report&extensions=.pdf,.docx&minSiz
 **Scenario:** Your storage is filling up and you need to identify what's consuming space.
 
 **Solution:**
+
 1. Leave search empty (search for everything)
 2. Filter by: Size > 100 MB
 3. Sort by: Size (descending)
@@ -417,6 +428,7 @@ curl "http://localhost:8787/api/search?query=report&extensions=.pdf,.docx&minSiz
 **Scenario:** Team uploaded files today and you need to verify they arrived.
 
 **Solution:**
+
 1. Leave search empty or search for team member name
 2. Filter by: Date - Today
 3. Result: All files uploaded today
@@ -427,6 +439,7 @@ curl "http://localhost:8787/api/search?query=report&extensions=.pdf,.docx&minSiz
 **Scenario:** Need to backup all documents from before a certain date.
 
 **Solution:**
+
 1. Leave search empty (all files)
 2. Filter by: Documents (📄) extensions
 3. Filter by: Date range (before backup date)
@@ -438,6 +451,7 @@ curl "http://localhost:8787/api/search?query=report&extensions=.pdf,.docx&minSiz
 **Scenario:** Migrating project files to a new bucket structure.
 
 **Solution:**
+
 1. Search for project-related files across multiple old buckets
 2. Apply date filters to find files from specific project phase
 3. Use Move operation to reorganize into new bucket structure
@@ -450,12 +464,14 @@ curl "http://localhost:8787/api/search?query=report&extensions=.pdf,.docx&minSiz
 ### Search Tips
 
 ✅ **DO:**
+
 - Use descriptive search terms
 - Combine multiple filters for precise results
 - Sort results to organize findings
 - Navigate to buckets for bulk operations
 
 ❌ **DON'T:**
+
 - Search for very common terms (e.g., single letters) as this may return many results
 - Use full paths in search (search by filename only)
 - Perform too many simultaneous searches (wait for one to complete)
@@ -463,12 +479,14 @@ curl "http://localhost:8787/api/search?query=report&extensions=.pdf,.docx&minSiz
 ### Filter Tips
 
 ✅ **DO:**
+
 - Use preset date ranges for quick filtering
 - Combine extension filters for multiple file types
 - Use custom size ranges for storage analysis
 - Clear filters when changing search strategy
 
 ❌ **DON'T:**
+
 - Leave all filters empty and expect meaningful results
 - Use extremely broad date ranges when you need specificity
 - Forget to clear old filters before new searches
@@ -476,12 +494,14 @@ curl "http://localhost:8787/api/search?query=report&extensions=.pdf,.docx&minSiz
 ### Performance Tips
 
 ✅ **DO:**
+
 - Use specific search terms for faster results
 - Apply filters to reduce result set size
 - Use bucket navigation for bulk file operations
 - Check results limit if search seems incomplete
 
 ❌ **DON'T:**
+
 - Search for very broad terms on buckets with millions of files
 - Attempt to download 100+ files individually (use bulk download instead)
 - Leave search interface open when not in use
@@ -495,6 +515,7 @@ curl "http://localhost:8787/api/search?query=report&extensions=.pdf,.docx&minSiz
 **Problem:** Search returns no results even though you expect files to match.
 
 **Solutions:**
+
 - Verify search term spelling
 - Try a broader search term
 - Remove filters one at a time to find which filter is too restrictive
@@ -506,6 +527,7 @@ curl "http://localhost:8787/api/search?query=report&extensions=.pdf,.docx&minSiz
 **Problem:** Search is taking too long or times out.
 
 **Solutions:**
+
 - Use more specific search terms
 - Apply filters to reduce result set
 - Check network connection
@@ -517,6 +539,7 @@ curl "http://localhost:8787/api/search?query=report&extensions=.pdf,.docx&minSiz
 **Problem:** Files from unexpected buckets appear in results.
 
 **Solutions:**
+
 - Verify your search term matches what you're looking for
 - Check if system buckets are hidden (they should be filtered out)
 - Review bucket permissions
@@ -527,6 +550,7 @@ curl "http://localhost:8787/api/search?query=report&extensions=.pdf,.docx&minSiz
 **Problem:** Download, Move, Copy, or Delete buttons don't work.
 
 **Solutions:**
+
 - Verify you have permission for the operation
 - Check that destination bucket exists (for move/copy)
 - Ensure file hasn't been deleted since search executed
@@ -541,4 +565,3 @@ curl "http://localhost:8787/api/search?query=report&extensions=.pdf,.docx&minSiz
 - **[File Operations](File-Operations)** - Comprehensive file management guide
 - **[API Reference](API-Reference)** - Complete API documentation
 - **[Troubleshooting](Troubleshooting)** - Additional troubleshooting help
-

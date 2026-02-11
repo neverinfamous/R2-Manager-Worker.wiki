@@ -7,6 +7,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ "Failed to authenticate" error
 
 **Symptoms:**
+
 - Cannot access the application
 - Redirected to login repeatedly
 - 401 Unauthorized errors in console
@@ -14,6 +15,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 **Solutions:**
 
 1. **Verify TEAM_DOMAIN includes full URL:**
+
    ```bash
    npx wrangler secret put TEAM_DOMAIN
    # Enter: https://yourteam.cloudflareaccess.com
@@ -46,6 +48,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ "Bucket not found" error
 
 **Symptoms:**
+
 - Cannot list files in bucket
 - Error message: "Failed to list files"
 - 404 errors in Worker logs
@@ -53,11 +56,13 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 **Solutions:**
 
 1. **Verify bucket exists:**
+
    ```bash
    npx wrangler r2 bucket list
    ```
 
 2. **Check bucket name in wrangler.toml:**
+
    ```toml
    [[r2_buckets]]
    binding = "BUCKET"
@@ -80,6 +85,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ Cannot create bucket
 
 **Symptoms:**
+
 - "Failed to create bucket" error
 - Error about invalid bucket name
 
@@ -108,6 +114,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ Worker deployment fails
 
 **Symptoms:**
+
 - `wrangler deploy` command fails
 - Authentication errors during deploy
 - Build errors
@@ -115,15 +122,17 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 **Solutions:**
 
 1. **Re-authenticate with Cloudflare:**
+
    ```bash
    npx wrangler login
    ```
 
 2. **Verify secrets are set:**
+
    ```bash
    npx wrangler secret list
    ```
-   
+
    Should show:
    - ACCOUNT_ID
    - CF_EMAIL
@@ -132,10 +141,11 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
    - POLICY_AUD
 
 3. **Check build succeeds:**
+
    ```bash
    npm run build
    ```
-   
+
    If build fails, fix any TypeScript or linting errors.
 
 4. **Verify wrangler.toml syntax:**
@@ -154,6 +164,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ Assets not loading after deployment
 
 **Symptoms:**
+
 - Blank page after deployment
 - 404 errors for JavaScript/CSS files
 - "Failed to fetch" errors in console
@@ -161,16 +172,18 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 **Solutions:**
 
 1. **Verify build was successful:**
+
    ```bash
    npm run build
    ```
-   
+
    Check that `dist/` folder contains:
    - `index.html`
    - `assets/` folder with JS and CSS files
    - Favicon and image files
 
 2. **Check ASSETS binding in wrangler.toml:**
+
    ```toml
    # Should be present (automatically configured by Wrangler)
    # No manual configuration needed for assets
@@ -190,6 +203,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ CORS errors in browser console
 
 **Symptoms:**
+
 - "CORS policy" error messages
 - API requests blocked by browser
 - Preflight OPTIONS requests failing
@@ -209,18 +223,20 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
      - Other static assets
 
 3. **Check API requests include credentials:**
-   
+
    In `src/services/api.ts`:
+
    ```typescript
    const response = await fetch(url, {
      ...options,
-     credentials: 'include'  // Must be present
+     credentials: "include", // Must be present
    });
    ```
 
 4. **Verify Worker CORS headers:**
-   
+
    Headers should include:
+
    ```typescript
    'Access-Control-Allow-Origin': '*',
    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS, PATCH',
@@ -234,6 +250,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ Upload fails with large files (>100MB)
 
 **Symptoms:**
+
 - Upload progress bar reaches 100% but fails
 - "Upload failed" error
 - Worker returns 413 or 500 error
@@ -264,6 +281,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ Upload succeeds but file not visible
 
 **Symptoms:**
+
 - Upload completes successfully
 - File not shown in file list
 - Need to refresh page to see file
@@ -289,6 +307,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ Slow bucket operations
 
 **Symptoms:**
+
 - Bucket rename takes very long
 - Force delete hangs
 - Timeout errors
@@ -301,10 +320,11 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
    - 1000 objects ≈ 5-10 minutes
 
 2. **Check Worker logs:**
+
    ```bash
    npx wrangler tail
    ```
-   
+
    Look for progress messages showing object processing
 
 3. **For stuck operations:**
@@ -319,6 +339,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ "Port already in use"
 
 **Symptoms:**
+
 - Cannot start Vite dev server
 - Cannot start Wrangler dev
 - EADDRINUSE error
@@ -326,17 +347,19 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 **Solutions:**
 
 1. **Kill processes using ports:**
+
    ```bash
    npx kill-port 5173  # Vite
    npx kill-port 8787  # Wrangler
    ```
 
 2. **Or manually find and kill:**
+
    ```bash
    # On macOS/Linux
    lsof -ti:5173 | xargs kill -9
    lsof -ti:8787 | xargs kill -9
-   
+
    # On Windows
    netstat -ano | findstr :5173
    taskkill /PID <PID> /F
@@ -347,6 +370,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ Module not found errors
 
 **Symptoms:**
+
 - Import errors in console
 - TypeScript errors about missing modules
 - Build fails with module errors
@@ -354,12 +378,14 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 **Solutions:**
 
 1. **Clear and reinstall node_modules:**
+
    ```bash
    rm -rf node_modules package-lock.json
    npm install
    ```
 
 2. **Clear Vite cache:**
+
    ```bash
    rm -rf node_modules/.vite
    npm run dev
@@ -381,6 +407,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 - This is intentional for easier development
 
 **To test with authentication:**
+
 1. Deploy to production and test there, OR
 2. Set `.env` to use deployed Worker URL:
    ```
@@ -394,6 +421,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ Token validation fails
 
 **Symptoms:**
+
 - 401 errors despite being logged in
 - "JWT validation failed" in Worker logs
 - Token appears in cookies but still unauthorized
@@ -409,6 +437,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
      - `exp` hasn't passed (token not expired)
 
 2. **Check TEAM_DOMAIN format:**
+
    ```bash
    # Must include https:// and full domain
    npx wrangler secret put TEAM_DOMAIN
@@ -416,23 +445,25 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
    ```
 
 3. **Verify POLICY_AUD:**
+
    ```bash
    npx wrangler secret put POLICY_AUD
    # Enter: Application Audience Tag from Access dashboard
    ```
 
 4. **Enable debug logging:**
-   
+
    Add to `worker/index.ts`:
+
    ```typescript
-   console.log('[JWT Debug]', {
+   console.log("[JWT Debug]", {
      tokenPresent: !!token,
      issuer: env.TEAM_DOMAIN,
      audience: env.POLICY_AUD,
-     payload: payload
+     payload: payload,
    });
    ```
-   
+
    View logs: `npx wrangler tail`
 
 ---
@@ -442,6 +473,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ Custom domain not working
 
 **Symptoms:**
+
 - 404 when accessing custom domain
 - DNS resolution fails
 - SSL certificate errors
@@ -453,6 +485,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
    - DNS must be proxied (orange cloud)
 
 2. **Check route configuration in wrangler.toml:**
+
    ```toml
    [[routes]]
    pattern = "r2.yourdomain.com"
@@ -483,6 +516,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ Safari issues with cookies
 
 **Symptoms:**
+
 - Authentication works in Chrome but not Safari
 - Cookies not being set in Safari
 
@@ -504,6 +538,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ "Rate limit exceeded" (429 error)
 
 **Symptoms:**
+
 - API requests return 429 status code
 - Error message: "Rate limit exceeded"
 - Operations fail with "Please wait before retrying"
@@ -527,6 +562,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
    - **DELETE** tier: 10 requests per 60 seconds
 
 4. **Implement exponential backoff:**
+
    ```javascript
    async function retryWithBackoff(fn, maxRetries = 3) {
      for (let i = 0; i < maxRetries; i++) {
@@ -534,8 +570,10 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
          return await fn();
        } catch (error) {
          if (error.status === 429 && i < maxRetries - 1) {
-           const retryAfter = error.headers.get('Retry-After') || 60;
-           await new Promise(resolve => setTimeout(resolve, retryAfter * 1000));
+           const retryAfter = error.headers.get("Retry-After") || 60;
+           await new Promise((resolve) =>
+             setTimeout(resolve, retryAfter * 1000),
+           );
          } else {
            throw error;
          }
@@ -555,6 +593,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ Rate limiting not working in production
 
 **Symptoms:**
+
 - Rate limits not being enforced
 - No 429 responses when expecting them
 - Rate limit violations not logged
@@ -562,17 +601,18 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 **Solutions:**
 
 1. **Verify rate limiting bindings in wrangler.toml:**
+
    ```toml
    [[ratelimits]]
    name = "RATE_LIMITER_READ"
    namespace_id = "1001"
    simple = { limit = 100, period = 60 }
-   
+
    [[ratelimits]]
    name = "RATE_LIMITER_WRITE"
    namespace_id = "1002"
    simple = { limit = 30, period = 60 }
-   
+
    [[ratelimits]]
    name = "RATE_LIMITER_DELETE"
    namespace_id = "1003"
@@ -580,18 +620,23 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
    ```
 
 2. **Check Wrangler version:**
+
    ```bash
    npx wrangler --version
    ```
+
    Rate limiting requires Wrangler 4.36.0 or later. Update if necessary:
+
    ```bash
    npm install -D wrangler@latest
    ```
 
 3. **Verify deployment succeeded:**
+
    ```bash
    npx wrangler deployments list
    ```
+
    Ensure the latest deployment includes rate limiting configuration
 
 4. **Check if you're testing from localhost:**
@@ -609,6 +654,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ Different rate limits needed for different users
 
 **Symptoms:**
+
 - Want higher limits for admin users
 - Need per-user or per-role rate limits
 - Current tiered limits are too restrictive/permissive
@@ -621,39 +667,45 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
    - One user hitting limits doesn't affect others
 
 2. **To implement custom per-user limits (requires code modification):**
-   
+
    Edit `worker/utils/ratelimit.ts`:
+
    ```typescript
    // Define user tiers
-   const ADMIN_USERS = ['admin@example.com'];
-   const POWER_USERS = ['power@example.com'];
-   
+   const ADMIN_USERS = ["admin@example.com"];
+   const POWER_USERS = ["power@example.com"];
+
    function getRateLimiter(env: Env, tier: RateLimitTier, userEmail: string) {
      // Give admins higher limits
      if (ADMIN_USERS.includes(userEmail)) {
        switch (tier) {
-         case 'READ': return { limiter: env.RATE_LIMITER_READ, limit: 500, period: 60 };
-         case 'WRITE': return { limiter: env.RATE_LIMITER_WRITE, limit: 150, period: 60 };
-         case 'DELETE': return { limiter: env.RATE_LIMITER_DELETE, limit: 50, period: 60 };
+         case "READ":
+           return { limiter: env.RATE_LIMITER_READ, limit: 500, period: 60 };
+         case "WRITE":
+           return { limiter: env.RATE_LIMITER_WRITE, limit: 150, period: 60 };
+         case "DELETE":
+           return { limiter: env.RATE_LIMITER_DELETE, limit: 50, period: 60 };
        }
      }
-     
+
      // Use default limits
      return getRateLimiter(env, tier);
    }
    ```
 
 3. **To adjust global rate limits:**
-   
+
    Edit limits in `wrangler.toml`:
+
    ```toml
    [[ratelimits]]
    name = "RATE_LIMITER_READ"
    namespace_id = "1001"
    simple = { limit = 200, period = 60 }  # Increased from 100
    ```
-   
+
    Then redeploy:
+
    ```bash
    npx wrangler deploy
    ```
@@ -663,6 +715,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 ### ❌ Rate limit violations being logged excessively
 
 **Symptoms:**
+
 - Worker logs filled with rate limit violations
 - Too many `[Rate Limit]` entries
 - Difficult to find other log messages
@@ -679,17 +732,19 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
    - Use caching to reduce redundant API calls
 
 3. **To filter logs:**
+
    ```bash
    # View only non-rate-limit logs
    npx wrangler tail | grep -v "Rate Limit"
-   
+
    # View only rate limit violations
    npx wrangler tail | grep "Rate Limit"
    ```
 
 4. **To disable violation logging (not recommended):**
-   
+
    Edit `worker/utils/ratelimit.ts` and comment out the logging:
+
    ```typescript
    if (!success) {
      // console.warn('[Rate Limit] Limit exceeded', { ... });
@@ -703,6 +758,7 @@ Common issues and their solutions when deploying and using R2-Manager-Worker.
 If you're still experiencing issues:
 
 1. **Check Worker logs:**
+
    ```bash
    npx wrangler tail
    ```
@@ -737,4 +793,3 @@ If you're still experiencing issues:
 - [Cloudflare R2 Troubleshooting](https://developers.cloudflare.com/r2/troubleshooting/)
 - [Cloudflare Access Troubleshooting](https://developers.cloudflare.com/cloudflare-one/faq/teams-troubleshooting/)
 - [Wrangler CLI Troubleshooting](https://developers.cloudflare.com/workers/wrangler/troubleshooting/)
-

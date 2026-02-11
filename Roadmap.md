@@ -40,6 +40,7 @@ Planned features and enhancements for R2-Manager-Worker.
 - ✅ **New API Endpoints** - Complete REST API for compatibility, instances, and queries
 
 **Benefits:**
+
 - Enables semantic search across R2 bucket contents
 - AI-powered question answering based on your data
 - Easy integration with existing R2 workflows
@@ -59,6 +60,7 @@ Planned features and enhancements for R2-Manager-Worker.
 - ✅ **Data Corruption Prevention** - Detects silent upload failures and network issues
 
 **Benefits:**
+
 - Guarantees uploaded files match stored files exactly
 - Prevents data corruption from network issues
 - Provides user confidence with visual verification status
@@ -78,6 +80,7 @@ Planned features and enhancements for R2-Manager-Worker.
 - ✅ **Production-Ready** - Minimal performance impact with sub-millisecond latency
 
 **Rate Limit Tiers:**
+
 - READ operations: 100 requests per 60 seconds
 - WRITE operations: 30 requests per 60 seconds
 - DELETE operations: 10 requests per 60 seconds
@@ -126,12 +129,14 @@ Planned features and enhancements for R2-Manager-Worker.
 ### 📦 File Versioning
 
 Track and restore previous versions of files:
+
 - Automatic version tracking on upload
 - View version history
 - Restore previous versions
 - Compare versions
 
 **Storage:**
+
 - Versions stored in R2 with metadata
 - Metadata tracking for version relationships
 - Configurable retention policy
@@ -139,6 +144,7 @@ Track and restore previous versions of files:
 ### 📴 Offline Upload Queue
 
 Service worker support for resumable uploads:
+
 - Queue uploads when offline
 - Auto-resume when connection restored
 - Progress persistence
@@ -147,6 +153,7 @@ Service worker support for resumable uploads:
 ### 🔄 Scheduled Operations
 
 Automate routine tasks:
+
 - Scheduled backups
 - Automatic cleanup of old files
 - Bucket synchronization
@@ -154,6 +161,7 @@ Automate routine tasks:
 ### 🌐 Multi-Region Support
 
 Enhance global performance:
+
 - Region-specific bucket routing
 - Geo-replication
 - Latency optimization
@@ -170,4 +178,3 @@ Want to help implement these features? Check out the [Development Guide](Develop
 ---
 
 **Note:** This roadmap is subject to change based on community feedback and priorities.
-

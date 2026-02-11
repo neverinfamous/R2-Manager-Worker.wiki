@@ -62,12 +62,12 @@ Click **Delete** on any rule to permanently remove it. A confirmation dialog wil
 
 Lifecycle rules can target specific objects using prefix filters:
 
-| Prefix | Matches |
-|--------|---------|
-| `logs/` | All objects starting with `logs/` |
+| Prefix  | Matches                                        |
+| ------- | ---------------------------------------------- |
+| `logs/` | All objects starting with `logs/`              |
 | `temp-` | Objects like `temp-file.txt`, `temp-data.json` |
-| `2024/` | Objects in the `2024/` folder |
-| (empty) | All objects in the bucket |
+| `2024/` | Objects in the `2024/` folder                  |
+| (empty) | All objects in the bucket                      |
 
 ## Best Practices
 
@@ -84,6 +84,7 @@ Lifecycle rules can target specific objects using prefix filters:
 Retrieve lifecycle rules for a bucket.
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -107,6 +108,7 @@ Retrieve lifecycle rules for a bucket.
 Set lifecycle rules for a bucket (replaces all existing rules).
 
 **Request Body:**
+
 ```json
 {
   "rules": [
@@ -114,10 +116,12 @@ Set lifecycle rules for a bucket (replaces all existing rules).
       "id": "transition-archive",
       "enabled": true,
       "conditions": { "prefix": "archive/" },
-      "storageClassTransitions": [{
-        "condition": { "type": "Age", "maxAge": 2592000 },
-        "storageClass": "InfrequentAccess"
-      }]
+      "storageClassTransitions": [
+        {
+          "condition": { "type": "Age", "maxAge": 2592000 },
+          "storageClass": "InfrequentAccess"
+        }
+      ]
     }
   ]
 }

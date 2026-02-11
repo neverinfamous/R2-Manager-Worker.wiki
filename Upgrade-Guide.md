@@ -11,6 +11,7 @@ R2 Bucket Manager includes an **automated upgrade system** with an in-app banner
 3. **Done!** - A green success banner confirms the upgrade completed
 
 The automated system:
+
 - Detects legacy installations and handles them automatically
 - Tracks applied migrations in a `schema_version` table
 - Is idempotent (safe to run multiple times)
@@ -88,6 +89,7 @@ This is expected if you run migrations multiple times. The columns already exist
 **Problem:** Migration runs but changes don't appear
 
 **Possible Causes:**
+
 - Wrong database name
 - Using `--local` instead of `--remote` (or vice versa)
 
@@ -127,16 +129,17 @@ wrangler d1 execute r2-manager-metadata-dev --local --file=worker/schema.sql
 
 ## Migration History
 
-| Version | Name | Description |
-|---------|------|-------------|
-| 1 | initial_schema | Base schema with bulk_jobs, job_audit_events, audit_log |
-| 2 | webhooks | Event notification webhooks |
-| 3 | bucket_tags | Custom text-based bucket tagging |
-| 4 | bucket_colors | Visual bucket organization with colors |
+| Version | Name           | Description                                             |
+| ------- | -------------- | ------------------------------------------------------- |
+| 1       | initial_schema | Base schema with bulk_jobs, job_audit_events, audit_log |
+| 2       | webhooks       | Event notification webhooks                             |
+| 3       | bucket_tags    | Custom text-based bucket tagging                        |
+| 4       | bucket_colors  | Visual bucket organization with colors                  |
 
 ## Need Help?
 
 If you encounter any issues with the migration, please open an issue on GitHub with:
+
 - The error message
 - Your database binding name
 - Whether you're running in production (`--remote`) or development (`--local`)
@@ -147,4 +150,3 @@ If you encounter any issues with the migration, please open an issue on GitHub w
 - **[Installation & Setup](Installation-&-Setup)** - Set up R2 Bucket Manager
 - **[Configuration Reference](Configuration-Reference)** - Environment variables and settings
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
-

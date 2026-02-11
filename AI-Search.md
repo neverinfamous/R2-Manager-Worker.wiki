@@ -5,6 +5,7 @@ Connect your R2 buckets to Cloudflare AI Search (formerly AutoRAG) for powerful 
 ## Overview
 
 AI Search enables you to:
+
 - **Semantic Search**: Find documents based on meaning, not just keywords
 - **AI-Powered Q&A**: Get AI-generated answers based on your data
 - **RAG Integration**: Build retrieval-augmented generation workflows
@@ -65,20 +66,21 @@ The Compatibility tab analyzes your bucket to show:
 
 > **Note:** Supported file types are now dynamically fetched from Cloudflare's API and may include additional formats like `.pdf`, `.docx`, `.odt`, and images. Use the `/api/ai-search/supported-types` endpoint to get the current list.
 
-| Category | Extensions | Max Size |
-|----------|-----------|----------|
-| Text | `.txt`, `.rst`, `.log` | 4MB |
-| Config | `.ini`, `.conf`, `.env`, `.toml` | 4MB |
-| Markdown | `.md`, `.mdx`, `.markdown` | 4MB |
-| Data | `.json`, `.yaml`, `.yml` | 4MB |
-| HTML | `.html`, `.htm` | 4MB |
-| Code | `.js`, `.ts`, `.jsx`, `.tsx`, `.py`, `.css`, `.xml` | 4MB |
-| Scripts | `.sh`, `.bat`, `.ps1` | 4MB |
-| LaTeX | `.tex`, `.latex` | 4MB |
-| Documents | `.pdf`, `.docx`, `.odt` | 4MB |
-| Images | `.jpeg`, `.jpg`, `.png`, `.webp` | 4MB |
+| Category  | Extensions                                          | Max Size |
+| --------- | --------------------------------------------------- | -------- |
+| Text      | `.txt`, `.rst`, `.log`                              | 4MB      |
+| Config    | `.ini`, `.conf`, `.env`, `.toml`                    | 4MB      |
+| Markdown  | `.md`, `.mdx`, `.markdown`                          | 4MB      |
+| Data      | `.json`, `.yaml`, `.yml`                            | 4MB      |
+| HTML      | `.html`, `.htm`                                     | 4MB      |
+| Code      | `.js`, `.ts`, `.jsx`, `.tsx`, `.py`, `.css`, `.xml` | 4MB      |
+| Scripts   | `.sh`, `.bat`, `.ps1`                               | 4MB      |
+| LaTeX     | `.tex`, `.latex`                                    | 4MB      |
+| Documents | `.pdf`, `.docx`, `.odt`                             | 4MB      |
+| Images    | `.jpeg`, `.jpg`, `.png`, `.webp`                    | 4MB      |
 
 **Files are non-indexable if:**
+
 - File extension is not supported (e.g., images, videos, binaries)
 - File size exceeds 4MB limit
 - File has no extension
@@ -197,6 +199,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 **Cause:** AI binding not present or AI Search API not available.
 
 **Solution:**
+
 1. Add `[ai]` binding to `wrangler.toml`
 2. Redeploy the worker
 3. Ensure you have a Workers paid plan
@@ -206,6 +209,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 **Cause:** No AI Search instances created for your account.
 
 **Solution:**
+
 1. Click "Open Dashboard" link in the Instances tab
 2. Create a new AI Search instance connected to your R2 bucket
 3. Wait for indexing to complete
@@ -216,6 +220,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 **Cause:** Files may not meet AI Search requirements.
 
 **Solution:**
+
 1. Check the Compatibility tab for specific file issues
 2. Ensure files are under 4MB
 3. Verify file extensions are supported
@@ -226,6 +231,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 **Cause:** Query doesn't match indexed content, or indexing not complete.
 
 **Solution:**
+
 1. Check instance status is "active" (not "indexing")
 2. Try broader search terms
 3. Verify the bucket contains indexable content
@@ -253,4 +259,3 @@ npx wrangler dev --config wrangler.dev.toml --local
 - [Workers AI Binding](https://developers.cloudflare.com/workers-ai/configuration/bindings/)
 - [Configuration Reference](Configuration-Reference#ai-binding-configuration)
 - [API Reference](API-Reference#ai-search)
-

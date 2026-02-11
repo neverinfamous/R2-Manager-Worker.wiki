@@ -46,30 +46,30 @@ Technical architecture and design of R2-Manager-Worker.
 
 ### Frontend
 
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| **UI Framework** | React 19.2.3 | Component-based UI |
-| **Build Tool** | Vite 7.3.1 | Fast development and bundling |
-| **Language** | TypeScript 5.9.3 | Type-safe JavaScript |
-| **Styling** | Vanilla CSS | No dependencies, simple styling |
-| **Crypto** | spark-md5 3.0.2 | MD5 checksum calculation for upload verification |
+| Layer            | Technology       | Purpose                                          |
+| ---------------- | ---------------- | ------------------------------------------------ |
+| **UI Framework** | React 19.2.3     | Component-based UI                               |
+| **Build Tool**   | Vite 7.3.1       | Fast development and bundling                    |
+| **Language**     | TypeScript 5.9.3 | Type-safe JavaScript                             |
+| **Styling**      | Vanilla CSS      | No dependencies, simple styling                  |
+| **Crypto**       | spark-md5 3.0.2  | MD5 checksum calculation for upload verification |
 
 ### Backend
 
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| **Runtime** | Cloudflare Workers | Serverless edge computing |
-| **Language** | TypeScript | Type-safe Worker code |
-| **Storage** | R2 | Object storage (S3-compatible) |
-| **Auth** | Cloudflare Access | Zero Trust authentication |
+| Layer        | Technology         | Purpose                        |
+| ------------ | ------------------ | ------------------------------ |
+| **Runtime**  | Cloudflare Workers | Serverless edge computing      |
+| **Language** | TypeScript         | Type-safe Worker code          |
+| **Storage**  | R2                 | Object storage (S3-compatible) |
+| **Auth**     | Cloudflare Access  | Zero Trust authentication      |
 
 ### Deployment
 
-| Component | Tool | Purpose |
-|-----------|------|---------|
-| **Frontend Build** | Vite | Optimized production build |
-| **Deployment** | Wrangler | Cloudflare Workers CLI |
-| **Config** | wrangler.toml | Worker and resource configuration |
+| Component          | Tool          | Purpose                           |
+| ------------------ | ------------- | --------------------------------- |
+| **Frontend Build** | Vite          | Optimized production build        |
+| **Deployment**     | Wrangler      | Cloudflare Workers CLI            |
+| **Config**         | wrangler.toml | Worker and resource configuration |
 
 ## File Organization
 
@@ -94,6 +94,7 @@ R2-Manager-Worker/
 │   │                             # • API endpoints
 │   │                             # • JWT validation
 │   ├── routes/                   # API route handlers
+│   │   └── local-uploads.ts     # Local uploads GET/PUT endpoints
 │   └── utils/                    # Helper utilities
 │
 ├── public/                        # Static assets
@@ -379,6 +380,7 @@ npx wrangler deploy # Deploy to Cloudflare
 ---
 
 **Next Steps:**
+
 - Review [API Reference](API-Reference) for endpoints
 - Check [Development Guide](Development-Guide) for contributing
 - See [Configuration Reference](Configuration-Reference) for setup

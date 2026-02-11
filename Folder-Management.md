@@ -7,6 +7,7 @@ Comprehensive guide to managing folders in R2 buckets.
 R2-Manager-Worker provides full folder management capabilities built on top of R2's flat object storage structure. Folders are represented by object key prefixes with `/` delimiters, similar to how AWS S3 handles folders.
 
 **Key Features:**
+
 - 📁 Create folders with placeholder `.keep` files
 - ✏️ Rename folders (batch copy + delete operations)
 - 📋 Copy folders between buckets and to folders within buckets (v1.3.0)
@@ -37,8 +38,8 @@ The Worker uses R2's `delimiter` parameter to detect folders:
 ```typescript
 // List request with delimiter=/
 const response = await bucket.list({
-  delimiter: '/',
-  prefix: 'images/'
+  delimiter: "/",
+  prefix: "images/",
 });
 
 // Returns:
@@ -69,7 +70,8 @@ This ensures the folder exists even when empty. The `.keep` file is automaticall
 4. Click **Create Folder**
 
 **Folder Name Rules:**
-- Letters (a-z, A-Z), numbers (0-9), hyphens (-), underscores (_), forward slashes (/)
+
+- Letters (a-z, A-Z), numbers (0-9), hyphens (-), underscores (\_), forward slashes (/)
 - Cannot start or end with `/`
 - Cannot contain consecutive slashes (`//`)
 - Use `/` for nested folders (e.g., `parent/child/grandchild`)
@@ -86,6 +88,7 @@ Content-Type: application/json
 ```
 
 **Example with nested folders:**
+
 ```json
 {
   "folderName": "documents/2025/reports"
@@ -93,6 +96,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -146,6 +150,7 @@ Rename a folder by updating all object keys with the folder prefix.
 5. Folder and all contents are renamed
 
 **Validation:**
+
 - Cannot be empty
 - Only letters, numbers, hyphens, underscores, and forward slashes allowed
 - Cannot start or end with `/`
@@ -153,6 +158,7 @@ Rename a folder by updating all object keys with the folder prefix.
 - Checks if folder with new name already exists
 
 **Features:**
+
 - **Keyboard Shortcuts**:
   - `Enter` - Submit rename
   - `Escape` - Cancel rename
@@ -172,6 +178,7 @@ Content-Type: application/json
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -181,12 +188,14 @@ Content-Type: application/json
 ```
 
 **Process:**
+
 1. Lists all objects with `oldPath` prefix
 2. Copies each object to `newPath` prefix
 3. Deletes original objects
 4. Processes in batches of 100 with 300ms delays
 
 **Important Notes:**
+
 - All nested folders and files are renamed
 - Metadata is preserved during copy
 - Large folders may take time to rename
@@ -229,16 +238,19 @@ Content-Type: application/json
 ```
 
 **URL Parameters:**
+
 - `:sourceBucket` - Source bucket name
 - `:folderPath` - Folder path to copy (URL-encoded)
 
 **Request Body:**
+
 - `destinationBucket` (required) - Target bucket name
 - `destinationPath` (optional) - Destination folder path
   - Leave empty to copy to bucket root with source folder name
   - Specify path to copy folder to specific location
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -267,6 +279,7 @@ POST /api/folders/my-bucket/reports/copy
 ```
 
 **Process:**
+
 1. Lists all objects with folder prefix in source bucket
 2. For each object:
    - Fetches from source
@@ -275,6 +288,7 @@ POST /api/folders/my-bucket/reports/copy
 4. Processes in batches with rate limiting
 
 **Important Notes:**
+
 - Same-bucket copies are allowed when `destinationPath` differs from source
 - Allows creating folder duplicates within a bucket at different paths
 - Source folder structure is preserved in destination
@@ -316,16 +330,19 @@ Content-Type: application/json
 ```
 
 **URL Parameters:**
+
 - `:sourceBucket` - Source bucket name
 - `:folderPath` - Folder path to move (URL-encoded)
 
 **Request Body:**
+
 - `destinationBucket` (required) - Target bucket name
 - `destinationPath` (optional) - Destination folder path
   - Leave empty to move to bucket root with source folder name
   - Specify path to move folder to specific location
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -354,11 +371,13 @@ POST /api/folders/my-bucket/incoming/move
 ```
 
 **Process:**
+
 1. Copies all objects to destination (same as copy operation)
 2. Deletes all objects from source folder
 3. Source folder is removed after successful move
 
 **Important Notes:**
+
 - Same-bucket moves are allowed when `destinationPath` differs from source
 - Allows reorganizing folders within a bucket
 - This is a copy + delete operation
@@ -382,16 +401,19 @@ Delete a folder and optionally all its contents.
 ### Via API
 
 **Check folder contents (safe mode):**
+
 ```http
 DELETE /api/folders/:bucketName/:folderPath
 ```
 
 **Force delete (delete all contents):**
+
 ```http
 DELETE /api/folders/:bucketName/:folderPath?force=true
 ```
 
 **Response without force (folder contains files):**
+
 ```json
 {
   "success": false,
@@ -401,6 +423,7 @@ DELETE /api/folders/:bucketName/:folderPath?force=true
 ```
 
 **Response with force:**
+
 ```json
 {
   "success": true,
@@ -409,6 +432,7 @@ DELETE /api/folders/:bucketName/:folderPath?force=true
 ```
 
 **Process:**
+
 1. Lists all objects with folder prefix
 2. Counts total files
 3. If `force=false` and files exist, returns file count
@@ -416,6 +440,7 @@ DELETE /api/folders/:bucketName/:folderPath?force=true
 5. Rate limiting applied (300ms between batches)
 
 **Safety Features:**
+
 - Two-step confirmation in UI
 - Requires explicit `force=true` for non-empty folders
 - Reports number of files that will be deleted
@@ -438,6 +463,7 @@ All folder operations process objects in batches to avoid rate limits:
 **Very large folders (>1000 files):** May take several minutes
 
 **Tips for large folders:**
+
 - Operations run in the background
 - Progress is reported via response
 - Monitor Worker logs for detailed progress
@@ -450,17 +476,20 @@ All folder operations process objects in batches to avoid rate limits:
 ### Naming Rules
 
 **Valid Characters:**
+
 - Letters: `a-z`, `A-Z`
 - Numbers: `0-9`
 - Special: `-` (hyphen), `_` (underscore), `/` (forward slash)
 
 **Invalid Patterns:**
+
 - Leading slash: `/folder`
 - Trailing slash: `folder/` (automatically added)
 - Consecutive slashes: `folder//subfolder`
 - Empty names
 
 **Valid Examples:**
+
 ```
 images
 documents/2025
@@ -469,6 +498,7 @@ reports/Q1/final-draft
 ```
 
 **Invalid Examples:**
+
 ```
 /images              (leading slash)
 my folder            (space not allowed)
@@ -479,6 +509,7 @@ files\reports        (backslash not allowed)
 ### Frontend Validation
 
 The UI validates folder names in real-time:
+
 - ✅ Green checkmark for valid names
 - ❌ Red error message for invalid names
 - Automatic `.keep` file creation
@@ -521,7 +552,8 @@ The UI validates folder names in real-time:
 ### Rename/Move Taking Too Long
 
 **Cause:** Large number of objects  
-**Solution:** 
+**Solution:**
+
 - Wait for operation to complete
 - Check Worker logs for progress
 - Consider breaking into smaller operations
@@ -535,6 +567,7 @@ The UI validates folder names in real-time:
 
 **Cause:** Rate limiting or API errors  
 **Solution:**
+
 - Check Worker logs for specific errors
 - Retry operation
 - Verify source bucket permissions
@@ -543,6 +576,7 @@ The UI validates folder names in real-time:
 
 **Cause:** Invalid characters or patterns  
 **Solution:**
+
 - Use only letters, numbers, hyphens, underscores, slashes
 - Remove leading/trailing slashes
 - Fix consecutive slashes
@@ -551,12 +585,12 @@ The UI validates folder names in real-time:
 
 ## API Error Codes
 
-| Status Code | Description |
-|-------------|-------------|
-| `200 OK` | Operation succeeded |
-| `400 Bad Request` | Invalid folder name or parameters |
-| `404 Not Found` | Bucket or folder not found |
-| `500 Internal Server Error` | Operation failed (check logs) |
+| Status Code                 | Description                       |
+| --------------------------- | --------------------------------- |
+| `200 OK`                    | Operation succeeded               |
+| `400 Bad Request`           | Invalid folder name or parameters |
+| `404 Not Found`             | Bucket or folder not found        |
+| `500 Internal Server Error` | Operation failed (check logs)     |
 
 ---
 
@@ -570,4 +604,3 @@ The UI validates folder names in real-time:
 ---
 
 **📝 Note:** Folder operations are batch processes that may take time for large folders. Always monitor operation results and check logs for detailed progress information.
-

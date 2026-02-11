@@ -24,7 +24,9 @@ The Job History feature provides:
 ## Job Filters
 
 ### Status Filter
+
 Filter jobs by their current state:
+
 - **All** - Show all jobs
 - **Queued** - Jobs waiting to start
 - **Running** - Jobs currently in progress
@@ -33,14 +35,17 @@ Filter jobs by their current state:
 - **Cancelled** - User-cancelled jobs
 
 ### Operation Type Filter
+
 Filter by the type of operation. Operations are organized into groups:
 
 **Bulk Operations:**
+
 - **bulk_upload** - Multiple file uploads
 - **bulk_download** - ZIP downloads (single or multi-bucket)
 - **bulk_delete** - Multiple file deletions
 
 **File Operations:**
+
 - **file_upload** - Single file upload
 - **file_download** - Single file download (signed URL generation)
 - **file_delete** - Single file deletion
@@ -49,6 +54,7 @@ Filter by the type of operation. Operations are organized into groups:
 - **file_copy** - File copy to another bucket/folder
 
 **Folder Operations:**
+
 - **folder_create** - Folder creation
 - **folder_delete** - Folder deletion
 - **folder_rename** - Folder rename
@@ -56,21 +62,26 @@ Filter by the type of operation. Operations are organized into groups:
 - **folder_copy** - Folder copy to another bucket/folder
 
 **Bucket Operations:**
+
 - **bucket_create** - Bucket creation
 - **bucket_delete** - Bucket deletion
 - **bucket_rename** - Bucket rename
 
 **AI Search:**
+
 - **ai_search_sync** - AI Search sync operations
 
 ### Additional Filters
+
 - **Bucket Name** - Filter by specific bucket
 - **Date Range** - Filter by start and end dates
 - **Job ID** - Search for a specific job by ID
 - **Minimum Errors** - Show only jobs with a minimum number of errors
 
 ### Sorting
+
 Sort the job list by:
+
 - **Date** (default) - Most recent first
 - **Total Items** - Jobs with most items first
 - **Error Count** - Jobs with most errors first
@@ -88,6 +99,7 @@ Each job is displayed as a card showing:
 - **Timestamps** - Start time and completion time
 
 ### Status Colors
+
 - 🔵 **Queued** - Blue badge
 - 🟡 **Running** - Yellow/amber badge
 - 🟢 **Completed** - Green badge
@@ -104,6 +116,7 @@ Click on any job card to open the Event Timeline modal, which shows:
 4. **Job Completed/Failed** - Final status with summary
 
 Each event includes:
+
 - Event type icon
 - Timestamp (relative and absolute)
 - User who performed the action
@@ -114,7 +127,9 @@ Each event includes:
 All operations are automatically tracked across two tables:
 
 ### Bulk Operations (with Progress Tracking)
+
 Stored in `bulk_jobs` table with detailed progress and event timeline:
+
 - **Multi-Bucket ZIP Download** - Tracks all buckets being downloaded with per-bucket progress
 - **Single-Bucket ZIP Download** - Tracks files being downloaded with progress as files are added to ZIP
 - **Bulk Uploads** - Multiple file uploads with progress tracking
@@ -122,7 +137,9 @@ Stored in `bulk_jobs` table with detailed progress and event timeline:
 - **Folder Move/Copy** - Folder operations involving multiple files
 
 ### Individual Actions (Instant Logging)
+
 Stored in `audit_log` table for quick, single-item operations:
+
 - **File Upload** - Each file upload logged with size and status
 - **File Download** - Signed URL generations logged
 - **File Delete** - Each file deletion tracked
@@ -142,11 +159,13 @@ Stored in `audit_log` table for quick, single-item operations:
 Job history requires a Cloudflare D1 database for metadata storage.
 
 1. **Create the database:**
+
    ```bash
    npx wrangler d1 create r2-manager-metadata
    ```
 
 2. **Add the binding to `wrangler.toml`:**
+
    ```toml
    [[d1_databases]]
    binding = "METADATA"
@@ -155,6 +174,7 @@ Job history requires a Cloudflare D1 database for metadata storage.
    ```
 
 3. **Run the schema migration:**
+
    ```bash
    npx wrangler d1 execute r2-manager-metadata --remote --file=worker/schema.sql
    ```
@@ -169,7 +189,9 @@ Job history requires a Cloudflare D1 database for metadata storage.
 The job history uses three tables:
 
 #### `bulk_jobs`
+
 Stores bulk job metadata with progress tracking:
+
 - `job_id` - Unique job identifier
 - `bucket_name` - Target bucket name(s)
 - `operation_type` - Type of operation
@@ -184,7 +206,9 @@ Stores bulk job metadata with progress tracking:
 - `metadata` - Additional JSON data
 
 #### `job_audit_events`
+
 Stores event timeline for bulk jobs:
+
 - `id` - Event ID
 - `job_id` - Associated job
 - `event_type` - Type of event (started, progress, error, completed, failed)
@@ -193,7 +217,9 @@ Stores event timeline for bulk jobs:
 - `details` - JSON event details
 
 #### `audit_log`
+
 Stores individual action logs (instant operations):
+
 - `id` - Unique log entry ID
 - `operation_type` - Type of operation (file_upload, file_delete, bucket_create, etc.)
 - `bucket_name` - Target bucket (nullable for cross-bucket operations)
@@ -209,6 +235,7 @@ Stores individual action logs (instant operations):
 ## API Reference
 
 ### List Jobs (Combined View)
+
 ```
 GET /api/jobs
 ```
@@ -216,6 +243,7 @@ GET /api/jobs
 Returns both bulk jobs and audit log entries in a unified format.
 
 Query parameters:
+
 - `status` - Filter by status (completed/success, failed, running, queued, cancelled)
 - `operation_type` - Filter by operation type (file_upload, bulk_download, bucket_create, etc.)
 - `bucket_name` - Filter by bucket
@@ -229,11 +257,13 @@ Query parameters:
 - `sort_order` - Sort direction (asc, desc)
 
 **Note:** When filtering by operation type, the API automatically queries the appropriate table:
+
 - Bulk operation types query `bulk_jobs`
 - Individual action types query `audit_log`
 - No filter queries both tables and merges results
 
 ### Get Job Details
+
 ```
 GET /api/jobs/:jobId
 ```
@@ -241,6 +271,7 @@ GET /api/jobs/:jobId
 Returns the full job record with all metadata.
 
 ### Get Job Events
+
 ```
 GET /api/jobs/:jobId/events
 ```
@@ -248,6 +279,7 @@ GET /api/jobs/:jobId/events
 Returns the event timeline for a specific bulk job.
 
 ### List Audit Log Entries
+
 ```
 GET /api/audit
 ```
@@ -255,6 +287,7 @@ GET /api/audit
 Query the audit log directly for individual action entries.
 
 Query parameters:
+
 - `operation_type` - Filter by operation type
 - `bucket_name` - Filter by bucket
 - `status` - Filter by status (success, failed)
@@ -267,6 +300,7 @@ Query parameters:
 - `sort_order` - Sort direction (asc, desc)
 
 ### Get Audit Summary
+
 ```
 GET /api/audit/summary
 ```
@@ -274,11 +308,13 @@ GET /api/audit/summary
 Get operation counts grouped by type.
 
 Query parameters:
+
 - `start_date` - Filter by start date (ISO format)
 - `end_date` - Filter by end date (ISO format)
 - `bucket_name` - Filter by bucket
 
 Response includes:
+
 - `operation_type` - Type of operation
 - `count` - Total operations
 - `success_count` - Successful operations
@@ -295,6 +331,7 @@ Response includes:
 ### Missing Events
 
 Events are logged asynchronously. If events are missing:
+
 1. Check for errors in the worker logs
 2. Verify the database is accessible
 3. Ensure the job completed (events are logged at completion)
@@ -302,6 +339,7 @@ Events are logged asynchronously. If events are missing:
 ### Database Errors
 
 If you see D1 errors:
+
 ```bash
 # Check database status
 npx wrangler d1 info r2-manager-metadata
@@ -323,4 +361,3 @@ npx wrangler d1 execute r2-manager-metadata --remote --file=worker/schema.sql
 - [API Reference](API-Reference)
 - [Configuration Reference](Configuration-Reference)
 - [Troubleshooting](Troubleshooting)
-

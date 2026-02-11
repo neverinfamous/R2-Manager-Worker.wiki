@@ -81,13 +81,13 @@ The **"History"** tab shows completed, failed, and aborted migrations.
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| `POST` | `/api/s3-import/jobs` | Create a new migration job |
-| `GET` | `/api/s3-import/jobs` | List all migration jobs |
-| `GET` | `/api/s3-import/jobs/:jobId` | Get job status and details |
-| `POST` | `/api/s3-import/jobs/:jobId/abort` | Abort a running job |
-| `GET` | `/api/s3-import/dashboard-url` | Get Cloudflare Dashboard URL |
+| Method | Endpoint                           | Description                  |
+| ------ | ---------------------------------- | ---------------------------- |
+| `POST` | `/api/s3-import/jobs`              | Create a new migration job   |
+| `GET`  | `/api/s3-import/jobs`              | List all migration jobs      |
+| `GET`  | `/api/s3-import/jobs/:jobId`       | Get job status and details   |
+| `POST` | `/api/s3-import/jobs/:jobId/abort` | Abort a running job          |
+| `GET`  | `/api/s3-import/dashboard-url`     | Get Cloudflare Dashboard URL |
 
 ### Create Job Request Body
 
@@ -117,20 +117,24 @@ The **"History"** tab shows completed, failed, and aborted migrations.
 ## Troubleshooting
 
 ### Migration job creation fails
+
 - Verify credentials have proper permissions
 - Check the source bucket name and region
 - Use the **"Open Dashboard"** button to create jobs via Cloudflare Dashboard
 
 ### Objects are skipped
+
 - Files larger than 1 TB are automatically skipped
 - Check source bucket permissions for specific files
 
 ### Connection errors
+
 - Verify network connectivity to source storage
 - For S3-compatible providers, ensure the endpoint URL is correct
 
 ---
 
 **📖 See also:**
+
 - [Cloudflare Super Slurper Documentation](https://developers.cloudflare.com/r2/reference/data-migration/)
 - [AWS IAM Best Practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)

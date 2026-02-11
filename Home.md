@@ -5,13 +5,16 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 ## 📖 Documentation Pages
 
 ### Getting Started
+
 - **[Installation & Setup](Installation-&-Setup)** - Complete guide to deploying your own instance
 - **[Quick Start Guide](Quick-Start-Guide)** - Get up and running in minutes
 - **[Configuration Reference](Configuration-Reference)** - Environment variables, secrets, Wrangler configuration, and hiding buckets
 
 ### Core Features
+
 - **[Bucket Management](Bucket-Management)** - Create, rename, delete R2 buckets, and bulk delete multiple buckets
 - **[Object Lifecycles](Object-Lifecycles)** - Automate expiration and transition to Infrequent Access storage ✨ NEW
+- **[Local Uploads](Local-Uploads)** - Enable per-bucket local uploads for faster upload performance ✨ NEW
 - **[Job History](Job-History)** - Track bulk operations with complete audit trail and event timeline ✨ NEW
 - **[Webhooks](Webhooks)** - Configure HTTP notifications for events with HMAC security ✨ NEW
 - **[AI Search](AI-Search)** - Connect buckets to Cloudflare AI Search for semantic search and RAG ✨ NEW
@@ -22,18 +25,22 @@ Welcome to the comprehensive documentation for **R2-Manager-Worker**, a modern w
 - **[Advanced Filtering](Advanced-Filtering)** - Filter by extension, size, and date with presets
 
 ### User Interface
+
 - **Light/Dark Mode** - Auto-detects system preference with manual toggle (System → Light → Dark)
 
 ### Development
+
 - **[Development Guide](Development-Guide)** - Local development setup and workflow
 - **[API Reference](API-Reference)** - Complete API endpoint documentation
 - **[Architecture Overview](Architecture-Overview)** - Technical stack and file organization
 
 ### Security & Authentication
+
 - **[Authentication & Security](Authentication-&-Security)** - Cloudflare Access Zero Trust implementation
 - **[JWT Validation](JWT-Validation)** - How JWT authentication works
 
 ### Support
+
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 - **[FAQ](FAQ)** - Frequently asked questions
 - **[Changelog](Changelog)** - Release history and version updates ⭐ NEW

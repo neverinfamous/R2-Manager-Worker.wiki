@@ -52,10 +52,10 @@ R2-Manager-Worker supports:
 
 Application supports up to 500MB per file, but Cloudflare enforces plan-based limits:
 
-| Plan | Limit |
-|------|-------|
-| Free/Pro | 100MB |
-| Business | 200MB |
+| Plan       | Limit |
+| ---------- | ----- |
+| Free/Pro   | 100MB |
+| Business   | 200MB |
 | Enterprise | 500MB |
 
 **Note:** Upgrade your Cloudflare plan to increase limits.
@@ -79,6 +79,7 @@ curl -X POST https://YOUR_DOMAIN/api/files/my-bucket/upload \
 ```
 
 For chunked uploads:
+
 ```bash
 curl -X POST https://YOUR_DOMAIN/api/files/my-bucket/upload \
   -H "X-File-Name: large-file.zip" \
@@ -107,6 +108,7 @@ curl -X POST https://YOUR_DOMAIN/api/files/my-bucket/upload \
 ### Download Speeds
 
 Downloads use Cloudflare's edge network:
+
 - Global CDN for fast delivery
 - Automatic caching
 - Optimized routing
@@ -114,12 +116,14 @@ Downloads use Cloudflare's edge network:
 ### Via API
 
 **Single File:**
+
 ```bash
 curl https://YOUR_DOMAIN/api/files/my-bucket/download/myfile.pdf \
   -o myfile.pdf
 ```
 
 **ZIP Archive:**
+
 ```bash
 curl -X POST https://YOUR_DOMAIN/api/files/my-bucket/download-zip \
   -H "Content-Type: application/json" \
@@ -146,11 +150,13 @@ curl -X POST https://YOUR_DOMAIN/api/files/my-bucket/download-zip \
 ### How Signed URLs Work
 
 Signed URLs include:
+
 - HMAC-SHA256 signature for validation
 - Timestamp for uniqueness
 - File path in signature
 
 **Features:**
+
 - ✅ Anyone can download with the link (no login required)
 - ✅ Links remain valid indefinitely
 - ✅ Signature prevents tampering
@@ -170,6 +176,7 @@ curl https://YOUR_DOMAIN/api/files/my-bucket/signed-url/myfile.pdf
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -217,6 +224,7 @@ curl -X PATCH https://YOUR_DOMAIN/api/files/my-bucket/old-name.pdf/rename \
 ```
 
 **Important Notes:**
+
 - Rename preserves the file's directory path
 - Original file is deleted after successful rename
 - Cannot rename to a name that already exists in the same location
@@ -249,18 +257,21 @@ Files are removed from source location after successful move.
 ### Examples
 
 **Move to different bucket's root:**
+
 - Source: `bucket-a/report.pdf`
 - Destination bucket: `bucket-b`
-- Destination path: *(empty)*
+- Destination path: _(empty)_
 - Result: `bucket-b/report.pdf`
 
 **Move to folder in different bucket:**
+
 - Source: `bucket-a/report.pdf`
 - Destination bucket: `bucket-b`
 - Destination path: `archives/2024`
 - Result: `bucket-b/archives/2024/report.pdf`
 
 **Move to folder in same bucket:**
+
 - Source: `my-bucket/temp/document.pdf`
 - Destination bucket: `my-bucket`
 - Destination path: `processed`
@@ -269,6 +280,7 @@ Files are removed from source location after successful move.
 ### Via API
 
 **Move to different bucket:**
+
 ```bash
 curl -X POST https://YOUR_DOMAIN/api/files/source-bucket/myfile.pdf/move \
   -H "Content-Type: application/json" \
@@ -276,6 +288,7 @@ curl -X POST https://YOUR_DOMAIN/api/files/source-bucket/myfile.pdf/move \
 ```
 
 **Move to folder in different bucket:**
+
 ```bash
 curl -X POST https://YOUR_DOMAIN/api/files/source-bucket/myfile.pdf/move \
   -H "Content-Type: application/json" \
@@ -286,6 +299,7 @@ curl -X POST https://YOUR_DOMAIN/api/files/source-bucket/myfile.pdf/move \
 ```
 
 **Move to folder in same bucket:**
+
 ```bash
 curl -X POST https://YOUR_DOMAIN/api/files/my-bucket/temp/file.pdf/move \
   -H "Content-Type: application/json" \
@@ -320,26 +334,30 @@ Original file remains in source location.
 ### Examples
 
 **Copy to different bucket's root:**
+
 - Source: `bucket-a/data.csv`
 - Destination bucket: `bucket-b`
-- Destination path: *(empty)*
-- Result: `bucket-b/data.csv` *(original remains)*
+- Destination path: _(empty)_
+- Result: `bucket-b/data.csv` _(original remains)_
 
 **Copy to folder in different bucket:**
+
 - Source: `bucket-a/data.csv`
 - Destination bucket: `bucket-b`
 - Destination path: `backups/monthly`
-- Result: `bucket-b/backups/monthly/data.csv` *(original remains)*
+- Result: `bucket-b/backups/monthly/data.csv` _(original remains)_
 
 **Copy to folder in same bucket (create duplicate):**
+
 - Source: `my-bucket/invoice.pdf`
 - Destination bucket: `my-bucket`
 - Destination path: `archive/2024`
-- Result: `my-bucket/archive/2024/invoice.pdf` *(original remains at `my-bucket/invoice.pdf`)*
+- Result: `my-bucket/archive/2024/invoice.pdf` _(original remains at `my-bucket/invoice.pdf`)_
 
 ### Via API
 
 **Copy to different bucket:**
+
 ```bash
 curl -X POST https://YOUR_DOMAIN/api/files/source-bucket/myfile.pdf/copy \
   -H "Content-Type: application/json" \
@@ -347,6 +365,7 @@ curl -X POST https://YOUR_DOMAIN/api/files/source-bucket/myfile.pdf/copy \
 ```
 
 **Copy to folder in different bucket:**
+
 ```bash
 curl -X POST https://YOUR_DOMAIN/api/files/source-bucket/myfile.pdf/copy \
   -H "Content-Type: application/json" \
@@ -357,6 +376,7 @@ curl -X POST https://YOUR_DOMAIN/api/files/source-bucket/myfile.pdf/copy \
 ```
 
 **Copy to folder in same bucket:**
+
 ```bash
 curl -X POST https://YOUR_DOMAIN/api/files/my-bucket/report.pdf/copy \
   -H "Content-Type: application/json" \
@@ -377,6 +397,7 @@ curl -X POST https://YOUR_DOMAIN/api/files/my-bucket/report.pdf/copy \
 3. Confirm deletion
 
 **Via API:**
+
 ```bash
 curl -X DELETE https://YOUR_DOMAIN/api/files/my-bucket/delete/myfile.pdf
 ```
@@ -390,6 +411,7 @@ curl -X DELETE https://YOUR_DOMAIN/api/files/my-bucket/delete/myfile.pdf
 3. Confirm deletion
 
 **Via API:**
+
 ```bash
 # Delete files individually using the DELETE endpoint
 curl -X DELETE https://YOUR_DOMAIN/api/files/my-bucket/delete/file1.pdf
@@ -399,6 +421,7 @@ curl -X DELETE https://YOUR_DOMAIN/api/files/my-bucket/delete/file2.jpg
 ### Bulk Deletion
 
 For large-scale deletions:
+
 - Select all files: Click header checkbox
 - Click **Delete Selected**
 - Confirm deletion of all files
@@ -410,6 +433,7 @@ For large-scale deletions:
 ### Sort Options
 
 Click the sort dropdown in the toolbar to choose:
+
 - **By Name** - Alphabetically A-Z or Z-A
 - **By Size** - Largest to smallest or smallest to largest
 - **By Type** - Group by file extension
@@ -420,6 +444,7 @@ Click the sort dropdown in the toolbar to choose:
 **NEW in v1.3.0:** Advanced client-side filtering to quickly find files in large buckets.
 
 **Filter Bar Location:**
+
 - Positioned above the file action buttons
 - Always visible for easy access
 - Works in both grid and list views
@@ -443,11 +468,13 @@ Click the sort dropdown in the toolbar to choose:
    - Reset type filter to "All" to show everything
 
 **Match Counter:**
+
 - Shows filtered results count (e.g., "23 of 156")
 - Only appears when filter is active
 - Updates in real-time as you type
 
 **Features:**
+
 - ✅ Real-time filtering - Results update instantly
 - ✅ Case-insensitive - Matches regardless of capitalization
 - ✅ Works with selections - Selected files remain selected
@@ -456,15 +483,16 @@ Click the sort dropdown in the toolbar to choose:
 
 **Examples:**
 
-| Filter Text | Type Filter | Results |
-|-------------|-------------|---------|
-| report | All | All files and folders with "report" in name |
-| .pdf | Files Only | All PDF files |
-| backup | Folders Only | All folders with "backup" in name |
-| 2024 | All | Files and folders from 2024 |
-| invoice | Files Only | Files named "invoice-jan.pdf", "annual-invoice.xlsx", etc. |
+| Filter Text | Type Filter  | Results                                                    |
+| ----------- | ------------ | ---------------------------------------------------------- |
+| report      | All          | All files and folders with "report" in name                |
+| .pdf        | Files Only   | All PDF files                                              |
+| backup      | Folders Only | All folders with "backup" in name                          |
+| 2024        | All          | Files and folders from 2024                                |
+| invoice     | Files Only   | Files named "invoice-jan.pdf", "annual-invoice.xlsx", etc. |
 
 **Use Cases:**
+
 - Quickly locate specific files in buckets with hundreds of items
 - Find all files of a certain type (e.g., all PDFs)
 - Locate folders for organization
@@ -474,6 +502,7 @@ Click the sort dropdown in the toolbar to choose:
 ### Pagination
 
 Large buckets load efficiently:
+
 - Up to 1000 items loaded per request
 - Infinite scroll for seamless browsing
 - Filter applies to all loaded items
@@ -483,6 +512,7 @@ Large buckets load efficiently:
 ### View File Info
 
 Click a file to see:
+
 - File name
 - File size (human-readable)
 - Upload date/time
@@ -504,6 +534,7 @@ Click a file to see:
 - Better for browsing
 
 **Switch to Grid:**
+
 - Click **Grid** icon in toolbar
 
 ### List View
@@ -513,6 +544,7 @@ Click a file to see:
 - Better for large buckets
 
 **Switch to List:**
+
 - Click **List** icon in toolbar
 
 ## Best Practices
@@ -520,11 +552,13 @@ Click a file to see:
 ### Organizing Files
 
 ✅ **DO:**
+
 - Use folder structure with prefixes: `projects/2024/file.pdf`
 - Group related files: `images/`, `documents/`, `videos/`
 - Use descriptive names: `report-2024-q1.pdf`
 
 ❌ **DON'T:**
+
 - Upload all files to root: `file1.pdf`, `file2.pdf`
 - Use unclear names: `doc.pdf`, `IMG001.jpg`
 - Mix different file types randomly
@@ -532,11 +566,13 @@ Click a file to see:
 ### Sharing Best Practices
 
 ✅ **DO:**
+
 - Use signed URLs for secure sharing
 - Set expiration reminders for temporary shares
 - Document what each shared URL provides
 
 ❌ **DON'T:**
+
 - Share bucket credentials
 - Share direct API URLs with sensitive data
 - Leave old signed URLs active indefinitely
@@ -544,11 +580,13 @@ Click a file to see:
 ### Upload Best Practices
 
 ✅ **DO:**
+
 - Check file size before uploading
 - Upload during off-peak hours for large files
 - Verify file integrity after upload
 
 ❌ **DON'T:**
+
 - Interrupt uploads without reason
 - Upload files larger than plan allows
 - Upload sensitive unencrypted data
@@ -560,6 +598,7 @@ Click a file to see:
 **Problem:** Upload stops or fails
 
 **Solutions:**
+
 1. Check file size against plan limits
 2. Verify internet connection
 3. Try smaller files first
@@ -571,6 +610,7 @@ Click a file to see:
 **Problem:** Download speed is slow
 
 **Solutions:**
+
 1. Try downloading during off-peak hours
 2. Check your internet connection
 3. Try downloading smaller files
@@ -581,6 +621,7 @@ Click a file to see:
 **Problem:** File uploaded but not visible
 
 **Solutions:**
+
 1. Refresh the page
 2. Clear browser cache
 3. Check if file was uploaded to correct bucket
@@ -592,6 +633,7 @@ Click a file to see:
 **Problem:** Cannot move or copy file
 
 **Solutions:**
+
 1. Verify destination bucket exists
 2. Check you have write permissions
 3. Try copying to same bucket first
@@ -614,6 +656,7 @@ Complete endpoint documentation available in [API Reference](API-Reference#file-
 ---
 
 **Next Steps:**
+
 - Learn about [Signed URLs & Sharing](Signed-URLs-&-Sharing)
 - Explore the [API Reference](API-Reference)
 - Check [Troubleshooting](Troubleshooting) for common issues

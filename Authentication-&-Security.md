@@ -62,6 +62,7 @@ The application implements a **Zero Trust security model** where:
 The `cf-access-jwt-assertion` token is a standard JWT with three parts:
 
 ### Header
+
 ```json
 {
   "alg": "RS256",
@@ -71,6 +72,7 @@ The `cf-access-jwt-assertion` token is a standard JWT with three parts:
 ```
 
 ### Payload
+
 ```json
 {
   "aud": ["your-application-aud-tag"],
@@ -87,7 +89,9 @@ The `cf-access-jwt-assertion` token is a standard JWT with three parts:
 ```
 
 ### Signature
+
 Signed with Cloudflare's private key, validated using public keys from:
+
 ```
 https://yourteam.cloudflareaccess.com/cdn-cgi/access/certs
 ```
@@ -97,16 +101,19 @@ https://yourteam.cloudflareaccess.com/cdn-cgi/access/certs
 The Worker validates JWT tokens using the `jose` library:
 
 ```typescript
-import { jwtVerify, createRemoteJWKSet } from 'jose';
+import { jwtVerify, createRemoteJWKSet } from "jose";
 
-async function validateAccessJWT(request: Request, env: Env): Promise<string | null> {
+async function validateAccessJWT(
+  request: Request,
+  env: Env,
+): Promise<string | null> {
   // 1. Extract token from header
-  const token = request.headers.get('cf-access-jwt-assertion');
+  const token = request.headers.get("cf-access-jwt-assertion");
   if (!token) return null;
 
   // 2. Create JWK Set from Cloudflare's public keys
   const JWKS = createRemoteJWKSet(
-    new URL(`${env.TEAM_DOMAIN}/cdn-cgi/access/certs`)
+    new URL(`${env.TEAM_DOMAIN}/cdn-cgi/access/certs`),
   );
 
   // 3. Verify token signature and claims
@@ -172,7 +179,7 @@ function generateSignature(path: string, env: Env): string {
   const data = encoder.encode(path + env.URL_SIGNING_KEY);
   const hashArray = new Uint8Array(data);
   const reducedHash = Array.from(hashArray).reduce((a, b) => a ^ b, 0);
-  return reducedHash.toString(16).padStart(2, '0');
+  return reducedHash.toString(16).padStart(2, "0");
 }
 ```
 
@@ -193,11 +200,13 @@ function generateSignature(path: string, env: Env): string {
 API endpoints are protected by intelligent rate limiting to prevent abuse and ensure fair resource allocation.
 
 **Tiered Rate Limits:**
+
 - **READ Operations** (GET): 100 requests per 60 seconds
 - **WRITE Operations** (POST/PATCH): 30 requests per 60 seconds
 - **DELETE Operations**: 10 requests per 60 seconds
 
 **Key Benefits:**
+
 - **Abuse Prevention** - Protects against brute force attacks and API abuse
 - **Fair Resource Sharing** - Ensures no single user can monopolize system resources
 - **DDoS Mitigation** - Automatic throttling of excessive requests
@@ -205,6 +214,7 @@ API endpoints are protected by intelligent rate limiting to prevent abuse and en
 - **Automatic Logging** - All violations logged for security monitoring
 
 **How It Works:**
+
 1. Rate limits are enforced after JWT validation
 2. Each user (identified by email) has independent rate limit counters
 3. Limits are applied per Cloudflare location for optimal performance
@@ -212,6 +222,7 @@ API endpoints are protected by intelligent rate limiting to prevent abuse and en
 5. Violations are logged with timestamp, user email, and endpoint details
 
 **Response on Rate Limit Exceeded:**
+
 ```json
 {
   "error": "Rate limit exceeded",
@@ -236,14 +247,17 @@ Rate limits are configurable via `wrangler.toml` and require Wrangler 4.36.0+. S
 Cloudflare Access supports multiple policy types:
 
 **Allow Policies:**
+
 - Grant access to specific users, groups, or identity providers
 - Example: Allow all users from GitHub organization "your-org"
 
 **Deny Policies:**
+
 - Block access for specific users or groups
 - Example: Deny access to specific email addresses
 
 **Bypass Policies:**
+
 - Skip authentication for specific paths
 - Example: Allow public access to `/site.webmanifest`, `/favicon.ico`
 
@@ -276,23 +290,20 @@ Add email validation in the Worker code:
 
 ```typescript
 // In worker/index.ts
-const ALLOWED_USERS = [
-  'admin@example.com',
-  'user@example.com'
-];
+const ALLOWED_USERS = ["admin@example.com", "user@example.com"];
 
 async function handleApiRequest(request: Request, env: Env): Promise<Response> {
   const userEmail = await validateAccessJWT(request, env);
-  
+
   if (!userEmail) {
-    return new Response('Unauthorized', { status: 401 });
+    return new Response("Unauthorized", { status: 401 });
   }
-  
+
   // Additional authorization check
   if (!ALLOWED_USERS.includes(userEmail)) {
-    return new Response('Forbidden', { status: 403 });
+    return new Response("Forbidden", { status: 403 });
   }
-  
+
   // Continue with request handling...
 }
 ```
@@ -300,6 +311,7 @@ async function handleApiRequest(request: Request, env: Env): Promise<Response> {
 ### Per-Bucket Access Control (Future)
 
 Future enhancements planned for access control:
+
 - Per-bucket ownership tracking
 - Role-based access control (RBAC)
 - User-specific bucket views
@@ -315,6 +327,7 @@ During local development, JWT validation and rate limiting are **disabled** to s
 - Production JWT validation is not enforced
 
 **To test with authentication:**
+
 1. Deploy to production, or
 2. Set `VITE_WORKER_API` to your deployed Worker URL
 
@@ -340,6 +353,7 @@ curl -H "Cookie: cf-access-jwt-assertion=YOUR_JWT_TOKEN" \
 ```
 
 Replace:
+
 - `YOUR_JWT_TOKEN` with the token from your browser
 - `YOUR_DOMAIN` with your Worker's domain
 
@@ -348,14 +362,15 @@ Replace:
 Enable debug logging in `worker/index.ts`:
 
 ```typescript
-console.log('JWT Validation:', {
-  token: token ? 'Present' : 'Missing',
+console.log("JWT Validation:", {
+  token: token ? "Present" : "Missing",
   issuer: env.TEAM_DOMAIN,
-  audience: env.POLICY_AUD
+  audience: env.POLICY_AUD,
 });
 ```
 
 View logs with:
+
 ```bash
 npx wrangler tail
 ```
@@ -391,4 +406,3 @@ npx wrangler tail
 ---
 
 **Questions?** Check the [Troubleshooting](Troubleshooting) page or [open an issue](https://github.com/neverinfamous/R2-Manager-Worker/issues) on GitHub.
-

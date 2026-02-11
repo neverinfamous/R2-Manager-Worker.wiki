@@ -7,6 +7,7 @@ Complete guide for local development and contributing to R2-Manager-Worker.
 ### Prerequisites
 
 Ensure you have installed:
+
 - [Node.js](https://nodejs.org/) 20+ and npm
 - [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/install-and-update/)
 - Git
@@ -28,6 +29,7 @@ cp .env.example .env
 ```
 
 Edit `.env`:
+
 ```
 VITE_WORKER_API=http://localhost:8787
 ```
@@ -37,18 +39,22 @@ VITE_WORKER_API=http://localhost:8787
 You need two terminal windows running simultaneously:
 
 **Terminal 1: Vite Dev Server (Frontend)**
+
 ```bash
 npm run dev
 ```
+
 - Frontend available at: `http://localhost:5173`
 - Hot module replacement (HMR) enabled
 - React Fast Refresh for instant updates
 - Watches `src/` directory for changes
 
 **Terminal 2: Wrangler Worker (Backend)**
+
 ```bash
 npx wrangler dev --config wrangler.dev.toml --local
 ```
+
 - Worker API available at: `http://localhost:8787`
 - Automatic reload on `worker/` code changes
 - Uses local bindings with mock data (no remote resources)
@@ -67,6 +73,7 @@ npx wrangler dev --config wrangler.dev.toml --local
 ### Mock Operations in Local Development
 
 The following operations return simulated success responses for UI testing:
+
 - ✅ **List buckets** - Returns `dev-bucket`
 - ✅ **Create bucket** - Simulates success
 - ✅ **Rename bucket** - Simulates success
@@ -79,6 +86,7 @@ The following operations return simulated success responses for UI testing:
 ### Troubleshooting Development Servers
 
 **Port already in use:**
+
 ```powershell
 # Windows PowerShell: Kill processes on specific ports
 $port5173 = Get-NetTCPConnection -LocalPort 5173 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique
@@ -88,17 +96,20 @@ foreach ($p in $port8787) { taskkill /F /PID $p }
 ```
 
 **Check if servers are running:**
+
 ```powershell
 # Windows PowerShell
 Get-NetTCPConnection -LocalPort 5173,8787 -ErrorAction SilentlyContinue | Select-Object LocalPort, State
 ```
 
 **Wrangler won't start:**
+
 - Make sure you're using `wrangler.dev.toml` config
 - Check for TypeScript errors in `worker/index.ts`
 - Try deleting `.wrangler/` directory and restarting
 
 **Vite won't start:**
+
 - Check for port conflicts
 - Delete `node_modules/.vite/` cache
 - Restart with `npm run dev`
@@ -118,6 +129,7 @@ The local development setup uses two separate servers:
    - Handles API requests from frontend
 
 **CORS and Authentication Flow:**
+
 - Frontend sends requests to `http://localhost:8787/api/*`
 - Worker detects localhost origin and skips JWT validation
 - Worker sets CORS headers to allow `http://localhost:5173` with credentials
@@ -192,21 +204,25 @@ R2-Manager-Worker/
 ### Frontend Development
 
 **Start dev server:**
+
 ```bash
 npm run dev
 ```
 
 **Build for production:**
+
 ```bash
 npm run build
 ```
 
 **Preview production build:**
+
 ```bash
 npm run preview
 ```
 
 **Run linter:**
+
 ```bash
 npm run lint
 ```
@@ -214,16 +230,19 @@ npm run lint
 ### Backend Development
 
 **Start local Worker:**
+
 ```bash
 npx wrangler dev
 ```
 
 **Start with remote bindings:**
+
 ```bash
 npx wrangler dev --remote
 ```
 
 **View Worker logs:**
+
 ```bash
 npx wrangler tail
 ```
@@ -231,6 +250,7 @@ npx wrangler tail
 ### Deployment
 
 **Deploy to Cloudflare:**
+
 ```bash
 npm run build && npx wrangler deploy
 ```
@@ -246,6 +266,7 @@ The project uses ES modules throughout:
 ```
 
 **Important:**
+
 - All files use ES6 `import/export` syntax
 - No CommonJS `require()` statements
 - Ensures compatibility with Vite 7+
@@ -256,6 +277,7 @@ The project uses ES modules throughout:
 ### Making Changes
 
 1. **Create a feature branch:**
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -265,28 +287,33 @@ The project uses ES modules throughout:
 3. **Test locally** with both dev servers running
 
 4. **Run linter:**
+
    ```bash
    npm run lint
    ```
 
 5. **Build for production:**
+
    ```bash
    npm run build
    ```
 
 6. **Test production build:**
+
    ```bash
    npm run preview
    npx wrangler dev --remote
    ```
 
 7. **Commit changes:**
+
    ```bash
    git add .
    git commit -m "Description of changes"
    ```
 
 8. **Push to GitHub:**
+
    ```bash
    git push origin feature/your-feature-name
    ```
@@ -298,23 +325,27 @@ The project uses ES modules throughout:
 Follow these conventions:
 
 **TypeScript:**
+
 - Use TypeScript strict mode
 - Define interfaces for all API responses
 - Use explicit return types for functions
 - Prefer `const` over `let`
 
 **React:**
+
 - Functional components only (no class components)
 - Use hooks for state and side effects
 - Keep components small and focused
 - Extract reusable logic into custom hooks
 
 **CSS:**
+
 - Use BEM naming convention
 - Mobile-first responsive design
 - Avoid inline styles when possible
 
 **Comments:**
+
 - Use JSDoc comments for functions
 - Explain complex logic
 - Don't comment obvious code
@@ -324,11 +355,13 @@ Follow these conventions:
 To test with Cloudflare Access:
 
 **Option 1: Deploy and Test**
+
 1. Deploy to production: `npx wrangler deploy`
 2. Test on your deployed domain
 3. JWT validation works in production
 
 **Option 2: Use Remote Worker**
+
 1. Set `.env` to point to deployed Worker:
    ```
    VITE_WORKER_API=https://your-worker.workers.dev
@@ -341,6 +374,7 @@ To test with Cloudflare Access:
 ### Frontend Debugging
 
 **Browser DevTools:**
+
 - Open DevTools (F12)
 - **Console tab** - View logs and errors
 - **Network tab** - Inspect API requests
@@ -351,16 +385,17 @@ To test with Cloudflare Access:
 
 ```typescript
 // In src/services/api.ts
-console.log('API Request:', {
+console.log("API Request:", {
   method,
   url,
-  body
+  body,
 });
 ```
 
 ### Worker Debugging
 
 **View real-time logs:**
+
 ```bash
 npx wrangler tail
 ```
@@ -369,14 +404,15 @@ npx wrangler tail
 
 ```typescript
 // In worker/index.ts
-console.log('[Debug]', {
+console.log("[Debug]", {
   path: url.pathname,
   method: request.method,
-  headers: Object.fromEntries(request.headers)
+  headers: Object.fromEntries(request.headers),
 });
 ```
 
 **View logs in dashboard:**
+
 1. Go to **Workers & Pages** → Select your Worker
 2. Click **Logs** tab
 3. See real-time console output
@@ -384,6 +420,7 @@ console.log('[Debug]', {
 ### Common Issues
 
 **Port already in use:**
+
 ```bash
 # Find and kill process using port 5173 or 8787
 npx kill-port 5173
@@ -391,6 +428,7 @@ npx kill-port 8787
 ```
 
 **Module not found:**
+
 ```bash
 # Clear node_modules and reinstall
 rm -rf node_modules package-lock.json
@@ -398,6 +436,7 @@ npm install
 ```
 
 **Wrangler authentication:**
+
 ```bash
 # Re-authenticate with Cloudflare
 npx wrangler login
@@ -416,13 +455,13 @@ npx wrangler login
 1. **Add route handler in `worker/index.ts`:**
 
 ```typescript
-if (url.pathname.startsWith('/api/your-endpoint')) {
+if (url.pathname.startsWith("/api/your-endpoint")) {
   // Handle request
   return new Response(JSON.stringify({ success: true }), {
     headers: {
-      'Content-Type': 'application/json',
-      ...corsHeaders
-    }
+      "Content-Type": "application/json",
+      ...corsHeaders,
+    },
   });
 }
 ```
@@ -432,7 +471,7 @@ if (url.pathname.startsWith('/api/your-endpoint')) {
 ```typescript
 export async function yourNewEndpoint(param: string): Promise<Response> {
   return apiRequest(`/your-endpoint/${param}`, {
-    method: 'GET'
+    method: "GET",
   });
 }
 ```
@@ -440,9 +479,9 @@ export async function yourNewEndpoint(param: string): Promise<Response> {
 3. **Use in component:**
 
 ```typescript
-import { yourNewEndpoint } from './services/api';
+import { yourNewEndpoint } from "./services/api";
 
-const data = await yourNewEndpoint('value');
+const data = await yourNewEndpoint("value");
 ```
 
 ### Adding a New UI Component
@@ -513,6 +552,7 @@ function App() {
 ### Code Review
 
 PRs will be reviewed for:
+
 - Code quality and style
 - TypeScript type safety
 - Security implications
@@ -526,6 +566,7 @@ R2 Bucket Manager includes a comprehensive theme system with light/dark mode sup
 ### Architecture Overview
 
 **Components:**
+
 - `ThemeContext.tsx` - React Context for theme state management
 - `useTheme.ts` - Custom hook for accessing theme context
 - `ThemeToggle.tsx` - UI component for theme switching
@@ -535,6 +576,7 @@ R2 Bucket Manager includes a comprehensive theme system with light/dark mode sup
 ### Theme Implementation
 
 **How It Works:**
+
 1. `ThemeProvider` wraps the entire application in `main.tsx`
 2. Theme preference is stored in `localStorage` (key: `r2-manager-theme`)
 3. System preference is detected via `prefers-color-scheme` media query
@@ -542,26 +584,24 @@ R2 Bucket Manager includes a comprehensive theme system with light/dark mode sup
 5. All colors reference CSS custom properties (`var(--color-name)`)
 
 **Theme Modes:**
+
 - `system` - Follows OS/browser preference (default)
 - `light` - Force light mode
 - `dark` - Force dark mode
 
 **Color Variables:**
+
 ```css
 /* Light Theme */
---bg-primary: #ffffff
---text-primary: #111827
---accent-blue: #2563eb
-
-/* Dark Theme */
---bg-primary: #111827
---text-primary: rgba(255, 255, 255, 0.87)
---accent-blue: #2563eb
+--bg-primary: #ffffff --text-primary: #111827 --accent-blue: #2563eb
+  /* Dark Theme */ --bg-primary: #111827
+  --text-primary: rgba(255, 255, 255, 0.87) --accent-blue: #2563eb;
 ```
 
 ### Adding New Colors
 
 1. **Define in `themes.css`:**
+
 ```css
 :root[data-theme="light"] {
   --my-color: #hexcode;
@@ -573,6 +613,7 @@ R2 Bucket Manager includes a comprehensive theme system with light/dark mode sup
 ```
 
 2. **Use in `app.css`:**
+
 ```css
 .my-element {
   background: var(--my-color);
@@ -582,12 +623,13 @@ R2 Bucket Manager includes a comprehensive theme system with light/dark mode sup
 ### Theme Toggle Usage
 
 **In Components:**
+
 ```typescript
-import { useTheme } from '../hooks/useTheme'
+import { useTheme } from "../hooks/useTheme";
 
 function MyComponent() {
-  const { theme, resolvedTheme, setTheme } = useTheme()
-  
+  const { theme, resolvedTheme, setTheme } = useTheme();
+
   // theme: 'light' | 'dark' | 'system'
   // resolvedTheme: 'light' | 'dark'
   // setTheme: (theme: ThemeMode) => void
@@ -595,23 +637,26 @@ function MyComponent() {
 ```
 
 **Cycle Through Themes:**
+
 ```typescript
 const cycleTheme = () => {
-  if (theme === 'system') setTheme('light')
-  else if (theme === 'light') setTheme('dark')
-  else setTheme('system')
-}
+  if (theme === "system") setTheme("light");
+  else if (theme === "light") setTheme("dark");
+  else setTheme("system");
+};
 ```
 
 ### Testing Themes
 
 **Manual Testing:**
+
 1. Click theme toggle button in header
 2. Verify smooth transition between themes
 3. Check localStorage persistence (reload page)
 4. Test system theme detection (change OS theme)
 
 **Browser DevTools:**
+
 1. Open DevTools → Application → Local Storage
 2. Check for `r2-manager-theme` key
 3. Change OS theme: DevTools → Rendering → Emulate CSS prefers-color-scheme
@@ -619,11 +664,13 @@ const cycleTheme = () => {
 ### Color Contrast Guidelines
 
 All colors meet WCAG 2.1 AA standards:
+
 - **Normal text:** 4.5:1 contrast ratio minimum
 - **Large text:** 3:1 contrast ratio minimum
 - **Interactive elements:** 3:1 contrast ratio minimum
 
 Use online tools to verify:
+
 - [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)
 - [Coolors Contrast Checker](https://coolors.co/contrast-checker)
 
@@ -679,6 +726,7 @@ if (ext === 'ext1' || ext === 'ext2' || ext === 'ext3') {
 ```
 
 **Icon Guidelines:**
+
 - Use 24x24 viewBox
 - Stroke-based design with `strokeWidth="1.5"`
 - No fill on main elements (let CSS handle color)
@@ -693,6 +741,7 @@ Add your new category to the upload instructions list:
 ```
 
 Keep entries:
+
 - Alphabetical by category name
 - Uppercase extension names
 - Specific size limits per category
@@ -717,23 +766,24 @@ Keep entries:
 
 **Category Mapping:**
 
-| Category | Size Limit | Purpose | Extensions |
-|----------|-----------|---------|------------|
-| archive | 500MB | Compressed files | 7z, gz, rar, tar, zip |
-| audio | 100MB | Audio files | aac, flac, m4a, mp3, oga, ogg, opus, wav |
-| code | 10MB | Source code | css, go, html, java, js, py, rb, rs, swift, ts, etc. |
-| config | 10MB | Config files | conf, env, ini, json, jsonc, lock, toml |
-| dataformat | 50MB | Data formats | avro, feather, ndjson |
-| devenv | 1MB | Dev environment | dockerfile, editorconfig, gitignore, nvmrc, browserslistrc |
-| document | 50MB | Docs & spreadsheets | csv, db, doc, docx, md, parquet, pdf, ppt, pptx, rtf, sqlite, txt, xls, xlsx |
-| docs | 10MB | Documentation | nfo |
-| font | 10MB | Font files | eot, otf, ttf, woff, woff2 |
-| image | 15MB | Images | avif, bmp, gif, heic, jpg, jpeg, png, psd, svg, webp |
-| video | 500MB | Videos | 3gp, 3g2, avi, flv, m4v, mkv, mov, mp4, mpeg, mpg, mpeg4, ogg, ogv, webm, wmv |
+| Category   | Size Limit | Purpose             | Extensions                                                                    |
+| ---------- | ---------- | ------------------- | ----------------------------------------------------------------------------- |
+| archive    | 500MB      | Compressed files    | 7z, gz, rar, tar, zip                                                         |
+| audio      | 100MB      | Audio files         | aac, flac, m4a, mp3, oga, ogg, opus, wav                                      |
+| code       | 10MB       | Source code         | css, go, html, java, js, py, rb, rs, swift, ts, etc.                          |
+| config     | 10MB       | Config files        | conf, env, ini, json, jsonc, lock, toml                                       |
+| dataformat | 50MB       | Data formats        | avro, feather, ndjson                                                         |
+| devenv     | 1MB        | Dev environment     | dockerfile, editorconfig, gitignore, nvmrc, browserslistrc                    |
+| document   | 50MB       | Docs & spreadsheets | csv, db, doc, docx, md, parquet, pdf, ppt, pptx, rtf, sqlite, txt, xls, xlsx  |
+| docs       | 10MB       | Documentation       | nfo                                                                           |
+| font       | 10MB       | Font files          | eot, otf, ttf, woff, woff2                                                    |
+| image      | 15MB       | Images              | avif, bmp, gif, heic, jpg, jpeg, png, psd, svg, webp                          |
+| video      | 500MB      | Videos              | 3gp, 3g2, avi, flv, m4v, mkv, mov, mp4, mpeg, mpg, mpeg4, ogg, ogv, webm, wmv |
 
 ### Security Considerations
 
 **Never add** these unsafe file types:
+
 - `.exe`, `.dll`, `.bat`, `.cmd` - Windows executables
 - `.sh`, `.bash`, `.zsh` - Shell scripts
 - `.ps1` - PowerShell scripts
@@ -764,4 +814,3 @@ These can bypass Cloudflare Access or pose security risks.
 ---
 
 **Questions?** Check the [Troubleshooting](Troubleshooting) page or [open an issue](https://github.com/neverinfamous/R2-Manager-Worker/issues) on GitHub.
-

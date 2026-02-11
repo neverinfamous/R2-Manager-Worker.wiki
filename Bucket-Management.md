@@ -21,6 +21,7 @@ Bucket management is the core functionality of R2-Manager-Worker. You can:
 3. Click **Create**
 
 **Bucket Naming Rules:**
+
 - Only lowercase letters (a-z), numbers (0-9), and hyphens (-)
 - Cannot begin or end with a hyphen
 - Must be 3-63 characters long
@@ -44,6 +45,7 @@ curl -X POST https://YOUR_DOMAIN/api/buckets \
 ### Via Web UI
 
 Buckets automatically appear in the dashboard with:
+
 - Bucket name
 - Creation date
 - Total storage size
@@ -56,6 +58,7 @@ curl https://YOUR_DOMAIN/api/buckets
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -88,6 +91,7 @@ Since R2 doesn't support native bucket renaming, the process:
 3. Deletes the old bucket
 
 **Important Notes:**
+
 - Large buckets can take several minutes
 - File metadata is preserved
 - All files keep the same names
@@ -115,11 +119,13 @@ curl -X PATCH https://YOUR_DOMAIN/api/buckets/old-name \
 #### Via API
 
 **Delete empty bucket:**
+
 ```bash
 curl -X DELETE https://YOUR_DOMAIN/api/buckets/my-bucket
 ```
 
 **Delete bucket and all contents:**
+
 ```bash
 curl -X DELETE https://YOUR_DOMAIN/api/buckets/my-bucket?force=true
 ```
@@ -133,7 +139,6 @@ Delete multiple buckets at once from the main bucket list page.
 1. **Select Buckets** - Click the checkbox in the top-left corner of each bucket card
    - Selected buckets are highlighted with a blue border and background
    - Checkbox appears on hover or when any bucket is selected
-   
 2. **Review Selection** - The bulk action toolbar appears showing:
    - Number of buckets selected (e.g., "3 buckets selected")
    - **Clear Selection** button (gray)
@@ -147,7 +152,6 @@ Delete multiple buckets at once from the main bucket list page.
    - List of all buckets to be deleted
    - Total file count across all selected buckets
    - Warning about permanent deletion
-   
 5. **Track Progress** - During deletion:
    - Progress message: "Deleting bucket X of Y..."
    - Visual progress bar showing completion percentage
@@ -196,6 +200,7 @@ Bucket sizes shown in the UI are calculated by:
 3. Displaying in human-readable format (KB, MB, GB)
 
 **Notes:**
+
 - Size calculation happens automatically when listing buckets
 - Can take time for very large buckets (10,000+ objects)
 - Size is approximate (may not include all metadata)
@@ -205,11 +210,13 @@ Bucket sizes shown in the UI are calculated by:
 ### Naming
 
 ✅ **DO:**
+
 - Use descriptive names: `customer-assets`, `project-2024`
 - Use dates for time-specific buckets: `backups-2024-01`
 - Use hyphens for readability: `my-important-files`
 
 ❌ **DON'T:**
+
 - Use special characters or spaces
 - Use uppercase letters
 - Use generic names: `bucket1`, `data`
@@ -218,11 +225,13 @@ Bucket sizes shown in the UI are calculated by:
 ### Organization
 
 ✅ **DO:**
+
 - Create separate buckets for different projects
 - Use folder structure within buckets (prefixes)
 - Document the purpose of each bucket
 
 ❌ **DON'T:**
+
 - Put all files in one bucket
 - Mix different data types
 - Forget what a bucket contains
@@ -230,6 +239,7 @@ Bucket sizes shown in the UI are calculated by:
 ### Safety
 
 ✅ **DO:**
+
 - Backup important data before deletions
 - Test rename operations on small buckets first
 - Use force delete with caution
@@ -238,6 +248,7 @@ Bucket sizes shown in the UI are calculated by:
 - Clear selection if you accidentally selected the wrong bucket
 
 ❌ **DON'T:**
+
 - Delete buckets without confirmation
 - Rename critical buckets without planning
 - Use force delete without checking contents
@@ -251,6 +262,7 @@ Bucket sizes shown in the UI are calculated by:
 **Problem:** Error when creating bucket
 
 **Solutions:**
+
 1. Check bucket name follows naming rules
 2. Ensure name isn't already taken
 3. Verify API token has R2 permissions
@@ -261,6 +273,7 @@ Bucket sizes shown in the UI are calculated by:
 **Problem:** Rename or delete operation fails
 
 **Solutions:**
+
 1. Check bucket exists: `npx wrangler r2 bucket list`
 2. Verify you're authenticated
 3. Check API token permissions
@@ -271,6 +284,7 @@ Bucket sizes shown in the UI are calculated by:
 **Problem:** Size shown in UI doesn't match expected
 
 **Solutions:**
+
 1. Refresh the page
 2. Check if files are still uploading
 3. Consider metadata in file sizes
@@ -288,6 +302,7 @@ See the [API Reference](API-Reference#bucket-management) page for complete endpo
 ---
 
 **Next Steps:**
+
 - Learn about [File Operations](File-Operations)
 - Explore the [API Reference](API-Reference)
 - Check [Troubleshooting](Troubleshooting) if you encounter issues

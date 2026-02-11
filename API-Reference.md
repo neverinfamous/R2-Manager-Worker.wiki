@@ -26,11 +26,11 @@ API endpoints are protected by tiered rate limiting to prevent abuse and ensure 
 
 ### Rate Limit Tiers
 
-| Tier | Operations | Limit | Period | Example Endpoints |
-|------|-----------|-------|--------|-------------------|
-| **READ** | GET operations | 300 requests | 60 seconds | `GET /api/buckets`, `GET /api/files/:bucket`, `GET /api/search` |
-| **WRITE** | POST/PATCH operations | 100 requests | 60 seconds | `POST /api/files/:bucket/upload`, `PATCH /api/buckets/:name` |
-| **DELETE** | DELETE operations | 30 requests | 60 seconds | `DELETE /api/buckets/:name`, `DELETE /api/files/:bucket/:file` |
+| Tier       | Operations            | Limit        | Period     | Example Endpoints                                               |
+| ---------- | --------------------- | ------------ | ---------- | --------------------------------------------------------------- |
+| **READ**   | GET operations        | 300 requests | 60 seconds | `GET /api/buckets`, `GET /api/files/:bucket`, `GET /api/search` |
+| **WRITE**  | POST/PATCH operations | 100 requests | 60 seconds | `POST /api/files/:bucket/upload`, `PATCH /api/buckets/:name`    |
+| **DELETE** | DELETE operations     | 30 requests  | 60 seconds | `DELETE /api/buckets/:name`, `DELETE /api/files/:bucket/:file`  |
 
 ### Rate Limit Behavior
 
@@ -46,12 +46,14 @@ When a rate limit is exceeded, the API returns a `429 Too Many Requests` respons
 **Response Status:** `429 Too Many Requests`
 
 **Response Headers:**
+
 - `Retry-After` - Seconds to wait before retrying (typically 60)
 - `X-RateLimit-Limit` - Maximum requests allowed in the period
 - `X-RateLimit-Period` - Time period in seconds (60)
 - `X-RateLimit-Tier` - Which tier was exceeded (`READ`, `WRITE`, or `DELETE`)
 
 **Response Body:**
+
 ```json
 {
   "error": "Rate limit exceeded",
@@ -82,6 +84,7 @@ Rate limiting is automatically disabled for localhost development (`http://local
 All responses are JSON with the following general structure:
 
 **Success Response:**
+
 ```json
 {
   "success": true,
@@ -90,6 +93,7 @@ All responses are JSON with the following general structure:
 ```
 
 **Error Response:**
+
 ```json
 {
   "error": "Error message description",
@@ -110,6 +114,7 @@ GET /api/buckets
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -125,6 +130,7 @@ GET /api/buckets
 ```
 
 **Notes:**
+
 - System buckets (e.g., `r2-bucket`, `sqlite-mcp-server-wiki`) are automatically filtered out
 - Bucket size is calculated by iterating through all objects (may be slow for large buckets)
 
@@ -139,6 +145,7 @@ POST /api/buckets
 ```
 
 **Request Body:**
+
 ```json
 {
   "name": "new-bucket-name"
@@ -146,11 +153,13 @@ POST /api/buckets
 ```
 
 **Bucket Naming Requirements:**
+
 - Only lowercase letters (a-z), numbers (0-9), and hyphens (-)
 - Cannot begin or end with a hyphen
 - Must be 3-63 characters in length
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -173,13 +182,16 @@ DELETE /api/buckets/:name
 ```
 
 **URL Parameters:**
+
 - `:name` - The bucket name to delete
 
 **Query Parameters:**
+
 - `force` (optional) - Set to `true` to delete all objects in the bucket first
   - Example: `/api/buckets/my-bucket?force=true`
 
 **Response:**
+
 ```json
 {
   "success": true
@@ -187,6 +199,7 @@ DELETE /api/buckets/:name
 ```
 
 **Important Notes:**
+
 - Without `force=true`, the bucket must be empty
 - Force delete will iterate through all objects and delete them in batches
 - Large buckets may take time to delete with force enabled
@@ -203,9 +216,11 @@ PATCH /api/buckets/:name
 ```
 
 **URL Parameters:**
+
 - `:name` - The current bucket name
 
 **Request Body:**
+
 ```json
 {
   "newName": "new-bucket-name"
@@ -213,6 +228,7 @@ PATCH /api/buckets/:name
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -221,6 +237,7 @@ PATCH /api/buckets/:name
 ```
 
 **Important Notes:**
+
 - This is not a native R2 operation - it performs copy + delete
 - All objects are copied to the new bucket, then the old bucket is deleted
 - Metadata is preserved during the copy operation
@@ -240,14 +257,17 @@ GET /api/files/:bucket
 ```
 
 **URL Parameters:**
+
 - `:bucket` - The bucket name
 
 **Query Parameters:**
+
 - `limit` (optional, default: 20) - Number of objects to return per page
 - `cursor` (optional) - Pagination cursor from previous response
 - `skipCache` (optional, default: false) - Set to `true` to bypass cache
 
 **Response:**
+
 ```json
 {
   "objects": [
@@ -266,6 +286,7 @@ GET /api/files/:bucket
 ```
 
 **Notes:**
+
 - Files are sorted by last modified date (newest first)
 - The `url` field contains a signed URL for downloading the file
 - Files in the `assets/` folder are automatically filtered out
@@ -282,18 +303,22 @@ POST /api/files/:bucket/upload
 ```
 
 **URL Parameters:**
+
 - `:bucket` - The destination bucket name
 
 **Headers:**
+
 - `X-File-Name` (required) - The file name (URL-encoded if needed)
 - `X-Chunk-Index` (optional, default: 0) - Zero-based chunk index for multi-part uploads
 - `X-Total-Chunks` (optional, default: 1) - Total number of chunks
 - `X-Chunk-MD5` - MD5 checksum of the chunk for integrity verification
 
 **Request Body:**
+
 - `multipart/form-data` with a `file` field containing the file data
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -304,10 +329,12 @@ POST /api/files/:bucket/upload
 ```
 
 **Response Fields:**
+
 - `etag` - The ETag returned by R2, used for integrity verification
 - `chunkIndex` - The index of the uploaded chunk
 
 **Upload Limits:**
+
 - Application supports up to 500MB per file
 - Cloudflare enforces plan-based limits:
   - Free/Pro: 100MB maximum
@@ -316,6 +343,7 @@ POST /api/files/:bucket/upload
 
 **Chunked Upload Example:**
 For a 50MB file split into 5 chunks:
+
 1. Upload chunk 0: `X-Chunk-Index: 0`, `X-Total-Chunks: 5`
 2. Upload chunk 1: `X-Chunk-Index: 1`, `X-Total-Chunks: 5`
 3. Continue for all chunks...
@@ -331,10 +359,12 @@ GET /api/files/:bucket/signed-url/:file
 ```
 
 **URL Parameters:**
+
 - `:bucket` - The bucket name
 - `:file` - The file key (URL-encoded if needed)
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -343,6 +373,7 @@ GET /api/files/:bucket/signed-url/:file
 ```
 
 **Security Features:**
+
 - URLs include HMAC-SHA256 signatures to prevent tampering
 - Each URL includes a timestamp for uniqueness
 - Signatures are validated on download
@@ -359,23 +390,28 @@ GET /api/files/:bucket/download/:file?ts=TIMESTAMP&sig=SIGNATURE
 ```
 
 **URL Parameters:**
+
 - `:bucket` - The bucket name
 - `:file` - The file key (URL-encoded if needed)
 
 **Query Parameters:**
+
 - `ts` (required) - Timestamp included in signature
 - `sig` (required) - HMAC signature for validation
 
 **Response:**
+
 - Binary file data with appropriate `Content-Type` header
 - `Content-Disposition: attachment` header to trigger download
 
 **Error Responses:**
+
 - `403 Forbidden` - Invalid signature
 - `404 Not Found` - File not found
 - `500 Internal Server Error` - Download failed
 
 **Notes:**
+
 - This endpoint does NOT require Cloudflare Access authentication
 - Signature validation ensures only authorized URLs can download files
 - URLs are generated by the "Generate Signed URL" endpoint
@@ -391,10 +427,12 @@ PATCH /api/files/:bucket/:file/rename
 ```
 
 **URL Parameters:**
+
 - `:bucket` - The bucket name
 - `:file` - The file key (URL-encoded if needed)
 
 **Request Body:**
+
 ```json
 {
   "newKey": "new-filename.pdf"
@@ -402,6 +440,7 @@ PATCH /api/files/:bucket/:file/rename
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -410,6 +449,7 @@ PATCH /api/files/:bucket/:file/rename
 ```
 
 **Process:**
+
 1. Validates that the new key doesn't already exist
 2. Fetches file from source location
 3. Preserves content type and metadata
@@ -417,18 +457,21 @@ PATCH /api/files/:bucket/:file/rename
 5. Deletes original file
 
 **File Name Validation:**
+
 - Cannot be empty
 - Blocks invalid characters: `< > : " | ? *`
 - Prevents Windows reserved names (CON, PRN, AUX, NUL, COM1-9, LPT1-9)
 - Checks for existing files with same name
 
 **Error Handling:**
+
 - `400 Bad Request` - Missing or invalid new key
 - `404 Not Found` - Source file not found
 - `409 Conflict` - File with new name already exists
 - `500 Internal Server Error` - Rename operation failed
 
 **Important Notes:**
+
 - If only a filename is provided (no path), the file's directory path is preserved
 - Full paths can be provided to rename and move in one operation
 - Original file is deleted after successful rename
@@ -445,10 +488,12 @@ DELETE /api/files/:bucket/delete/:file
 ```
 
 **URL Parameters:**
+
 - `:bucket` - The bucket name
 - `:file` - The file key (URL-encoded if needed)
 
 **Response:**
+
 ```json
 {
   "success": true
@@ -466,10 +511,12 @@ POST /api/files/:bucket/:file/move
 ```
 
 **URL Parameters:**
+
 - `:bucket` - The source bucket name
 - `:file` - The file key (URL-encoded if needed)
 
 **Request Body:**
+
 ```json
 {
   "destinationBucket": "target-bucket",
@@ -478,6 +525,7 @@ POST /api/files/:bucket/:file/move
 ```
 
 **Request Body Parameters:**
+
 - `destinationBucket` (required) - Target bucket name
 - `destinationPath` (optional) - Destination folder path within the target bucket
   - Leave empty to move to bucket root
@@ -485,6 +533,7 @@ POST /api/files/:bucket/:file/move
   - Path will be normalized (trailing slash added if needed)
 
 **Response:**
+
 ```json
 {
   "success": true
@@ -492,6 +541,7 @@ POST /api/files/:bucket/:file/move
 ```
 
 **Process:**
+
 1. Fetch file from source bucket
 2. Preserve content type and metadata
 3. Construct destination key: `destinationPath + "/" + filename`
@@ -518,11 +568,13 @@ POST /api/files/my-bucket/temp/document.pdf/move
 ```
 
 **Error Handling:**
+
 - `400 Bad Request` - Missing destination bucket or source equals destination (same path)
 - `404 Not Found` - Source file not found
 - `500 Internal Server Error` - Copy or delete failed
 
 **Important Notes:**
+
 - Same-bucket moves are allowed when `destinationPath` differs from source path
 - Only the filename is preserved; full source path is not kept
 - Original file is deleted after successful move
@@ -538,10 +590,12 @@ POST /api/files/:bucket/:file/copy
 ```
 
 **URL Parameters:**
+
 - `:bucket` - The source bucket name
 - `:file` - The file key (URL-encoded if needed)
 
 **Request Body:**
+
 ```json
 {
   "destinationBucket": "target-bucket",
@@ -550,6 +604,7 @@ POST /api/files/:bucket/:file/copy
 ```
 
 **Request Body Parameters:**
+
 - `destinationBucket` (required) - Target bucket name
 - `destinationPath` (optional) - Destination folder path within the target bucket
   - Leave empty to copy to bucket root
@@ -557,6 +612,7 @@ POST /api/files/:bucket/:file/copy
   - Path will be normalized (trailing slash added if needed)
 
 **Response:**
+
 ```json
 {
   "success": true
@@ -564,6 +620,7 @@ POST /api/files/:bucket/:file/copy
 ```
 
 **Process:**
+
 1. Fetch file from source bucket
 2. Preserve content type and metadata
 3. Construct destination key: `destinationPath + "/" + filename`
@@ -590,11 +647,13 @@ POST /api/files/my-bucket/invoice.pdf/copy
 ```
 
 **Error Handling:**
+
 - `400 Bad Request` - Missing destination bucket or source equals destination (same path)
 - `404 Not Found` - Source file not found
 - `500 Internal Server Error` - Copy failed
 
 **Important Notes:**
+
 - Same-bucket copies are allowed when `destinationPath` differs from source path
 - Allows creating duplicates within a bucket at different paths
 - Only the filename is preserved; full source path is not kept
@@ -611,9 +670,11 @@ POST /api/files/:bucket/download-zip
 ```
 
 **URL Parameters:**
+
 - `:bucket` - The bucket name
 
 **Request Body:**
+
 ```json
 {
   "files": ["file1.jpg", "file2.pdf", "folder/file3.png"]
@@ -621,14 +682,17 @@ POST /api/files/:bucket/download-zip
 ```
 
 **Response:**
+
 - Binary ZIP file data
 - `Content-Type: application/zip`
 - `Content-Disposition: attachment; filename="{bucket-name}-files.zip"`
 
 **Error Responses:**
+
 - `500 Internal Server Error` - Failed to fetch files or create ZIP
 
 **Notes:**
+
 - All files are fetched and compressed in-memory
 - File structure is preserved in the ZIP (folders maintained)
 - Large file selections may take time to process
@@ -646,15 +710,18 @@ GET /api/files/:bucket
 ```
 
 **URL Parameters:**
+
 - `:bucket` - The bucket name
 
 **Query Parameters:**
+
 - `limit` (optional, default: 20) - Number of objects to return per page
 - `cursor` (optional) - Pagination cursor from previous response
 - `prefix` (optional) - Folder path to list contents from
 - `skipCache` (optional, default: false) - Set to `true` to bypass cache
 
 **Response:**
+
 ```json
 {
   "objects": [
@@ -674,6 +741,7 @@ GET /api/files/:bucket
 ```
 
 **Notes:**
+
 - The `folders` array contains folder names detected via `delimiter=/`
 - Folders are extracted from R2's `delimitedPrefixes`
 - Use `prefix` parameter to navigate into folders
@@ -689,9 +757,11 @@ POST /api/folders/:bucket/create
 ```
 
 **URL Parameters:**
+
 - `:bucket` - The bucket name
 
 **Request Body:**
+
 ```json
 {
   "folderName": "my-folder"
@@ -699,11 +769,13 @@ POST /api/folders/:bucket/create
 ```
 
 **Folder Name Validation:**
-- Only letters (a-z, A-Z), numbers (0-9), hyphens (-), underscores (_), and forward slashes (/)
+
+- Only letters (a-z, A-Z), numbers (0-9), hyphens (-), underscores (\_), and forward slashes (/)
 - Cannot start or end with `/`
 - Cannot contain consecutive slashes (`//`)
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -712,6 +784,7 @@ POST /api/folders/:bucket/create
 ```
 
 **Notes:**
+
 - Creates a `.keep` placeholder file at `folderName/.keep`
 - Ensures folder exists even when empty
 - Supports nested folders using `/` (e.g., `parent/child/grandchild`)
@@ -727,9 +800,11 @@ PATCH /api/folders/:bucket/rename
 ```
 
 **URL Parameters:**
+
 - `:bucket` - The bucket name
 
 **Request Body:**
+
 ```json
 {
   "oldPath": "old-folder",
@@ -738,6 +813,7 @@ PATCH /api/folders/:bucket/rename
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -747,12 +823,14 @@ PATCH /api/folders/:bucket/rename
 ```
 
 **Process:**
+
 1. Lists all objects with `oldPath` prefix
 2. For each object, copies to `newPath` prefix
 3. Deletes all objects from `oldPath`
 4. Processes in batches of 100 with 300ms delays
 
 **Important Notes:**
+
 - This is a batch operation that may take time for large folders
 - All nested folders and files are renamed
 - Metadata is preserved during copy
@@ -769,10 +847,12 @@ POST /api/folders/:sourceBucket/:folderPath/copy
 ```
 
 **URL Parameters:**
+
 - `:sourceBucket` - Source bucket name
 - `:folderPath` - Folder path to copy (URL-encoded)
 
 **Request Body:**
+
 ```json
 {
   "destinationBucket": "target-bucket",
@@ -781,6 +861,7 @@ POST /api/folders/:sourceBucket/:folderPath/copy
 ```
 
 **Request Body Parameters:**
+
 - `destinationBucket` (required) - Target bucket name
 - `destinationPath` (optional) - Destination folder path
   - Leave empty to copy to bucket root with source folder name
@@ -788,6 +869,7 @@ POST /api/folders/:sourceBucket/:folderPath/copy
   - Path will be normalized (trailing slash added if needed)
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -797,6 +879,7 @@ POST /api/folders/:sourceBucket/:folderPath/copy
 ```
 
 **Process:**
+
 1. Lists all objects with folder prefix in source bucket
 2. For each object:
    - Fetches from source
@@ -824,6 +907,7 @@ POST /api/folders/my-bucket/reports/copy
 ```
 
 **Important Notes:**
+
 - Same-bucket copies are allowed when `destinationPath` differs from source
 - Allows creating folder duplicates within a bucket at different paths
 - Source folder structure is preserved in destination
@@ -840,10 +924,12 @@ POST /api/folders/:sourceBucket/:folderPath/move
 ```
 
 **URL Parameters:**
+
 - `:sourceBucket` - Source bucket name
 - `:folderPath` - Folder path to move (URL-encoded)
 
 **Request Body:**
+
 ```json
 {
   "destinationBucket": "target-bucket",
@@ -852,6 +938,7 @@ POST /api/folders/:sourceBucket/:folderPath/move
 ```
 
 **Request Body Parameters:**
+
 - `destinationBucket` (required) - Target bucket name
 - `destinationPath` (optional) - Destination folder path
   - Leave empty to move to bucket root with source folder name
@@ -859,6 +946,7 @@ POST /api/folders/:sourceBucket/:folderPath/move
   - Path will be normalized (trailing slash added if needed)
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -868,6 +956,7 @@ POST /api/folders/:sourceBucket/:folderPath/move
 ```
 
 **Process:**
+
 1. Copies all objects to destination (same as copy operation)
 2. Deletes all objects from source folder
 3. Source folder is removed after successful move
@@ -892,6 +981,7 @@ POST /api/folders/my-bucket/incoming/move
 ```
 
 **Important Notes:**
+
 - Same-bucket moves are allowed when `destinationPath` differs from source
 - Allows reorganizing folders within a bucket
 - This is a copy + delete operation
@@ -910,13 +1000,16 @@ DELETE /api/folders/:bucket/:folderPath
 ```
 
 **URL Parameters:**
+
 - `:bucket` - The bucket name
 - `:folderPath` - Folder path to delete (URL-encoded)
 
 **Query Parameters:**
+
 - `force` (optional, default: false) - Set to `true` to delete all contents
 
 **Response without force (folder contains files):**
+
 ```json
 {
   "success": false,
@@ -926,6 +1019,7 @@ DELETE /api/folders/:bucket/:folderPath
 ```
 
 **Response with force:**
+
 ```json
 {
   "success": true,
@@ -934,6 +1028,7 @@ DELETE /api/folders/:bucket/:folderPath
 ```
 
 **Process:**
+
 1. Lists all objects with folder prefix
 2. Counts total files
 3. If `force=false` and files exist, returns file count for confirmation
@@ -941,6 +1036,7 @@ DELETE /api/folders/:bucket/:folderPath
 5. Processes in batches of 100 with 300ms delays
 
 **Safety Features:**
+
 - Requires explicit `force=true` for non-empty folders
 - Returns file count for user confirmation
 - Batch processing with rate limiting
@@ -958,9 +1054,11 @@ GET /api/ai-search/compatibility/:bucketName
 ```
 
 **URL Parameters:**
+
 - `:bucketName` - The bucket name to analyze
 
 **Response:**
+
 ```json
 {
   "bucketName": "my-bucket",
@@ -974,14 +1072,32 @@ GET /api/ai-search/compatibility/:bucketName
       { "key": "docs/readme.md", "size": 1024, "extension": ".md" }
     ],
     "nonIndexable": [
-      { "key": "images/photo.png", "size": 2048576, "extension": ".png", "reason": "Unsupported extension: .png" }
+      {
+        "key": "images/photo.png",
+        "size": 2048576,
+        "extension": ".png",
+        "reason": "Unsupported extension: .png"
+      }
     ]
   },
-  "supportedExtensions": [".txt", ".md", ".json", ".yaml", ".yml", ".html", ".js", ".ts", ".py", ".css", ".xml"]
+  "supportedExtensions": [
+    ".txt",
+    ".md",
+    ".json",
+    ".yaml",
+    ".yml",
+    ".html",
+    ".js",
+    ".ts",
+    ".py",
+    ".css",
+    ".xml"
+  ]
 }
 ```
 
 **Supported File Types:**
+
 - Text: `.txt`, `.rst`, `.log`, `.ini`, `.conf`, `.env`
 - Markdown: `.md`, `.mdx`, `.markdown`
 - Data: `.json`, `.yaml`, `.yml`, `.toml`
@@ -1002,6 +1118,7 @@ GET /api/ai-search/instances
 ```
 
 **Response:**
+
 ```json
 {
   "instances": [
@@ -1020,6 +1137,7 @@ GET /api/ai-search/instances
 ```
 
 **Instance Status Values:**
+
 - `active` - Instance is ready for queries
 - `indexing` - Instance is currently indexing data
 - `paused` - Instance is paused
@@ -1038,6 +1156,7 @@ POST /api/ai-search/instances
 ```
 
 **Request Body:**
+
 ```json
 {
   "name": "my-rag",
@@ -1049,6 +1168,7 @@ POST /api/ai-search/instances
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1073,9 +1193,11 @@ DELETE /api/ai-search/instances/:instanceName
 ```
 
 **URL Parameters:**
+
 - `:instanceName` - The AI Search instance name
 
 **Response:**
+
 ```json
 {
   "success": true
@@ -1093,9 +1215,11 @@ POST /api/ai-search/instances/:instanceName/sync
 ```
 
 **URL Parameters:**
+
 - `:instanceName` - The AI Search instance name
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1115,9 +1239,11 @@ POST /api/ai-search/:instanceName/search
 ```
 
 **URL Parameters:**
+
 - `:instanceName` - The AI Search instance name
 
 **Request Body:**
+
 ```json
 {
   "query": "How do I configure authentication?",
@@ -1132,6 +1258,7 @@ POST /api/ai-search/:instanceName/search
 ```
 
 **Response:**
+
 ```json
 {
   "data": [
@@ -1140,7 +1267,11 @@ POST /api/ai-search/:instanceName/search
       "filename": "docs/auth.md",
       "score": 0.92,
       "content": [
-        { "id": "1", "type": "text", "text": "Authentication is configured via..." }
+        {
+          "id": "1",
+          "type": "text",
+          "text": "Authentication is configured via..."
+        }
       ]
     }
   ],
@@ -1160,9 +1291,11 @@ POST /api/ai-search/:instanceName/ai-search
 ```
 
 **URL Parameters:**
+
 - `:instanceName` - The AI Search instance name
 
 **Request Body:**
+
 ```json
 {
   "query": "How do I configure authentication?",
@@ -1174,6 +1307,7 @@ POST /api/ai-search/:instanceName/ai-search
 ```
 
 **Response:**
+
 ```json
 {
   "response": "To configure authentication, you need to...",
@@ -1183,7 +1317,11 @@ POST /api/ai-search/:instanceName/ai-search
       "filename": "docs/auth.md",
       "score": 0.92,
       "content": [
-        { "id": "1", "type": "text", "text": "Authentication is configured via..." }
+        {
+          "id": "1",
+          "type": "text",
+          "text": "Authentication is configured via..."
+        }
       ]
     }
   ],
@@ -1206,12 +1344,84 @@ GET /api/ai-search/dashboard-url
 ```
 
 **Response:**
+
 ```json
 {
   "url": "https://dash.cloudflare.com/?to=/:account/ai/ai-search",
   "accountId": "abc123..."
 }
 ```
+
+---
+
+## Local Uploads
+
+### Get Local Uploads Status
+
+Retrieve the local uploads status for a bucket.
+
+```http
+GET /api/local-uploads/:bucketName
+```
+
+**URL Parameters:**
+
+- `:bucketName` - The bucket name
+
+**Response:**
+
+```json
+{
+  "success": true,
+  "result": {
+    "enabled": true
+  }
+}
+```
+
+---
+
+### Set Local Uploads Status
+
+Enable or disable local uploads for a bucket.
+
+```http
+PUT /api/local-uploads/:bucketName
+```
+
+**URL Parameters:**
+
+- `:bucketName` - The bucket name
+
+**Request Body:**
+
+```json
+{
+  "enabled": true
+}
+```
+
+**Response:**
+
+```json
+{
+  "success": true,
+  "result": {
+    "enabled": true
+  }
+}
+```
+
+**Error Responses:**
+
+- `400 Bad Request` - Missing or invalid `enabled` boolean field
+- `500 Internal Server Error` - Cloudflare API error
+
+**Notes:**
+
+- Local uploads write data to storage near the client for up to 75% faster uploads
+- No additional cost beyond standard Class A operations
+- Not available for buckets with jurisdictional restrictions
 
 ---
 
@@ -1226,6 +1436,7 @@ GET /api/audit
 ```
 
 **Query Parameters:**
+
 - `operation_type` - Filter by operation type (e.g., `file_upload`, `bucket_create`)
 - `bucket_name` - Filter by bucket name
 - `status` - Filter by status (`success`, `failed`)
@@ -1238,6 +1449,7 @@ GET /api/audit
 - `sort_order` (optional, default: `desc`) - Sort direction (`asc`, `desc`)
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1265,6 +1477,7 @@ GET /api/audit
 ```
 
 **Supported Operation Types:**
+
 - **File Operations:** `file_upload`, `file_download`, `file_delete`, `file_rename`, `file_move`, `file_copy`
 - **Folder Operations:** `folder_create`, `folder_delete`, `folder_rename`, `folder_move`, `folder_copy`
 - **Bucket Operations:** `bucket_create`, `bucket_delete`, `bucket_rename`
@@ -1280,11 +1493,13 @@ GET /api/audit/summary
 ```
 
 **Query Parameters:**
+
 - `start_date` - Filter by start date (ISO format)
 - `end_date` - Filter by end date (ISO format)
 - `bucket_name` - Filter by bucket name
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -1308,6 +1523,7 @@ GET /api/audit/summary
 ```
 
 **Notes:**
+
 - Summary is ordered by count (most frequent operations first)
 - Useful for dashboards and analytics
 - Can be filtered by date range and bucket
@@ -1325,6 +1541,7 @@ GET /site.webmanifest
 ```
 
 **Response:**
+
 ```json
 {
   "name": "R2 Bucket Manager",
@@ -1338,6 +1555,7 @@ GET /site.webmanifest
 ```
 
 **Notes:**
+
 - This endpoint bypasses Cloudflare Access authentication
 - Served directly by the Worker (not from R2)
 - Required for PWA functionality
@@ -1346,15 +1564,15 @@ GET /site.webmanifest
 
 ## Error Codes
 
-| Status Code | Description |
-|-------------|-------------|
-| `200 OK` | Request succeeded |
-| `204 No Content` | Request succeeded with no response body |
-| `400 Bad Request` | Invalid request parameters or body |
-| `401 Unauthorized` | Missing or invalid JWT token |
-| `403 Forbidden` | Valid authentication but insufficient permissions |
-| `404 Not Found` | Resource not found |
-| `500 Internal Server Error` | Server-side error occurred |
+| Status Code                 | Description                                       |
+| --------------------------- | ------------------------------------------------- |
+| `200 OK`                    | Request succeeded                                 |
+| `204 No Content`            | Request succeeded with no response body           |
+| `400 Bad Request`           | Invalid request parameters or body                |
+| `401 Unauthorized`          | Missing or invalid JWT token                      |
+| `403 Forbidden`             | Valid authentication but insufficient permissions |
+| `404 Not Found`             | Resource not found                                |
+| `500 Internal Server Error` | Server-side error occurred                        |
 
 ---
 
@@ -1386,4 +1604,3 @@ Access-Control-Allow-Headers: Content-Type, Authorization, X-File-Name, X-Chunk-
 
 - [Cloudflare R2 API Documentation](https://developers.cloudflare.com/r2/api/)
 - [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
-

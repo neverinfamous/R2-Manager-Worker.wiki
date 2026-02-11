@@ -17,6 +17,7 @@ TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ
 ```
 
 **Parts:**
+
 1. **Header** - Token type and signing algorithm (Base64 encoded JSON)
 2. **Payload** - Token claims/data (Base64 encoded JSON)
 3. **Signature** - HMAC or RSA signature (Base64 encoded)
@@ -26,7 +27,7 @@ TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ
 ### Step 1: Extract Token
 
 ```typescript
-const token = request.headers.get('cf-access-jwt-assertion');
+const token = request.headers.get("cf-access-jwt-assertion");
 ```
 
 The JWT comes from the `cf-access-jwt-assertion` header (set by Cloudflare Access).
@@ -35,16 +36,18 @@ The JWT comes from the `cf-access-jwt-assertion` header (set by Cloudflare Acces
 
 ```typescript
 const JWKS = createRemoteJWKSet(
-  new URL(`${env.TEAM_DOMAIN}/cdn-cgi/access/certs`)
+  new URL(`${env.TEAM_DOMAIN}/cdn-cgi/access/certs`),
 );
 ```
 
 The public keys are fetched from Cloudflare's JWKS (JSON Web Key Set) endpoint:
+
 ```
 https://yourteam.cloudflareaccess.com/cdn-cgi/access/certs
 ```
 
 **Why fetch keys?**
+
 - Keys change periodically for security
 - Always fetch latest keys to verify signatures
 - JWKS endpoint is cached for performance
@@ -96,16 +99,16 @@ The user's email is extracted from the JWT payload and returned.
 
 ### Key Fields
 
-| Field | Description |
-|-------|-------------|
-| `aud` | Array of Application Audience (AUD) Tags this token is valid for |
-| `email` | User's email address |
-| `exp` | Expiration time (Unix timestamp) |
-| `iat` | Issued at time (Unix timestamp) |
-| `nbf` | Not before time (Unix timestamp) |
-| `iss` | Issuer - must match your team domain |
-| `type` | Token type (usually "app") |
-| `sub` | Subject - unique user identifier |
+| Field   | Description                                                      |
+| ------- | ---------------------------------------------------------------- |
+| `aud`   | Array of Application Audience (AUD) Tags this token is valid for |
+| `email` | User's email address                                             |
+| `exp`   | Expiration time (Unix timestamp)                                 |
+| `iat`   | Issued at time (Unix timestamp)                                  |
+| `nbf`   | Not before time (Unix timestamp)                                 |
+| `iss`   | Issuer - must match your team domain                             |
+| `type`  | Token type (usually "app")                                       |
+| `sub`   | Subject - unique user identifier                                 |
 
 ## Validation Checks
 
@@ -120,6 +123,7 @@ The user's email is extracted from the JWT payload and returned.
 ```
 
 **What it prevents:**
+
 - ❌ Forged tokens
 - ❌ Tampered payload
 - ❌ Tokens from other issuers
@@ -128,11 +132,12 @@ The user's email is extracted from the JWT payload and returned.
 
 ```typescript
 jwtVerify(token, JWKS, {
-  issuer: env.TEAM_DOMAIN  // Must match 'iss' in token
-})
+  issuer: env.TEAM_DOMAIN, // Must match 'iss' in token
+});
 ```
 
 The token's `iss` claim must match your team domain:
+
 ```
 Expected: https://yourteam.cloudflareaccess.com
 Token:    https://yourteam.cloudflareaccess.com
@@ -140,6 +145,7 @@ Result:   ✅ PASS
 ```
 
 **What it prevents:**
+
 - ❌ Tokens from other teams/orgs
 - ❌ Tokens from other identity providers
 
@@ -147,11 +153,12 @@ Result:   ✅ PASS
 
 ```typescript
 jwtVerify(token, JWKS, {
-  audience: env.POLICY_AUD  // Must match 'aud' in token
-})
+  audience: env.POLICY_AUD, // Must match 'aud' in token
+});
 ```
 
 The token's `aud` claim must include your Application Audience Tag:
+
 ```
 Expected: abc123def456ghi789jkl012mno345pq
 Token:    ['abc123def456ghi789jkl012mno345pq']
@@ -159,6 +166,7 @@ Result:   ✅ PASS
 ```
 
 **What it prevents:**
+
 - ❌ Tokens for other applications
 - ❌ Tokens with wrong audience
 - ❌ Lateral movement between apps
@@ -172,6 +180,7 @@ Result:   ✅ PASS
 ```
 
 Tokens expire automatically:
+
 ```
 Current:   2024-01-01 10:05:00
 Token exp: 2024-01-01 10:00:00 (5 minutes ago)
@@ -189,6 +198,7 @@ Result:    ❌ EXPIRED
 ```
 
 Ensures token isn't used before issued:
+
 ```
 Current:   2024-01-01 10:00:00
 Token nbf: 2024-01-01 10:05:00 (5 minutes in future)
@@ -202,23 +212,23 @@ Result:    ❌ NOT YET VALID
 ### Complete Validation Function
 
 ```typescript
-import { jwtVerify, createRemoteJWKSet } from 'jose';
+import { jwtVerify, createRemoteJWKSet } from "jose";
 
 async function validateAccessJWT(
   request: Request,
-  env: Env
+  env: Env,
 ): Promise<string | null> {
   // 1. Extract token from header
-  const token = request.headers.get('cf-access-jwt-assertion');
+  const token = request.headers.get("cf-access-jwt-assertion");
   if (!token) {
-    console.log('[Auth] No JWT token found in request headers');
+    console.log("[Auth] No JWT token found in request headers");
     return null;
   }
 
   try {
     // 2. Create JWKS from remote URL
     const JWKS = createRemoteJWKSet(
-      new URL(`${env.TEAM_DOMAIN}/cdn-cgi/access/certs`)
+      new URL(`${env.TEAM_DOMAIN}/cdn-cgi/access/certs`),
     );
 
     // 3. Verify token with all validations
@@ -230,17 +240,17 @@ async function validateAccessJWT(
     // 4. Extract email from payload
     const email = payload.email as string;
     if (!email) {
-      console.log('[Auth] JWT payload missing email');
+      console.log("[Auth] JWT payload missing email");
       return null;
     }
 
-    console.log('[Auth] JWT validated for user:', email);
+    console.log("[Auth] JWT validated for user:", email);
     return email;
-
   } catch (error) {
     // JWT validation failed
-    console.error('[Auth] JWT validation failed:', 
-      error instanceof Error ? error.message : String(error)
+    console.error(
+      "[Auth] JWT validation failed:",
+      error instanceof Error ? error.message : String(error),
     );
     return null;
   }
@@ -305,15 +315,16 @@ Fix:     Get correct Application Audience Tag from Access dashboard
 Add logging to Worker:
 
 ```typescript
-console.log('[JWT Debug]', {
+console.log("[JWT Debug]", {
   tokenPresent: !!token,
   teamDomain: env.TEAM_DOMAIN,
   policyAud: env.POLICY_AUD,
-  payload: payload
+  payload: payload,
 });
 ```
 
 View logs:
+
 ```bash
 npx wrangler tail
 ```
@@ -354,6 +365,7 @@ npx wrangler secret list
 ### Public Key Caching
 
 The JWKS endpoint's public keys are cached by:
+
 - Browser cache headers (5 minutes typically)
 - Cloudflare edge cache
 - Jose library internal cache
@@ -363,6 +375,7 @@ The JWKS endpoint's public keys are cached by:
 ### Validation Speed
 
 JWT validation is very fast:
+
 - ~1-5ms per validation (local)
 - Network time: ~50-200ms for key fetch (first time)
 - Cached: ~1ms per validation (subsequent)
@@ -374,11 +387,13 @@ JWT validation is very fast:
 **Issue:** Works locally but fails on production
 
 **Causes:**
+
 1. TEAM_DOMAIN doesn't include `https://`
 2. POLICY_AUD doesn't match Application Audience Tag
 3. Secrets not properly set in Wrangler
 
 **Fix:**
+
 ```bash
 # Check secrets
 npx wrangler secret list
@@ -396,6 +411,7 @@ npx wrangler secret put POLICY_AUD
 **Cause:** Session duration is very short (default: 24 hours)
 
 **Fix:**
+
 1. Go to Zero Trust → Access → Applications
 2. Select your application
 3. Edit session duration
@@ -406,11 +422,13 @@ npx wrangler secret put POLICY_AUD
 **Issue:** Requests take very long to respond
 
 **Causes:**
+
 1. JWKS endpoint unreachable
 2. Network connectivity issues
 3. Cloudflare service issues
 
 **Fix:**
+
 - Check network connectivity
 - View Worker logs for errors
 - Restart Worker: `npx wrangler deploy`
@@ -427,6 +445,7 @@ npx wrangler secret put POLICY_AUD
 ---
 
 **Next Steps:**
+
 - Review [Authentication & Security](Authentication-&-Security)
 - Check [Troubleshooting](Troubleshooting) for common issues
 - Explore [API Reference](API-Reference) for endpoints

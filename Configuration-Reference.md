@@ -15,11 +15,13 @@ Environment variables for frontend development, stored in `.env` file.
 The base URL for Worker API endpoints.
 
 **Development:**
+
 ```env
 VITE_WORKER_API=http://localhost:8787
 ```
 
 **Production:**
+
 ```env
 # Option 1: Omit to use same domain
 # (Frontend and Worker deployed together)
@@ -32,6 +34,7 @@ VITE_WORKER_API=https://api.yourdomain.com
 ```
 
 **Notes:**
+
 - Vite automatically injects this as `import.meta.env.VITE_WORKER_API`
 - Must start with `http://` or `https://`
 - No trailing slash
@@ -50,16 +53,19 @@ Secrets stored securely in Cloudflare Workers, set via `wrangler secret put`.
 Your Cloudflare account ID.
 
 **Where to find:**
+
 - Go to [Cloudflare Dashboard](https://dash.cloudflare.com/)
 - Select your account
 - Find Account ID in right sidebar or under **Account Home**
 
 **Set secret:**
+
 ```bash
 npx wrangler secret put ACCOUNT_ID
 ```
 
 **Example:**
+
 ```
 abc123def456ghi789jkl012mno345pq
 ```
@@ -74,11 +80,13 @@ abc123def456ghi789jkl012mno345pq
 Your Cloudflare account email address.
 
 **Set secret:**
+
 ```bash
 npx wrangler secret put CF_EMAIL
 ```
 
 **Example:**
+
 ```
 you@example.com
 ```
@@ -93,6 +101,7 @@ you@example.com
 Cloudflare API token with appropriate permissions for Workers and R2.
 
 **How to create:**
+
 1. Go to [API Tokens page](https://dash.cloudflare.com/profile/api-tokens)
 2. Click **Create Token**
 3. Find **Edit Cloudflare Workers** template
@@ -108,11 +117,13 @@ Cloudflare API token with appropriate permissions for Workers and R2.
 9. **Copy the token immediately** (won't be shown again)
 
 **Set secret:**
+
 ```bash
 npx wrangler secret put API_KEY
 ```
 
 **Example format:**
+
 ```
 abcdef123456789_EXAMPLE_TOKEN_xyz
 ```
@@ -127,21 +138,25 @@ abcdef123456789_EXAMPLE_TOKEN_xyz
 Your Cloudflare Zero Trust team domain for JWT validation.
 
 **Where to find:**
+
 - Go to [Zero Trust Dashboard](https://one.dash.cloudflare.com/)
 - Navigate to **Settings** → **Custom Pages**
 - Team domain shown at top of page
 
 **Set secret:**
+
 ```bash
 npx wrangler secret put TEAM_DOMAIN
 ```
 
 **Format:**
+
 ```
 https://yourteam.cloudflareaccess.com
 ```
 
 **Important:**
+
 - Must include `https://`
 - Must include full domain
 - No trailing slash
@@ -156,17 +171,20 @@ https://yourteam.cloudflareaccess.com
 Application Audience (AUD) Tag from Cloudflare Access for JWT validation.
 
 **Where to find:**
+
 1. Go to Zero Trust → **Access** → **Applications**
 2. Select your R2 Manager application
 3. On **Overview** tab, find **Application Audience (AUD) Tag**
 4. Copy the value
 
 **Set secret:**
+
 ```bash
 npx wrangler secret put POLICY_AUD
 ```
 
 **Example format:**
+
 ```
 a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
 ```
@@ -182,22 +200,26 @@ a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0
 Secret key used to sign download URLs for secure file sharing.
 
 **Set secret:**
+
 ```bash
 npx wrangler secret put URL_SIGNING_KEY
 ```
 
 **Recommendation:**
+
 - Use a long, random string
 - At least 32 characters
 - Include letters, numbers, and symbols
 
 **Example:**
+
 ```bash
 # Generate a random key
 openssl rand -base64 32
 ```
 
 **Notes:**
+
 - If you change this key, all existing signed URLs become invalid
 - Keep this secret secure - anyone with this key can generate valid download URLs
 
@@ -216,12 +238,12 @@ compatibility_date = "2024-01-01"
 node_compat = true
 ```
 
-| Field | Description | Required |
-|-------|-------------|----------|
-| `name` | Worker name (also used in workers.dev URL) | Yes |
-| `main` | Entry point file for Worker | Yes |
-| `compatibility_date` | Cloudflare Workers compatibility date | Yes |
-| `node_compat` | Enable Node.js compatibility (for jose library) | Yes |
+| Field                | Description                                     | Required |
+| -------------------- | ----------------------------------------------- | -------- |
+| `name`               | Worker name (also used in workers.dev URL)      | Yes      |
+| `main`               | Entry point file for Worker                     | Yes      |
+| `compatibility_date` | Cloudflare Workers compatibility date           | Yes      |
+| `node_compat`        | Enable Node.js compatibility (for jose library) | Yes      |
 
 ---
 
@@ -235,12 +257,13 @@ binding = "BUCKET"
 bucket_name = "your-bucket-name"
 ```
 
-| Field | Description | Required |
-|-------|-------------|----------|
-| `binding` | Variable name in Worker code | Yes |
-| `bucket_name` | Name of R2 bucket (must exist) | Yes |
+| Field         | Description                    | Required |
+| ------------- | ------------------------------ | -------- |
+| `binding`     | Variable name in Worker code   | Yes      |
+| `bucket_name` | Name of R2 bucket (must exist) | Yes      |
 
 **Important:**
+
 - `bucket_name` must exactly match your created R2 bucket (case-sensitive)
 - Create bucket first: `npx wrangler r2 bucket create your-bucket-name`
 - Bucket naming requirements:
@@ -271,38 +294,42 @@ namespace_id = "1003"
 simple = { limit = 10, period = 60 }
 ```
 
-| Field | Description | Required |
-|-------|-------------|----------|
-| `name` | Binding name used in Worker code | Yes |
-| `namespace_id` | Unique identifier for this rate limiter (can be any number) | Yes |
-| `simple.limit` | Maximum number of requests allowed | Yes |
-| `simple.period` | Time period in seconds | Yes |
+| Field           | Description                                                 | Required |
+| --------------- | ----------------------------------------------------------- | -------- |
+| `name`          | Binding name used in Worker code                            | Yes      |
+| `namespace_id`  | Unique identifier for this rate limiter (can be any number) | Yes      |
+| `simple.limit`  | Maximum number of requests allowed                          | Yes      |
+| `simple.period` | Time period in seconds                                      | Yes      |
 
 **Rate Limit Tiers:**
 
-| Binding | Tier | Default Limit | Period | Operations |
-|---------|------|---------------|--------|------------|
-| `RATE_LIMITER_READ` | READ | 300 requests | 60 seconds | GET operations (list buckets, files, search) |
-| `RATE_LIMITER_WRITE` | WRITE | 100 requests | 60 seconds | POST/PATCH operations (uploads, renames, moves) |
-| `RATE_LIMITER_DELETE` | DELETE | 30 requests | 60 seconds | DELETE operations (delete buckets, files, folders) |
+| Binding               | Tier   | Default Limit | Period     | Operations                                         |
+| --------------------- | ------ | ------------- | ---------- | -------------------------------------------------- |
+| `RATE_LIMITER_READ`   | READ   | 300 requests  | 60 seconds | GET operations (list buckets, files, search)       |
+| `RATE_LIMITER_WRITE`  | WRITE  | 100 requests  | 60 seconds | POST/PATCH operations (uploads, renames, moves)    |
+| `RATE_LIMITER_DELETE` | DELETE | 30 requests   | 60 seconds | DELETE operations (delete buckets, files, folders) |
 
 **Key Features:**
+
 - **Per-User Enforcement**: Rate limits apply independently to each authenticated user (by email)
 - **Per-Location**: Limits are enforced at each Cloudflare location separately
 - **Eventually Consistent**: Counters are eventually consistent across the network
 - **Automatic Bypass**: Rate limiting is automatically disabled for localhost development
 
 **Requirements:**
+
 - Wrangler CLI version 4.36.0 or later (check with `npx wrangler --version`)
 - Cloudflare Workers paid plan (rate limiting not available on free tier)
 
 **How to Enable:**
+
 1. Ensure you have Wrangler 4.36.0+: `npm install -D wrangler@latest`
 2. Upgrade to Workers paid plan at [Cloudflare Dashboard](https://dash.cloudflare.com/)
 3. Add the rate limiting bindings shown above to your `wrangler.toml`
 4. Deploy: `npx wrangler deploy`
 
 **If you don't have a paid plan:**
+
 - The application will work perfectly fine without rate limiting
 - Rate limiting is optional and automatically disabled if bindings aren't configured
 - All other features remain fully functional
@@ -320,6 +347,7 @@ simple = { limit = 200, period = 60 }
 ```
 
 **Important Notes:**
+
 - `namespace_id` values must be unique within your Worker but can be any number
 - Changes require redeployment: `npx wrangler deploy`
 - Rate limit counters reset immediately after the period expires
@@ -336,25 +364,29 @@ Enable Cloudflare AI services for AI Search integration.
 binding = "AI"
 ```
 
-| Field | Description | Required |
-|-------|-------------|----------|
+| Field     | Description                                | Required            |
+| --------- | ------------------------------------------ | ------------------- |
 | `binding` | Variable name in Worker code for AI access | Yes (for AI Search) |
 
 **What this enables:**
+
 - AI Search (AutoRAG) queries via Workers AI binding
 - Semantic search across R2 bucket contents
 - AI-powered question answering
 
 **Requirements:**
+
 - Cloudflare Workers paid plan (AI features not available on free tier)
 - AI Search instance created in Cloudflare Dashboard
 
 **If you don't have AI Search configured:**
+
 - The AI Search feature will show a link to the Cloudflare Dashboard for setup
 - All other R2 Manager features work without this binding
 - The application gracefully falls back when AI binding is not present
 
 **Creating an AI Search Instance:**
+
 1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com/) → AI → AI Search
 2. Click "Create" and select your R2 bucket as the data source
 3. Configure embedding and generation models
@@ -378,6 +410,7 @@ custom_domain = true
 ```
 
 **Requirements:**
+
 - Domain must be managed by Cloudflare
 - DNS will be automatically configured
 - SSL certificate auto-provisioned
@@ -393,6 +426,7 @@ zone_name = "yourdomain.com"
 ```
 
 **Requirements:**
+
 - DNS records must be manually configured
 - Zone must exist in your Cloudflare account
 
@@ -401,11 +435,13 @@ zone_name = "yourdomain.com"
 Enabled by default - no configuration needed.
 
 Your Worker is automatically available at:
+
 ```
 https://r2-manager-worker.<your-subdomain>.workers.dev
 ```
 
 To disable workers.dev:
+
 ```toml
 workers_dev = false
 ```
@@ -422,12 +458,13 @@ directory = "dist"
 binding = "ASSETS"
 ```
 
-| Field | Description | Default |
-|-------|-------------|---------|
-| `directory` | Folder containing built frontend | `"dist"` |
-| `binding` | Variable name in Worker code | `"ASSETS"` |
+| Field       | Description                      | Default    |
+| ----------- | -------------------------------- | ---------- |
+| `directory` | Folder containing built frontend | `"dist"`   |
+| `binding`   | Variable name in Worker code     | `"ASSETS"` |
 
 **Notes:**
+
 - Assets are served directly from Workers
 - Cached at Cloudflare's edge
 - Automatically configured by Wrangler
@@ -450,26 +487,33 @@ Hidden buckets are defined in the `systemBuckets` array in `worker/index.ts`.
 **Location:** `worker/index.ts` (around line 373)
 
 **Default configuration:**
+
 ```typescript
-const systemBuckets = ['r2-bucket', 'sqlite-mcp-server-wiki'];
+const systemBuckets = ["r2-bucket", "sqlite-mcp-server-wiki"];
 ```
 
 ### How to Hide Buckets
 
 1. **Edit `worker/index.ts`:**
+
    ```typescript
    // Locate this section in the file
-   const systemBuckets = ['r2-bucket', 'sqlite-mcp-server-wiki', 'your-bucket-name'];
+   const systemBuckets = [
+     "r2-bucket",
+     "sqlite-mcp-server-wiki",
+     "your-bucket-name",
+   ];
    ```
 
 2. **Add your bucket name(s) to the array:**
+
    ```typescript
    const systemBuckets = [
-     'r2-bucket',
-     'sqlite-mcp-server-wiki',
-     'blog-wiki',           // Add your bucket name
-     'internal-data',       // Add multiple buckets
-     'system-backups'       // as needed
+     "r2-bucket",
+     "sqlite-mcp-server-wiki",
+     "blog-wiki", // Add your bucket name
+     "internal-data", // Add multiple buckets
+     "system-backups", // as needed
    ];
    ```
 
@@ -481,32 +525,38 @@ const systemBuckets = ['r2-bucket', 'sqlite-mcp-server-wiki'];
 ### Example Use Cases
 
 #### Hide a single bucket
+
 ```typescript
-const systemBuckets = ['r2-bucket', 'sqlite-mcp-server-wiki', 'blog-wiki'];
+const systemBuckets = ["r2-bucket", "sqlite-mcp-server-wiki", "blog-wiki"];
 ```
 
 #### Hide multiple buckets
+
 ```typescript
 const systemBuckets = [
-  'r2-bucket',
-  'sqlite-mcp-server-wiki',
-  'wiki-content',
-  'cdn-assets',
-  'backup-2024',
-  'internal-logs'
+  "r2-bucket",
+  "sqlite-mcp-server-wiki",
+  "wiki-content",
+  "cdn-assets",
+  "backup-2024",
+  "internal-logs",
 ];
 ```
 
 #### Hide all system buckets with a naming pattern
+
 If your system buckets follow a naming pattern, you could modify the filter logic:
 
 ```typescript
 // Example: Hide all buckets starting with 'system-' or 'internal-'
-const filteredBuckets = (data.result.buckets || []).filter((b: { name: string }) => {
-  const isSystemBucket = systemBuckets.includes(b.name);
-  const hasSystemPrefix = b.name.startsWith('system-') || b.name.startsWith('internal-');
-  return !isSystemBucket && !hasSystemPrefix;
-});
+const filteredBuckets = (data.result.buckets || []).filter(
+  (b: { name: string }) => {
+    const isSystemBucket = systemBuckets.includes(b.name);
+    const hasSystemPrefix =
+      b.name.startsWith("system-") || b.name.startsWith("internal-");
+    return !isSystemBucket && !hasSystemPrefix;
+  },
+);
 ```
 
 ### Important Notes
@@ -520,11 +570,13 @@ const filteredBuckets = (data.result.buckets || []).filter((b: { name: string })
 ### Security Considerations
 
 Hiding buckets provides **UI-level filtering only**. It does not:
+
 - Restrict API access to the buckets
 - Provide additional security controls
 - Prevent access via Cloudflare Dashboard or API
 
 For true access restrictions, use:
+
 - Cloudflare Access policies
 - R2 bucket policies
 - API token permissions
@@ -540,22 +592,25 @@ After deployment, verify the buckets are hidden:
 ### Troubleshooting
 
 **Bucket still appears after deployment:**
+
 - Verify bucket name matches exactly (case-sensitive)
 - Clear browser cache and reload
 - Check deployment succeeded: `npx wrangler deployments list`
 
 **Added bucket but deployment failed:**
+
 - Check TypeScript syntax is correct
 - Ensure array syntax is valid (commas between items)
 - Run `npm run build` locally to catch errors before deployment
 
 **Want to temporarily show hidden buckets:**
+
 - Comment out the bucket name in the array:
   ```typescript
   const systemBuckets = [
-    'r2-bucket',
+    "r2-bucket",
     // 'blog-wiki',  // Temporarily shown
-    'sqlite-mcp-server-wiki'
+    "sqlite-mcp-server-wiki",
   ];
   ```
 - Redeploy to apply changes
@@ -618,6 +673,7 @@ npx wrangler secret list
 ```
 
 **Output:**
+
 ```
 ACCOUNT_ID (set)
 CF_EMAIL (set)
@@ -637,6 +693,7 @@ cat wrangler.toml
 ### Check environment variables
 
 **Frontend (.env):**
+
 ```bash
 cat .env
 ```
@@ -663,6 +720,7 @@ npx wrangler secret delete SECRET_NAME
 ### Update wrangler.toml
 
 Edit `wrangler.toml` directly, then redeploy:
+
 ```bash
 npx wrangler deploy
 ```
@@ -719,6 +777,7 @@ npx wrangler deploy
 ```
 
 **Key differences:**
+
 - Local uses simulated R2
 - Production uses actual Cloudflare resources
 - Secrets only required for production
@@ -732,20 +791,21 @@ Secrets and bindings are typed in `worker/index.ts`:
 ```typescript
 export interface Env {
   // Bindings
-  R2: R2Bucket
-  ASSETS: Fetcher
-  
+  R2: R2Bucket;
+  ASSETS: Fetcher;
+
   // Secrets
-  CF_EMAIL: string
-  API_KEY: string
-  ACCOUNT_ID: string
-  TEAM_DOMAIN: string
-  POLICY_AUD: string
-  URL_SIGNING_KEY: string
+  CF_EMAIL: string;
+  API_KEY: string;
+  ACCOUNT_ID: string;
+  TEAM_DOMAIN: string;
+  POLICY_AUD: string;
+  URL_SIGNING_KEY: string;
 }
 ```
 
 **Benefits:**
+
 - Type-safe access to configuration
 - Autocomplete in IDE
 - Compile-time validation
@@ -792,4 +852,3 @@ npx wrangler tail
 - [Workers Secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
 - [R2 Bindings](https://developers.cloudflare.com/r2/api/workers/workers-api-usage/)
 - [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
-

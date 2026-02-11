@@ -31,23 +31,23 @@ To manage webhooks, navigate to the **Webhooks** tab in the main navigation.
 
 The following 15 events are available for subscription:
 
-| Event Type | Description |
-| :--- | :--- |
-| `file_upload` | Triggered when a file is successfully uploaded to a bucket. |
-| `file_download` | Triggered when a file is downloaded from a bucket. |
-| `file_delete` | Triggered when a file is deleted from a bucket. |
-| `file_move` | Triggered when a file is moved between buckets or folders. |
-| `file_copy` | Triggered when a file is copied to another bucket or folder. |
-| `file_rename` | Triggered when a file is renamed. |
-| `folder_create` | Triggered when a new folder is created. |
-| `folder_delete` | Triggered when a folder is deleted. |
-| `bucket_create` | Triggered when a new bucket is created. |
-| `bucket_delete` | Triggered when a bucket is deleted. |
-| `bucket_rename` | Triggered when a bucket is renamed. |
-| `job_completed` | Triggered when a bulk job (e.g., bulk delete, multi-bucket download) finishes successfully. |
-| `job_failed` | Triggered when a bulk job fails or encounters errors. |
-| `migration_completed` | Triggered when a database migration is successfully applied. |
-| `migration_failed` | Triggered when a database migration fails. |
+| Event Type            | Description                                                                                 |
+| :-------------------- | :------------------------------------------------------------------------------------------ |
+| `file_upload`         | Triggered when a file is successfully uploaded to a bucket.                                 |
+| `file_download`       | Triggered when a file is downloaded from a bucket.                                          |
+| `file_delete`         | Triggered when a file is deleted from a bucket.                                             |
+| `file_move`           | Triggered when a file is moved between buckets or folders.                                  |
+| `file_copy`           | Triggered when a file is copied to another bucket or folder.                                |
+| `file_rename`         | Triggered when a file is renamed.                                                           |
+| `folder_create`       | Triggered when a new folder is created.                                                     |
+| `folder_delete`       | Triggered when a folder is deleted.                                                         |
+| `bucket_create`       | Triggered when a new bucket is created.                                                     |
+| `bucket_delete`       | Triggered when a bucket is deleted.                                                         |
+| `bucket_rename`       | Triggered when a bucket is renamed.                                                         |
+| `job_completed`       | Triggered when a bulk job (e.g., bulk delete, multi-bucket download) finishes successfully. |
+| `job_failed`          | Triggered when a bulk job fails or encounters errors.                                       |
+| `migration_completed` | Triggered when a database migration is successfully applied.                                |
+| `migration_failed`    | Triggered when a database migration fails.                                                  |
 
 ## Payload Structure
 
@@ -71,6 +71,7 @@ All webhooks are sent as `POST` requests with a `Content-Type: application/json`
 ### Data Object by Event Type
 
 **file_upload / file_delete**
+
 ```json
 {
   "bucket": "string",
@@ -82,6 +83,7 @@ All webhooks are sent as `POST` requests with a `Content-Type: application/json`
 ```
 
 **bucket_create / bucket_delete**
+
 ```json
 {
   "bucket": "string"
@@ -89,6 +91,7 @@ All webhooks are sent as `POST` requests with a `Content-Type: application/json`
 ```
 
 **job_completed / job_failed**
+
 ```json
 {
   "jobId": "string",
@@ -116,17 +119,17 @@ To verify the webhook originated from your R2 Manager:
 ### Example Code (Node.js)
 
 ```javascript
-const crypto = require('crypto');
+const crypto = require("crypto");
 
 function verifyWebhook(payload, signatureHeader, secret) {
   const computedSignature = crypto
-    .createHmac('sha256', secret)
+    .createHmac("sha256", secret)
     .update(payload)
-    .digest('hex');
+    .digest("hex");
 
   return crypto.timingSafeEqual(
     Buffer.from(signatureHeader),
-    Buffer.from(computedSignature)
+    Buffer.from(computedSignature),
   );
 }
 ```
@@ -143,12 +146,12 @@ def verify_webhook(payload, signature_header, secret):
         payload.encode('utf-8'),
         hashlib.sha256
     ).hexdigest()
-    
+
     return hmac.compare_digest(computed_signature, signature_header)
 ```
 
 ## Troubleshooting
 
 - **404 Not Found**: Ensure your endpoint URL is correct and accessible from the public internet (or Cloudflare Workers environment).
-- **Signature Mismatch**: Verify you are using the exact secret key and computing the hash on the *raw* request body string, not the parsed JSON object.
+- **Signature Mismatch**: Verify you are using the exact secret key and computing the hash on the _raw_ request body string, not the parsed JSON object.
 - **Timeouts**: Your webhook endpoint must respond within 10 seconds. We recommend processing the data asynchronously.

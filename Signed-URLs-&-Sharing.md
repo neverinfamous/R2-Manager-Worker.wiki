@@ -4,9 +4,10 @@ Guide to generating secure, shareable download links for your R2 files.
 
 ## Overview
 
-Signed URLs allow you to share files with others without requiring them to log in or have direct access to your R2 buckets. 
+Signed URLs allow you to share files with others without requiring them to log in or have direct access to your R2 buckets.
 
 **Key Benefits:**
+
 - ✅ No authentication required to download
 - ✅ Tamper-proof signatures prevent unauthorized access
 - ✅ Easy to share via email, chat, or messaging apps
@@ -39,6 +40,7 @@ Components:
 ### Tampering Prevention
 
 If someone modifies the URL:
+
 - Changing the file path breaks the signature
 - Changing the timestamp breaks the signature
 - The server rejects requests with invalid signatures
@@ -73,6 +75,7 @@ curl https://YOUR_DOMAIN/api/files/my-bucket/signed-url/myfile.pdf
 ```
 
 **Response:**
+
 ```json
 {
   "success": true,
@@ -149,6 +152,7 @@ curl https://YOUR_DOMAIN/api/files/my-bucket/signed-url/my%20file%20(v2).pdf
 ### ✅ Secure Practices
 
 **DO:**
+
 - Generate new URLs for each sharing scenario
 - Review recipient list before sharing
 - Use in secure communication channels (HTTPS)
@@ -156,6 +160,7 @@ curl https://YOUR_DOMAIN/api/files/my-bucket/signed-url/my%20file%20(v2).pdf
 - Delete files after sharing if temporary
 
 **Example - Secure Sharing:**
+
 ```
 1. Generate signed URL
 2. Send via HTTPS (email, Slack, Teams)
@@ -166,6 +171,7 @@ curl https://YOUR_DOMAIN/api/files/my-bucket/signed-url/my%20file%20(v2).pdf
 ### ❌ Risky Practices
 
 **DON'T:**
+
 - Share URLs in unencrypted channels (plain HTTP, unencrypted email)
 - Post URLs in public forums or social media
 - Share with broad audiences unless necessary
@@ -173,6 +179,7 @@ curl https://YOUR_DOMAIN/api/files/my-bucket/signed-url/my%20file%20(v2).pdf
 - Share sensitive files without reviewing contents
 
 **Example - Risky Sharing:**
+
 ```
 ❌ Post on public GitHub: https://your-domain.com/api/files/my-bucket/download/secret.pdf
 ❌ Post on public Slack channel with lots of viewers
@@ -231,6 +238,7 @@ curl https://YOUR_DOMAIN/api/files/my-bucket/signed-url/my%20file%20(v2).pdf
 **Problem:** "403 Forbidden" or "Invalid signature" error
 
 **Solutions:**
+
 1. Check URL wasn't modified
 2. Verify file still exists in bucket
 3. Check bucket name is correct
@@ -242,6 +250,7 @@ curl https://YOUR_DOMAIN/api/files/my-bucket/signed-url/my%20file%20(v2).pdf
 **Problem:** URL is very long, hard to share
 
 **Solutions:**
+
 1. Use URL shortener (bit.ly, tinyurl.com)
 2. Embed in QR code
 3. Put in button on website
@@ -252,6 +261,7 @@ curl https://YOUR_DOMAIN/api/files/my-bucket/signed-url/my%20file%20(v2).pdf
 **Problem:** "Copy to clipboard" doesn't work
 
 **Solutions:**
+
 1. Check browser clipboard permissions
 2. Try manual copy (Ctrl+C)
 3. Try different browser
@@ -263,6 +273,7 @@ curl https://YOUR_DOMAIN/api/files/my-bucket/signed-url/my%20file%20(v2).pdf
 **Problem:** "File not found" or "404 error"
 
 **Solutions:**
+
 1. Verify file exists in bucket
 2. Check bucket name is correct
 3. Check file path in URL
@@ -283,6 +294,7 @@ See the [API Reference](API-Reference#generate-signed-url) for complete document
 ### Rate Limiting
 
 Signed URLs respect R2's rate limits:
+
 - Standard API limits apply
 - No additional rate limiting per URL
 - Safe to share widely
@@ -290,6 +302,7 @@ Signed URLs respect R2's rate limits:
 ### Bandwidth Costs
 
 Downloads via signed URLs:
+
 - Use standard egress pricing
 - Benefit from Cloudflare's zero egress (free)
 - Cost same as any other download method
@@ -297,6 +310,7 @@ Downloads via signed URLs:
 ### Analytics
 
 Track downloads via Worker logs:
+
 - Enable logging to see download requests
 - Monitor via Cloudflare dashboard
 - Analyze patterns and usage
@@ -304,6 +318,7 @@ Track downloads via Worker logs:
 ---
 
 **Next Steps:**
+
 - Learn about [File Operations](File-Operations)
 - Explore the [API Reference](API-Reference)
 - Check [Troubleshooting](Troubleshooting) if you encounter issues

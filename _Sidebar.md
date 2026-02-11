@@ -12,6 +12,7 @@
 
 - **[Bucket Management](Bucket-Management)** - Create, rename, delete buckets
 - **[Object Lifecycles](Object-Lifecycles)** - Automate expiration and IA transitions ⭐ NEW
+- **[Local Uploads](Local-Uploads)** - Faster uploads via nearby edge storage ⭐ NEW
 - **[Job History](Job-History)** - Track bulk operations with audit trail ⭐ NEW
 - **[Webhooks](Webhooks)** - Configure HTTP notifications for events ⭐ NEW
 - **[AI Search](AI-Search)** - Semantic search with Cloudflare AI
