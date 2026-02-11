@@ -10,6 +10,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **Local Uploads Toggle (BETA)** - Enable/disable R2 Local Uploads per bucket for faster upload performance
+  - Up to 75% reduction in upload latency by writing to storage near the client
+  - Inline toggle in both list and grid bucket views with BETA badge
+  - Info tooltip explaining the feature and no-additional-cost benefit
+  - Optimistic UI updates with loading and error states
+  - New backend route: `GET/PUT /api/local-uploads/:bucketName`
+  - New types: `LocalUploadsStatus`, `LocalUploadsResponse`
+  - New API methods: `getLocalUploadsStatus()`, `setLocalUploadsStatus()`
+  - Mock data support for local development
+
 ### Changed
 
 - **Node.js 24 LTS Baseline** - Upgraded from Node 20 to Node 24 LTS across all configurations
@@ -56,7 +68,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - `CreateLifecycleRuleModal.tsx` incorrectly converted days to seconds (`days * 86400`) before setting `maxAge`
   - Cloudflare R2 lifecycle API `maxAge` is already in days, not seconds
   - Affects both Expiration (Delete) and Transition to Infrequent Access rule types
-
 
 - **ESLint Disable Remediation** - Properly fixed all eslint-disable suppressions across the codebase
   - `JobHistory.tsx`: Refactored to use separate `fetchJobs` callback with proper dependency management
@@ -151,7 +162,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **Expanded Webhook Events** - 6 new granular event types for R2 operations
   - `file_move`, `file_copy`, `file_rename` - Track file transfer and rename operations
-  - `folder_create`, `folder_delete` - Monitor folder lifecycle events  
+  - `folder_create`, `folder_delete` - Monitor folder lifecycle events
   - `bucket_rename` - Capture bucket rename operations
   - Helper payloads for future job-level events: `bulk_download_complete`, `s3_import_complete`
   - Total webhook events increased from 7 to 15
@@ -253,7 +264,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - New backend routes: `GET /api/buckets/colors`, `PUT /api/buckets/:name/color`
   - 5-minute client-side caching with invalidation on mutations
   - WCAG-compliant UI with ARIA labels
-
 
 ### Changed
 
@@ -457,7 +467,7 @@ Version 2.0.0 is a major release featuring **Job History tracking**, **AI Search
   - Automatic endpoint classification by HTTP method and path
   - Detailed 429 error responses with tier, limit, period, and retry guidance
   - Violation logging with timestamp, user email, endpoint, and tier
-  - Standard rate limit response headers (Retry-After, X-RateLimit-*)
+  - Standard rate limit response headers (Retry-After, X-RateLimit-\*)
   - Automatic bypass for localhost development
   - Configurable limits via wrangler.toml
   - Uses Cloudflare Workers Rate Limiting API (no KV required)
@@ -665,14 +675,14 @@ Version 2.0.0 is a major release featuring **Job History tracking**, **AI Search
 
 ### Tech Stack
 
-| Component | Technology | Version |
-|-----------|-----------|---------|
-| Frontend | React | 19.2.0 |
-| Build Tool | Vite | 7.1.11 |
-| Language | TypeScript | 5.9.3 |
-| Backend | Cloudflare Workers | Runtime API |
-| Storage | Cloudflare R2 | S3-compatible |
-| Auth | Cloudflare Access | Zero Trust |
+| Component  | Technology         | Version       |
+| ---------- | ------------------ | ------------- |
+| Frontend   | React              | 19.2.0        |
+| Build Tool | Vite               | 7.1.11        |
+| Language   | TypeScript         | 5.9.3         |
+| Backend    | Cloudflare Workers | Runtime API   |
+| Storage    | Cloudflare R2      | S3-compatible |
+| Auth       | Cloudflare Access  | Zero Trust    |
 
 ### Documentation
 
@@ -698,6 +708,7 @@ Version 2.0.0 is a major release featuring **Job History tracking**, **AI Search
 This minor release brings **Metrics Storage Tab**, **Health Dashboard**, **Expanded Webhook Events**, **AI Search Improvements**, and significant **Developer Experience** enhancements to the R2 Bucket Manager. Version 3.2.0 adds powerful monitoring, operational visibility, and streamlined local development.
 
 **Key Features:**
+
 - **Metrics Dashboard Storage Tab:** Dedicated storage trend visualization with bucket filtering
   - New "Storage" tab with storage and object count charts
   - Storage distribution chart and per-bucket breakdown
@@ -722,6 +733,7 @@ This minor release brings **Metrics Storage Tab**, **Health Dashboard**, **Expan
 This minor release brings **Bucket Tagging**, **Bucket Color Tags**, **Automated Database Migrations**, and **Build Optimization** to the R2 Bucket Manager. Version 3.1.0 adds powerful organization and search capabilities for buckets.
 
 **Key Features:**
+
 - **Bucket Tagging:** Organize and search buckets with custom text tags
   - Add/remove multiple tags per bucket
   - Search buckets by tag with match-all/match-any modes
@@ -740,6 +752,7 @@ This minor release brings **Bucket Tagging**, **Bucket Color Tags**, **Automated
 This major release brings **Metrics Dashboard**, **Webhooks**, **S3 Import**, **automated database migrations**, **audit logging for individual actions**, and **centralized logging** to the R2 Bucket Manager. Version 3.0.0 adds powerful monitoring, integration, and migration capabilities.
 
 **Key Features:**
+
 - **Metrics Dashboard:** R2 analytics and usage statistics
   - View requests, success rates, storage, and object counts
   - Time range selector: 24 Hours, 7 Days, 30 Days
@@ -760,6 +773,7 @@ This major release brings **Metrics Dashboard**, **Webhooks**, **S3 Import**, **
 This major release brings **Job History tracking**, **AI Search integration**, **API rate limiting**, **upload integrity verification**, and **strict TypeScript compliance** to the R2 Bucket Manager. Version 2.0.0 represents a significant evolution with enterprise-grade features for auditing, AI-powered search, and robust API protection.
 
 **Key Features:**
+
 - **Job History Tracking:** Complete audit trail for all bulk operations
   - Track downloads, uploads, deletions, moves, and copies
   - Filterable job list with status, operation type, bucket, and date filters
@@ -778,6 +792,7 @@ This major release brings **Job History tracking**, **AI Search integration**, *
 This minor release adds the highly requested **cross-bucket search** feature, allowing users to search for files across all buckets from the main page. The new search interface includes powerful filtering options (extension, size, date) and displays results in a sortable table with full file operations (download, move, copy, delete). This release also includes **bulk bucket deletion**, major code refactoring for improved maintainability, and several important bug fixes.
 
 **Key Features:**
+
 - **Cross-Bucket Search:** Search all buckets at once with advanced filters
   - Real-time search with 300ms debounce
   - Filter by extension, size, and date
@@ -806,5 +821,3 @@ Initial production release with full R2 bucket management capabilities, enterpri
 - **GitHub Discussions:** [Ask questions and discuss](https://github.com/neverinfamous/R2-Manager-Worker/discussions)
 - **Release Article:** [v3.2.0 Release](https://adamic.tech/articles/r2-manager)
 - **Previous Release:** [v3.1.0 Release](https://adamic.tech/articles/r2-manager)
-
-
