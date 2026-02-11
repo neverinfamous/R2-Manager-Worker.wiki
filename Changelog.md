@@ -1,6 +1,6 @@
 # Changelog
 
-**Last Updated:** January 27, 2026
+**Last Updated:** February 11, 2026
 
 All notable changes to R2 Bucket Manager are documented here.
 
@@ -21,14 +21,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - **Dependency Updates** - Updated npm dependencies to latest versions
   - `@babel/core`: 7.28.6 → 7.29.0
-  - `@cloudflare/workers-types`: 4.20260127.0 → 4.20260203.0
-  - `@types/node`: 25.0.10 → 25.2.0
-  - `@types/react`: 19.2.10 → 19.2.11
-  - `@vitejs/plugin-react`: 5.1.2 → 5.1.3
+  - `@cloudflare/workers-types`: 4.20260127.0 → 4.20260210.0
+  - `@types/node`: 25.0.10 → 25.2.3
+  - `@types/react`: 19.2.10 → 19.2.14
+  - `@vitejs/plugin-react`: 5.1.2 → 5.1.4
+  - `esbuild`: 0.27.2 → 0.27.3
   - `eslint-plugin-react-refresh`: 0.4.26 → 0.5.0 (major version)
   - `globals`: 17.1.0 → 17.3.0
-  - `react-dropzone`: 14.3.8 → 14.4.0
-  - `wrangler`: 4.61.0 → 4.62.0
+  - `react-dropzone`: 14.3.8 → 14.4.1
+  - `typescript-eslint`: 8.54.0 → 8.55.0
+  - `wrangler`: 4.61.0 → 4.64.0
 
 ### Security
 
