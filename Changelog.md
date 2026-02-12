@@ -23,6 +23,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - WRITE operations: 100 → 200 requests per 60 seconds
   - DELETE operations: 30 → 60 requests per 60 seconds
 
+- **Dependency Updates** - Updated npm dependencies to latest versions
+  - `@cloudflare/workers-types`: 4.20260210.0 → 4.20260212.0
+  - `react-dropzone`: 14.4.1 → 15.0.0 (major version; only breaking change is `isDragReject` behavior, which this project does not use)
+
 ---
 
 ## [3.4.0] - 2026-02-11
