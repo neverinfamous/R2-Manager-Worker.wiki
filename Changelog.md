@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - **Dependency Updates** - Updated npm dependencies to latest versions
   - `@cloudflare/workers-types`: 4.20260210.0 → 4.20260212.0
   - `react-dropzone`: 14.4.1 → 15.0.0 (major version; only breaking change is `isDragReject` behavior, which this project does not use)
+  - `wrangler`: 4.64.0 → 4.65.0
 
 ---
 
