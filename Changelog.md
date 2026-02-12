@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- **Local Uploads Accessibility** - Fixed "No label associated with a form field" violation
+  - Changed `<label>` to `<span>` in `LocalUploadsToggle` component since the toggle button already carries a descriptive `aria-label`
+  - Resolves 5 accessibility violations (one per rendered bucket)
+
+---
+
 ## [3.4.0] - 2026-02-11
 
 ### Added
