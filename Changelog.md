@@ -16,6 +16,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - Changed `<label>` to `<span>` in `LocalUploadsToggle` component since the toggle button already carries a descriptive `aria-label`
   - Resolves 5 accessibility violations (one per rendered bucket)
 
+### Changed
+
+- **Relaxed API Rate Limits** - Doubled all rate limit tiers to reduce 429 errors during normal usage
+  - READ operations: 300 → 600 requests per 60 seconds
+  - WRITE operations: 100 → 200 requests per 60 seconds
+  - DELETE operations: 30 → 60 requests per 60 seconds
+
 ---
 
 ## [3.4.0] - 2026-02-11
