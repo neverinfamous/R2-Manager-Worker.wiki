@@ -16,6 +16,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - Changed `<label>` to `<span>` in `LocalUploadsToggle` component since the toggle button already carries a descriptive `aria-label`
   - Resolves 5 accessibility violations (one per rendered bucket)
 
+- **ESLint 10 Code Quality Fixes** - Resolved 9 new violations surfaced by ESLint 10
+  - Fixed 5 `no-useless-assignment` violations in `JobHistoryDialog.tsx`, `api.ts`, `worker/index.ts`, and `worker/routes/files.ts`
+  - Fixed 4 `preserve-caught-error` violations in `api.ts` by attaching `{ cause: error }` to re-thrown errors
+  - Suppressed 6 `no-deprecated` violations for `autorag` → `aiSearch` API migration (tracked as TODO)
+
 ### Changed
 
 - **Relaxed API Rate Limits** - Doubled all rate limit tiers to reduce 429 errors during normal usage
@@ -23,10 +28,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - WRITE operations: 100 → 200 requests per 60 seconds
   - DELETE operations: 30 → 60 requests per 60 seconds
 
+- **ESLint 10 Migration** - Upgraded linting toolchain to ESLint 10 with strict checking
+  - `eslint`: 9.39.2 → 10.0.1
+  - `@eslint/js`: 9.39.2 → 10.0.1
+  - `tsconfig.app.json` target and lib: ES2020 → ES2022 (enables `Error` `cause` option)
+  - Removed `brace-expansion` override (incompatible with ESLint 10's `minimatch` 10.x)
+  - Added `eslint-plugin-react-hooks` peer dependency override for ESLint 10
+  - Added `@typescript-eslint/typescript-estree` → `minimatch` override (`^10.2.1`)
+
 - **Dependency Updates** - Updated npm dependencies to latest versions
-  - `@cloudflare/workers-types`: 4.20260210.0 → 4.20260212.0
+  - `@cloudflare/workers-types`: 4.20260212.0 → 4.20260302.0
+  - `@types/node`: 25.2.3 → 25.3.0
+  - `eslint-plugin-react-refresh`: 0.5.0 → 0.5.1
+  - `lucide-react`: 0.563.0 → 0.575.0
+  - `typescript-eslint`: 8.55.0 → 8.56.0
+  - `wrangler`: 4.65.0 → 4.67.0
   - `react-dropzone`: 14.4.1 → 15.0.0 (major version; only breaking change is `isDragReject` behavior, which this project does not use)
-  - `wrangler`: 4.64.0 → 4.65.0
+
+### Security
+
+- **tar CVE Fix** - Updated tar override from 7.5.7 → 7.5.8 to address CVE-2026-26960
+- **minimatch ReDoS** - Resolved through ESLint 10 upgrade (minimatch 10.x replaces vulnerable 3.x)
+- **CodeQL Workflow** - Removed deprecated `fail-on: error` and `wait-for-processing` inputs from `codeql.yml`
 
 ---
 
