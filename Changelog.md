@@ -1,6 +1,6 @@
 # Changelog
 
-**Last Updated:** February 11, 2026
+**Last Updated:** February 23, 2026
 
 All notable changes to R2 Bucket Manager are documented here.
 
@@ -41,9 +41,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
   - `@types/node`: 25.2.3 → 25.3.0
   - `eslint-plugin-react-refresh`: 0.5.0 → 0.5.1
   - `lucide-react`: 0.563.0 → 0.575.0
-  - `typescript-eslint`: 8.55.0 → 8.56.0
-  - `wrangler`: 4.65.0 → 4.67.0
+  - `typescript-eslint`: 8.55.0 → 8.56.1
+  - `wrangler`: 4.65.0 → 4.67.1
   - `react-dropzone`: 14.4.1 → 15.0.0 (major version; only breaking change is `isDragReject` behavior, which this project does not use)
+
+### CI/CD
+
+- **Removed Dependabot Auto-Merge Workflow**: Deleted `dependabot-auto-merge.yml` to prevent automatic merging of dependency PRs
+  - Dependabot will still open PRs for visibility into available updates
+  - Dependencies are now updated manually in batched local sessions to avoid unnecessary Docker deployments
 
 ### Security
 
