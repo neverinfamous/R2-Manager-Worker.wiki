@@ -36,7 +36,6 @@
 
 ## Support & Resources
 
-- **[Changelog](Changelog)** - Release history and updates ⭐ NEW
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
 - **[FAQ](FAQ)** - Frequently asked questions
 - **[Roadmap](Roadmap)** - Planned features and enhancements
