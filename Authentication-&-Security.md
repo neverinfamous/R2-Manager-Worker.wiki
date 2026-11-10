@@ -183,9 +183,10 @@ function generateSignature(path: string, env: Env): string {
 }
 ```
 
-### ✅ CORS Protection
+### ✅ CORS & Cross-Origin Protection
 
-- **Origin validation** - CORS headers configured for legitimate domains
+- **Strict origin validation** - Credentialed CORS headers (`Access-Control-Allow-Origin` and `Access-Control-Allow-Credentials: true`) are only emitted for same-origin requests (`origin === url.origin`) or origins explicitly configured in the `ALLOWED_ORIGINS` secret/variable
+- **State-changing request protection** - Cross-origin `POST`, `PUT`, `PATCH`, and `DELETE` requests to `/api/*` from untrusted origins are rejected with `403 Forbidden`
 - **Method restrictions** - Only allowed HTTP methods permitted
 - **Header controls** - Limited set of allowed request headers
 
@@ -319,12 +320,11 @@ Future enhancements planned for access control:
 
 ## Local Development
 
-During local development, JWT validation and rate limiting are **disabled** to simplify testing:
+During local mock development (when the request targets `localhost` or `127.0.0.1` **and** no production credentials or Cloudflare Access settings are configured), JWT validation and rate limiting are **disabled** to simplify UI testing:
 
-- Requests to `localhost` skip authentication
-- Rate limiting is automatically bypassed
-- All API endpoints are accessible without tokens
-- Production JWT validation is not enforced
+- Requests to `localhost` / `127.0.0.1` without production secrets skip authentication and use mock data
+- Rate limiting is automatically bypassed in local mock mode
+- Whenever production credentials (`ACCOUNT_ID`, `CF_EMAIL`, `API_KEY`) or Access configuration (`TEAM_DOMAIN`, `POLICY_AUD`) are present, JWT validation and rate limiting are strictly enforced regardless of request headers or origin
 
 **To test with authentication:**
 

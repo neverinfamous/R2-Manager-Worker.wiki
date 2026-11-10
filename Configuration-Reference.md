@@ -225,6 +225,34 @@ openssl rand -base64 32
 
 ---
 
+### ALLOWED_ORIGINS
+
+**Type:** String (Comma-separated URLs)  
+**Required:** No  
+**Default:** Same-origin (`url.origin`)
+
+Comma-separated list of additional trusted origins allowed to make credentialed cross-origin requests (`Access-Control-Allow-Origin` + `Access-Control-Allow-Credentials: true`) and state-changing API requests (`POST`, `PUT`, `PATCH`, `DELETE`).
+
+**Set secret:**
+
+```bash
+npx wrangler secret put ALLOWED_ORIGINS
+```
+
+**Example format:**
+
+```
+https://r2.yourdomain.com,https://admin.yourdomain.com
+```
+
+**Notes:**
+
+- Same-origin requests (`origin === url.origin`) are always permitted by default in production
+- In local mock development (`localhost` / `127.0.0.1` without production credentials), `http://localhost:*` and `http://127.0.0.1:*` origins are automatically allowed
+- Only origins in this allowlist (or same-origin) receive credentialed CORS headers; untrusted cross-origin state-changing requests are rejected with `403 Forbidden`
+
+---
+
 ## Wrangler Configuration (wrangler.toml)
 
 Configuration file for Cloudflare Workers deployment.
@@ -430,20 +458,21 @@ zone_name = "yourdomain.com"
 - DNS records must be manually configured
 - Zone must exist in your Cloudflare account
 
-#### Workers.dev Subdomain
+#### Workers.dev Subdomain & Preview URLs
 
-Enabled by default - no configuration needed.
+Disabled by default in `wrangler.toml.example` (`workers_dev = false` and `preview_urls = false`) for security when using a custom domain.
 
-Your Worker is automatically available at:
+If you deploy without a custom domain and enable `workers_dev = true`, your Worker will be available at:
 
 ```
 https://r2-manager-worker.<your-subdomain>.workers.dev
 ```
 
-To disable workers.dev:
+> **Security Warning:** If you enable `workers_dev = true` or `preview_urls = true`, ensure your Cloudflare Access application policy explicitly covers those `*.workers.dev` and preview hostnames in addition to any custom domain.
 
 ```toml
 workers_dev = false
+preview_urls = false
 ```
 
 ---
@@ -800,7 +829,8 @@ export interface Env {
   ACCOUNT_ID: string;
   TEAM_DOMAIN: string;
   POLICY_AUD: string;
-  URL_SIGNING_KEY: string;
+  ALLOWED_ORIGINS?: string;
+  URL_SIGNING_KEY?: string;
 }
 ```
 

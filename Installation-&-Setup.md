@@ -169,6 +169,8 @@ npx wrangler secret put CF_EMAIL
 npx wrangler secret put API_KEY
 npx wrangler secret put TEAM_DOMAIN
 npx wrangler secret put POLICY_AUD
+# Optional: comma-separated list of additional trusted CORS origins (same-origin is allowed by default)
+# npx wrangler secret put ALLOWED_ORIGINS
 ```
 
 ### Where to Find These Values
